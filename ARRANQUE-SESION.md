@@ -4,8 +4,8 @@ Documento de continuidad. Si abres una sesión nueva sobre este proyecto,
 lee esto primero: dice dónde está todo, qué está hecho, qué falta y qué
 trampas tiene.
 
-> **Y si solo vas a leer una línea antes de ponerte:** la **2.42.3 está EN
-> PRODUCCIÓN** (`90b2d80`), y desde el 31-ago **las Fases 5, 6 y 7 se pueden
+> **Y si solo vas a leer una línea antes de ponerte:** la **2.42.4 está EN
+> PRODUCCIÓN** (`9c41d93`, 29-nov), y desde el 31-ago **las Fases 5, 6 y 7 se pueden
 > usar de verdad**: hay una identidad personal creada de punta a punta con una
 > cuenta y un correo reales (§7cd). Hasta esa mañana estaban cerradas para todo
 > el mundo, con el SQL entero desde el 29 y sin nadie que pudiera llegar a él.
@@ -7431,8 +7431,8 @@ enviar», que está razonado en la cabecera de `notificar`.
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.42.3** · `npm run health` en verde · `90b2d80`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.42.3 (`deploy-2026-08-31-1051`) |
+| Versión desplegada | **2.42.4** · `npm run health` en verde · `9c41d93`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.42.4 (`deploy-2026-11-29-1248`) |
 | Nada sin publicar | el repo y producción sirven lo mismo |
 | Migraciones aplicadas | hasta la **062** (27-nov). La siguiente libre es la **063** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
