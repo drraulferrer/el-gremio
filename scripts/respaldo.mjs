@@ -59,7 +59,7 @@
 // RESTAURARLA:  npm run restaurar -- --ultimo --a <ref-de-un-proyecto-vacio>
 // ------------------------------------------------------------------
 
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -111,6 +111,126 @@ const nombreDeFichero = () => {
   return `${dia}-${hora.replaceAll(':', '')}`
 }
 
+// --- red ------------------------------------------------------------------
+//
+// TRECE NOCHES SIN COPIA entre el 12-sep y el 27-nov de 2026, todas con el
+// mismo mensaje del CLI: «IPv6 is not supported on your current network».
+// No era IPv6. `pmset -g log` del 27-nov lo enseña: a las 04:23:04 el Mac hace
+// un DarkWake con batería, launchd dispara el respaldo y a las 04:23:06 el Mac
+// vuelve a dormirse. Los cuatro reintentos iban seguidos, sin pausa, y se
+// gastaban en esos dos segundos, antes de que hubiera red.
+//
+// Ahora, sin red, se espera. El proceso se duerme con el Mac y despierta con
+// él, así que la espera cruza los DarkWake hasta que haya conexión, como muy
+// tarde cuando alguien abra el portátil por la mañana.
+
+/** Entre comprobación y comprobación de la red. */
+export const PAUSA_RED_MS = 60_000
+/**
+ * Doce horas: cubre una noche entera y una mañana sin abrir el portátil, y se
+ * rinde mucho antes de las 4:23 del día siguiente, que dispararía otra.
+ */
+export const PACIENCIA_RED_MS = 12 * 60 * 60_000
+/** Antes de cada intento. La primera, ninguna; luego, cada vez más. */
+export const PAUSAS_REINTENTO_MS = [0, 5_000, 20_000, 60_000]
+
+/** Dormir sin promesas: el script es síncrono de arriba abajo. */
+export function dormir(ms) {
+  if (ms > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+}
+
+/**
+ * ¿Contesta la API de Supabase? Es por donde va `db query --linked`, así que
+ * es lo único que importa. Cualquier respuesta HTTP vale; lo que se mira es
+ * que haya conexión.
+ */
+export function hayRed() {
+  const r = spawnSync(binario('curl'), ['-sS', '-o', '/dev/null', '-m', '10', '-I', 'https://api.supabase.com'],
+    { encoding: 'utf8' })
+  return r.status === 0
+}
+
+const duracion = (ms) => ms >= 2 * 3600_000 ? `${Math.round(ms / 3600_000)} h` : `${Math.round(ms / 60_000)} min`
+
+/**
+ * Espera a que haya red. Devuelve `{ ok, esperado }`. Todo se inyecta para
+ * poder probarla sin red de verdad ni relojes de verdad.
+ */
+export function esperarRed({
+  comprobar = hayRed,
+  dormir: zzz = dormir,
+  ahora = Date.now,
+  pausa = PAUSA_RED_MS,
+  paciencia = PACIENCIA_RED_MS,
+  avisar = (m) => console.log(m)
+} = {}) {
+  const inicio = ahora()
+  if (comprobar()) return { ok: true, esperado: 0 }
+  avisar(`· Sin red (${sello()}). Espero hasta ${duracion(paciencia)}: lo normal es que el Mac acabe de despertar.`)
+  while (ahora() - inicio < paciencia) {
+    zzz(pausa)
+    if (comprobar()) {
+      const esperado = ahora() - inicio
+      avisar(`· Red de vuelta (${sello()}), tras ${duracion(esperado)}.`)
+      return { ok: true, esperado }
+    }
+  }
+  return { ok: false, esperado: ahora() - inicio }
+}
+
+/**
+ * Reintenta `intentar` con pausas crecientes. Antes de cada reintento mira la
+ * red: si no hay, espera a que vuelva en vez de gastar un intento contra la
+ * nada, y si no vuelve se para con `sinRed`.
+ *
+ * `intentar` devuelve `{ ok: true, valor }` o `{ ok: false, error }`.
+ */
+export function conReintentos(intentar, {
+  pausas = PAUSAS_REINTENTO_MS,
+  dormir: zzz = dormir,
+  esperarRed: esperar = esperarRed
+} = {}) {
+  let ultimo = ''
+  for (let i = 0; i < pausas.length; i++) {
+    if (i > 0) {
+      if (!esperar().ok) return { ok: false, ultimo, sinRed: true }
+      zzz(pausas[i])
+    }
+    const r = intentar()
+    if (r.ok) return { ok: true, valor: r.valor }
+    ultimo = r.error || ''
+  }
+  return { ok: false, ultimo }
+}
+
+/** El CLI dice «IPv6» ante cualquier fallo de red. Se dice lo que suele ser. */
+export function explicarFallo(texto) {
+  if (!/IPv6 is not supported/i.test(texto)) return texto
+  return `${texto}\n  Ojo: el CLI dice «IPv6» cuando no hay red de ningún tipo. Casi siempre es que` +
+    '\n  el Mac no tenía conexión en ese momento (ver docs/RESPALDOS.md, «Noches sin red»).'
+}
+
+/**
+ * Que el Mac no se duerma a mitad del volcado. `-w` suelta la aserción en
+ * cuanto este proceso termina, salga bien o mal; `-t` la limita a un cuarto de
+ * hora pase lo que pase, para no tener despierto un portátil con batería toda
+ * la noche si algo se queda colgado. Se pide DESPUÉS de tener red: pedirla
+ * mientras se espera mantendría el Mac despierto horas para nada.
+ */
+function mantenerDespierto() {
+  // Ruta fija y no `binario()`: si faltara, `binario()` mataría el respaldo,
+  // y esto es una ayuda, no un requisito.
+  const cafe = '/usr/bin/caffeinate'
+  if (!existsSync(cafe)) return
+  try {
+    spawn(cafe, ['-i', '-t', '900', '-w', String(process.pid)],
+      { stdio: 'ignore', detached: true }).unref()
+  } catch {
+    // Sin `caffeinate` el respaldo sigue: solo es más fácil que el Mac se
+    // duerma a mitad, y entonces la espera de red lo retoma al despertar.
+  }
+}
+
 // --- proyecto y contraseña ------------------------------------------------
 
 /** El project-ref enlazado. No se escribe a mano: se lee de donde ya está. */
@@ -148,26 +268,28 @@ export function contrasena() {
 /**
  * Una consulta por el CLI. Reintenta: el «login role» de Supabase falla a la
  * primera con más frecuencia de la que uno esperaría, y un respaldo que se
- * rinde al primer intento es un respaldo que un día no está.
+ * rinde al primer intento es un respaldo que un día no está. Entre intento e
+ * intento, una pausa y una mirada a la red (ver `conReintentos`).
  */
 export function consulta(ref, sql) {
-  let ultimo = ''
-  for (let intento = 1; intento <= 4; intento++) {
-    const r = spawnSync(binario('supabase'),
+  const r = conReintentos(() => {
+    const p = spawnSync(binario('supabase'),
       ['db', 'query', sql, '--linked', '--project-ref', ref, '-o', 'json'],
       { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 })
-    if (r.status === 0) {
+    if (p.status === 0) {
       try {
         // El CLI devuelve dos formas según si cree que le habla un agente: un
         // objeto `{"rows": [...]}` envuelto, o la lista pelada. Desde cron es
         // lo segundo, y dar por hecha la primera revienta donde nadie mira.
-        const salida = JSON.parse(r.stdout)
-        return Array.isArray(salida) ? salida : salida.rows
+        const salida = JSON.parse(p.stdout)
+        return { ok: true, valor: Array.isArray(salida) ? salida : salida.rows }
       } catch { /* reintenta */ }
     }
-    ultimo = ((r.stderr || r.stdout) || '').trim()
-  }
-  morir(`La consulta falló tras 4 intentos: ${ultimo.slice(-300)}`)
+    return { ok: false, error: ((p.stderr || p.stdout) || '').trim() }
+  })
+  if (r.ok) return r.valor
+  if (r.sinRed) morir(`Sin red durante ${duracion(PACIENCIA_RED_MS)} a mitad del volcado. Hoy no hay copia.`)
+  morir(`La consulta falló tras ${PAUSAS_REINTENTO_MS.length} intentos: ${explicarFallo(r.ultimo.slice(-300))}`)
 }
 
 /** Las tablas que existan AHORA, más las cuentas. Sin lista escrita a mano. */
@@ -298,6 +420,13 @@ function main(argv) {
   const ref = proyecto()
   const clave = contrasena()
   mkdirSync(DESTINO, { recursive: true })
+
+  // Primero la red, y después el nombre: si la espera dura hasta las nueve,
+  // la copia se llama de las nueve, que es de cuando son los datos.
+  if (!esperarRed().ok) {
+    morir(`Sin red durante ${duracion(PACIENCIA_RED_MS)}. Hoy no hay copia; mañana se vuelve a intentar.`)
+  }
+  mantenerDespierto()
 
   // Segundos en el sello y negativa a sobrescribir: con resolución de minuto,
   // dos respaldos seguidos se pisan en silencio, que es la peor forma de

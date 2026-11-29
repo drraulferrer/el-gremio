@@ -10,8 +10,14 @@
 //
 // 1. NADA DE CULPA. Ni «has fallado», ni «llevas X días sin hacer nada»,
 //    ni cuentas de lo que no se hizo. Esto lo va a leer una niña de once
-//    años en su móvil, y la app no puede ser una voz que riñe. Se pica,
-//    se echa de menos y se reta; no se reprocha.
+//    años en su móvil, y la app no puede ser una voz que riñe. Tampoco una
+//    que suplica: «te echo de menos» se permitió hasta la 062, y siete
+//    semanas llegando cada tarde a un móvil que no abría la app mostraron
+//    que, repetido, es otra forma de pedir cuentas. Se pica y se reta; no
+//    se reprocha ni se ruega.
+//
+//    Cuántas veces se escribe no se decide aquí, sino en `toca_avisar`
+//    (migración 062): tras 1, 3 y 7 días sin actividad, y luego silencio.
 //
 // 2. SIN MARCA DE GÉNERO. Ni una sola forma que haya que concordar: en
 //    esta casa hay dos niñas, dos adultos y un perfil que puede no haber
@@ -58,10 +64,10 @@ const RACHA_RIESGO: Plantilla[] = [
 ]
 
 const VUELVE: Plantilla[] = [
-  ({ nombre }) => ({ titulo: 'Te echo de menos', cuerpo: `El gremio está muy tranquilo sin ti, ${nombre}.` }),
+  ({ nombre }) => ({ titulo: `${nombre}, ¿una rápida?`, cuerpo: 'Hay misiones de dos minutos. Con una ya empieza la racha.' }),
   () => ({ titulo: '¿Vuelves?', cuerpo: 'Prometo empezar por una misión de las cortas.' }),
   () => ({ titulo: 'Aquí sigue todo', cuerpo: 'Tus misiones, tus monedas y una racha por empezar.' }),
-  ({ nombre }) => ({ titulo: `Se te echa en falta`, cuerpo: `${nombre}, ¿empezamos otra racha hoy?` }),
+  ({ nombre }) => ({ titulo: 'Racha nueva', cuerpo: `${nombre}, ¿la empezamos hoy?` }),
   () => ({ titulo: 'A que no…', cuerpo: 'A que no arrancas una racha nueva justo hoy.' })
 ]
 

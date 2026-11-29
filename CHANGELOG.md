@@ -18,6 +18,27 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.42.4 · 29 de noviembre de 2026
+
+**Los avisos saben callarse.** Mientras el gremio se mueve, llegan como siempre.
+Cuando se para, se avisa al día siguiente, a los tres días y a la semana, y
+después nada hasta que alguien vuelva. Entre el 5 de octubre y el 26 de
+noviembre, con la app sin abrir, llegaron 157 avisos; con esta regla habrían
+sido 11.
+
+Ya no se dice «Te echo de menos» ni «Se te echa en falta». Repetido cada tarde a
+un móvil que no abría la app, sonaba a reproche.
+
+**El respaldo de cada noche espera a tener red.** Hubo trece noches sin copia
+entre septiembre y noviembre: el Mac despertaba dos segundos con batería y el
+respaldo se rendía antes de que hubiera conexión. Ahora espera, y la copia sale
+en el primer despertar con red, que en la práctica es cuando alguien abre el
+portátil.
+
+Trae la migración 062, que el cliente no lee: volver a la 2.42.3 es seguro.
+
+---
+
 ## 2.42.3 · 31 de agosto de 2026
 
 **Cada persona tiene su cara en todas partes.** En el panel seguían saliendo los

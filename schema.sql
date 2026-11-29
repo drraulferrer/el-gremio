@@ -2637,7 +2637,16 @@ grant execute on function public.claim_streak(uuid, integer) to authenticated;
 --   racha_riesgo → tiene racha viva y hoy aún no ha validado nada
 --   sin_validar  → adulto con misiones esperando (es el cuello de botella
 --                  real: si nadie valida, el gremio se para)
---   vuelve       → lleva 2 días o más sin aparecer
+--   vuelve       → ha perdido la racha y no ha aparecido hoy
+-- Y de noche, aparte (`motivo_noche`):
+--   sin_programar → adulto sin el plan de mañana
+--
+-- SABEN CALLARSE (migración 062). Mientras hay movimiento, como siempre;
+-- cuando se para, se avisa tras 1, 3 y 7 días completos sin actividad y
+-- después silencio hasta que alguien vuelva. «vuelve» mide la ausencia de
+-- la persona; validar y programar, la del gremio. Hasta la 062 no había
+-- freno y del 5-oct al 26-nov de 2026 salieron 157 avisos a una casa que no
+-- abría la app.
 --
 -- Quien ya ha hecho algo hoy NO recibe nada: ya está dentro, y avisar a
 -- quien acaba de cumplir es la forma más rápida de que silencie la app.
@@ -2645,6 +2654,19 @@ grant execute on function public.claim_streak(uuid, integer) to authenticated;
 -- recibe nada: avisar de que se va a perder la racha por no hacer lo que
 -- no hay que hacer es la clase de aviso que hace que se apaguen todos.
 -- ------------------------------------------------------------------
+
+-- La lista de días vive aquí y solo aquí. Cuerpo sin acentos e idéntico al
+-- de la 062: `pg_proc.prosrc` guarda los comentarios.
+create or replace function public.toca_avisar(p_dias_sin_actividad integer)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $fn$
+  -- 0 es que hay movimiento: hoy o ayer paso algo. Despues, 1, 3 y 7 dias
+  -- completos sin nada, y ya no se insiste. Un null no avisa.
+  select coalesce(p_dias_sin_actividad in (0, 1, 3, 7), false)
+$fn$;
 
 -- `security_invoker = true` NO es opcional. Desde Postgres 15 una vista se
 -- ejecuta por defecto con los permisos de su DUEÑO, así que sin esta línea
@@ -2674,14 +2696,29 @@ actividad as (
              and (c.resolved_at at time zone f.timezone)::date = h.dia) as hechas_hoy,
          (select max((c.resolved_at at time zone f.timezone)::date) from public.completions c
            where c.profile_id = p.id and c.status = 'aprobado' and c.resolved_at is not null) as ultimo_dia,
+         -- Para quien no ha hecho nada nunca: su ausencia cuenta desde el alta.
+         (p.created_at at time zone f.timezone)::date as alta,
+         -- El último movimiento de la casa: una misión pedida, una resuelta
+         -- o un plan de mañana. `greatest` ignora los null, así que un gremio
+         -- sin nada de eso cuenta desde que nació.
+         greatest(
+           (select max(greatest((c.requested_at at time zone f.timezone)::date,
+                                (c.resolved_at at time zone f.timezone)::date))
+              from public.completions c
+             where c.family_id = p.family_id),
+           (select max((pl.created_at at time zone f.timezone)::date)
+              from public.plan_diario pl
+             where pl.family_id = p.family_id),
+           (f.created_at at time zone f.timezone)::date
+         ) as ultimo_del_gremio,
          (select count(*) from public.completions c
            where c.family_id = p.family_id and c.status = 'pendiente') as por_validar,
          public.streak_days(p.id, f.timezone) as racha,
          -- ¿Hoy no le tocaba nada? Entonces no hay de qué avisarle.
          public.sin_mision_ese_dia(p.id, h.dia) as dia_libre,
          -- ¿El gremio ya ha programado mañana? Si no hay ninguna fila para
-         -- el día siguiente, el adulto recibe el recordatorio de noche. La
-         -- franja la decide la función de envío, no la vista.
+         -- el día siguiente, el adulto puede recibir el recordatorio de
+         -- noche. Si lo recibe o no lo dice `motivo_noche`, abajo.
          not exists (
            select 1 from public.plan_diario pl
             where pl.family_id = p.family_id and pl.dia = h.dia + 1
@@ -2695,6 +2732,13 @@ actividad as (
      -- adulto de algo que no puede hacer. Y una mascota, por razones que
      -- no hace falta explicar.
      and p.role not in ('peque','mascota')
+),
+ausencias as (
+  -- Días COMPLETOS sin actividad: si fue hoy o ayer, 0.
+  select a.*,
+         greatest(a.dia - coalesce(a.ultimo_dia, a.alta) - 1, 0) as ausencia,
+         greatest(a.dia - a.ultimo_del_gremio - 1, 0) as ausencia_gremio
+    from actividad a
 )
 select a.profile_id,
        a.family_id,
@@ -2713,14 +2757,24 @@ select a.profile_id,
          -- hizo algo». Eran lo mismo hasta que hubo días neutros por
          -- medio: ayer puede ser un martes libre y la racha seguir
          -- entera. Una sola definición, y es la que paga los hitos.
+         -- No lleva freno: solo existe el día siguiente a haber hecho algo.
          when not a.dia_libre and a.racha > 0 then 'racha_riesgo'
-         when a.role = 'adulto' and a.por_validar > 0 then 'sin_validar'
+         when a.role = 'adulto' and a.por_validar > 0 and public.toca_avisar(a.ausencia_gremio) then 'sin_validar'
          when a.dia_libre then null
-         else 'vuelve'
+         when public.toca_avisar(a.ausencia) then 'vuelve'
        end as motivo,
        a.por_validar,
-       a.sin_plan_manana
-  from actividad a;
+       a.sin_plan_manana,
+       -- Las tres siguientes, nuevas en la 062 y al final: `create or
+       -- replace view` no admite otra cosa. Las dos ausencias están para
+       -- poder mirar desde el editor por qué alguien recibe un aviso, o por
+       -- qué ya no.
+       a.ausencia,
+       a.ausencia_gremio,
+       case
+         when a.role = 'adulto' and a.sin_plan_manana and public.toca_avisar(a.ausencia_gremio) then 'sin_programar'
+       end as motivo_noche
+  from ausencias a;
 
 grant select on public.push_pendientes to authenticated;
 

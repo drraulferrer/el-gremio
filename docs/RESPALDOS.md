@@ -117,6 +117,71 @@ El `crontab` quedó con un comentario que apunta aquí, para quien lo mire.
 El log no va en `dist/`: cada `vite build` vacía esa carpeta y se llevaría el
 historial justo cuando hiciera falta mirarlo.
 
+### Noches sin red
+
+launchd recupera el disparo perdido, pero lo recupera **cuando el Mac despierta,
+y un DarkWake con batería puede durar dos segundos**. Entre el 12-sep y el
+27-nov de 2026 hubo trece noches sin copia por eso, todas con el mismo mensaje
+del CLI: «IPv6 is not supported on your current network».
+
+No era IPv6. `db query --linked` va por HTTPS a la API de gestión de Supabase y
+no necesita IPv6 (se comprobó el 27-nov en una red sin ruta IPv6, con
+`--debug`). El CLI dice «IPv6» ante cualquier fallo de red, como ya se había
+visto el 29-ago al restaurar (ver más abajo). Lo que pasaba lo enseña
+`pmset -g log` del 27-nov:
+
+```
+04:23:04  DarkWake from Deep Idle … Using BATT
+04:23:05  (launchd dispara el respaldo)
+04:23:06  Entering Sleep state due to 'Sleep Service Back to Sleep'
+```
+
+Los cuatro reintentos iban seguidos, sin pausa, y se gastaban en esos dos
+segundos, antes de que hubiera red.
+
+Desde el 27-nov:
+
+- **Sin red, espera.** `esperarRed()` comprueba la API cada minuto durante un
+  máximo de doce horas. El proceso se duerme con el Mac y sigue al despertar,
+  así que la copia sale en el primer despertar con conexión, como muy tarde
+  cuando alguien abre el portátil. Doce horas cubren la noche y la mañana, y
+  se rinde mucho antes de las 4:23 siguientes.
+- **La copia se nombra al tener red**, no al arrancar. Eso no la acerca a la
+  hora de los datos tanto como se pensó: dos segundos de DarkWake bastan para
+  que la comprobación de red pase, y el volcado termina horas después (ver la
+  tabla de abajo).
+- **Pausas entre reintentos** (0, 5, 20 y 60 s), y antes de cada uno se vuelve a
+  mirar la red.
+- **`caffeinate -i -t 900 -w <pid>`** durante el volcado. **No alarga un
+  DarkWake con batería.** El Mac vuelve a dormirse por «Sleep Service Back to
+  Sleep», que no respeta la aserción `PreventUserIdleSystemSleep`. Se deja porque
+  no estorba y con el Mac despierto sí sirve.
+- **El error dice lo que suele ser.** Si el CLI vuelve a decir «IPv6», el log
+  añade que casi siempre es que no había red y remite aquí.
+
+Las dos primeras noches con el código nuevo, según el log y `pmset -g log`:
+
+| noche | arranca | qué pasó | copia lista |
+|---|---|---|---|
+| 28-nov | 04:31:37, DarkWake de 16 s | a las 08:09 una consulta se encontró sin red; volvió a las 08:50, tras 41 min | 09:18 |
+| 29-nov | 04:25:37, DarkWake de 2 s | sin aviso de red; el Mac durmió hasta que se abrió la tapa (09:36:18) | 09:37 |
+
+Las dos noches la aserción de `caffeinate` siguió viva toda la espera (4 h 47 min
+y 5 h 12 min) y el Mac se durmió igual. Así que **la copia sale, de hecho,
+cuando alguien abre el portátil**, no a las 4:23.
+
+Y eso tiene un coste que antes no había: el script hace **una consulta por
+tabla**, así que un volcado repartido en cinco horas tiene cada tabla de un
+momento distinto. De madrugada lo normal es que nadie escriba, pero una fila
+escrita a media mañana puede quedar en una tabla y faltarle a otra de la que
+depende, y entonces restaurar podría fallar por la clave ajena. **Está sin
+resolver.** El arreglo barato es repetir el volcado entero si el primero tardó
+más de unos minutos: en ese momento el Mac está despierto y la segunda pasada
+tarda un minuto.
+
+Lo que sigue igual: **el log solo lo mira quien lo abre.** Un fallo que dure
+varias noches seguirá sin avisar a nadie.
+
 ## Qué guarda, y qué no
 
 Todas las tablas de `public` **que existan en ese momento**. No hay lista escrita

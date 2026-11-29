@@ -7342,9 +7342,89 @@ resto que había: **un `.avatar` cuyo borde toma el color del perfil y cuyo
 contenido es su emoji**. Eso es lo que vigila `tests/retratos.test.js`, más que
 las cuatro pantallas del panel importen la pieza que dibuja personas.
 
+## 7cj. Los avisos saben callarse, y el respaldo espera a la red (27 de noviembre) · migración 062
+
+**Tres meses sin sesión.** La revisión del 27-nov encontró la app sana por
+dentro (2.42.3 en producción, 1.690 tests en verde, `descuadre_saldos()` y
+`informes_fallo` vacíos, ningún error en `salud_diaria` desde mediados de
+septiembre) y parada por fuera: la última misión se pidió el 4-oct. La app, en
+cambio, no había dejado de escribir.
+
+### Los avisos
+
+Del 5-oct al 26-nov, 53 días, `push_log` registra **157 avisos entregados a una
+casa que no abría la app**: 52 «vuelve» a un junior («Te echo de menos», «Se te
+echa en falta», «¿Vuelves?»), 52 «sin validar» y 53 «sin programar» a un
+adulto. La causa estaba a la vista: `push_pendientes` calculaba `ultimo_dia`
+desde la 019 y ninguna rama del `case` lo leía.
+
+La regla de la 062: **mientras hay movimiento, como siempre; cuando se para, se
+avisa tras 1, 3 y 7 días completos sin actividad, y después silencio** hasta que
+alguien vuelva. La lista vive en `toca_avisar()` y en ningún otro sitio.
+«vuelve» mide a la persona (`ausencia`); validar y programar miden al gremio
+(`ausencia_gremio`: una misión pedida, una resuelta o un plan de mañana), porque
+la cola y el plan son de la casa. Simulado sobre el mismo periodo salen **11
+avisos en vez de 157**. «Racha en riesgo» no lleva freno: solo existe el día
+siguiente a haber hecho algo.
+
+Lo que acompaña:
+
+- **La noche se decide en la vista** (`motivo_noche`). Era el único «a quién»
+  que vivía en la función de envío, y el freno no habría llegado a ella.
+  **`notificar` redesplegada: versión 6, `verify_jwt=false`**, con el comando de
+  §8, «La Edge Function `notificar` ya está al día», y comprobada con una
+  llamada sin secreto, que devuelve el 401 de la propia función.
+- **Fuera «Te echo de menos» y «Se te echa en falta».** La regla 1 de
+  `mensajes.ts` permitía echar de menos; repetido cada tarde a un móvil que no
+  abría la app, era otra forma de pedir cuentas. `tests/mensajes.test.js` lo
+  vigila.
+- **El orden de despliegue importa:** primero la vista, después la función. La
+  función vieja funciona con la vista nueva, porque las columnas nuevas van al
+  final; la nueva con la vista vieja dejaría la noche muda.
+
+Comprobado contra la base: `security_invoker` sigue puesto (un `create or
+replace view` sin `with (...)` lo borra), `toca_avisar(0..9)` da
+`t t f t f f f t f f`, y el `md5(prosrc)` coincide con la 062 y con
+`schema.sql`.
+
+### El respaldo
+
+Trece noches sin copia entre el 12-sep y el 27-nov, todas con «IPv6 is not
+supported on your current network». **No era IPv6**: el 27-nov se propuso
+pasar al pooler IPv4, y era un error, porque `db query --linked` va por HTTPS.
+`pmset -g log` enseñó el mecanismo: un DarkWake con batería de dos segundos y
+cuatro reintentos sin pausa. Ahora el script espera a la red hasta doce horas,
+deja pausas entre reintentos y mantiene el Mac despierto durante el volcado.
+Detalle en `docs/RESPALDOS.md`, «Noches sin red».
+
+Probado con una copia real (`respaldo-2026-11-27-140536`, abierta y
+comprobada) y con las dos noches siguientes, que dieron copia las dos: el 28 el
+script esperó 41 minutos sin red y siguió solo. Pero **`caffeinate` no alarga
+el DarkWake**, y la copia sale cuando alguien abre el portátil (09:18 y 09:37).
+Repartido en horas, el volcado hace una consulta por tabla y cada tabla es de un
+momento distinto, y eso **está sin resolver**: el arreglo propuesto está en
+`docs/RESPALDOS.md`, «Noches sin red».
+
+### Lo que se vio en producción
+
+`notificar` v6 corrió el 27 y el 28 de punta a punta. Al adulto con aparato le
+llegaron «sin validar» a las 17:00 y «sin programar» a las 20:00 los dos días,
+y al junior con aparato, el 28, «racha en riesgo», porque el 27 había hecho
+misiones. Mientras la casa se mueve, el freno no interviene, que es lo pedido.
+
+Publicada como **2.42.4** el 29-nov. El cliente web no cambia: la versión sube
+para que el repositorio, producción y `app_logs.release` digan lo mismo.
+
+### Sin hacer, a propósito
+
+`push_log` sigue apuntando avisos de perfiles sin aparato: 371 «vuelve» de
+adultos con 0 entregados en el mismo periodo. Con el freno se quedan en una
+fracción, y quitarlos del todo exigiría tocar el orden «apuntar antes de
+enviar», que está razonado en la cabecera de `notificar`.
+
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al cerrar el 31-ago-2026, por la noche.**
+**Estado al 29-nov-2026.** Lo de abajo es del 31-ago salvo lo que dice §7cj.
 
 ## Dónde está todo
 
@@ -7354,8 +7434,9 @@ las cuatro pantallas del panel importen la pieza que dibuja personas.
 | Versión desplegada | **2.42.3** · `npm run health` en verde · `90b2d80`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.42.3 (`deploy-2026-08-31-1051`) |
 | Nada sin publicar | el repo y producción sirven lo mismo |
-| Migraciones aplicadas | hasta la **061**. La siguiente libre es la **062** |
-| Tests | 1690 en 91 ficheros |
+| Migraciones aplicadas | hasta la **062** (27-nov). La siguiente libre es la **063** |
+| Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
+| Tests | 1717 en 93 ficheros |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de
@@ -7447,6 +7528,13 @@ Y dos cosas que no son de ninguna fase y siguen abiertas:
    gremio pueda tener personas que no viven juntas, **hay que volver ahí**.
 6. **El PIN se comprueba en el cliente.** La matriz de capacidades ya dice
    cuándo hace falta; verificarlo en servidor es otra tanda.
+7. **Rotar los secretos.** `npm run secrets:check` daba 104 días el 27-nov,
+   con un máximo de 90. El procedimiento está en `docs/ROTACION-SECRETOS.md`.
+8. **Dependencias, del 27-nov.** En producción solo hay un aviso leve: DOMPurify,
+   que trae `posthog-js` (la app no lo usa directamente) y que se arregla
+   subiendo `posthog-js` de la 1.420 a la 1.455. Las dos críticas y las cinco
+   altas son de la cadena de desarrollo (vitest, vite, esbuild) y no llegan a
+   elgremioapp.com.
 
 ## Tres trampas de hoy, para no repetirlas
 

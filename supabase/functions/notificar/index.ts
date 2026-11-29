@@ -67,15 +67,20 @@ interface Pendiente {
   motivo: Motivo | null
   por_validar: number
   sin_plan_manana: boolean
+  // Desde la 062. Las ausencias no se usan aquí: están en la vista para
+  // poder mirar desde el editor por qué alguien recibe un aviso o ya no.
+  ausencia: number
+  ausencia_gremio: number
+  motivo_noche: Motivo | null
 }
 
 async function repartir(forzarFranja: Franja | null) {
   const db = createClient(url, servicio, { auth: { persistSession: false } })
   const resumen = { candidatos: 0, avisados: 0, enviados: 0, caducadas: 0, saltados: [] as string[] }
 
-  // Sin filtro por motivo: un candidato de NOCHE (adulto sin plan de
-  // mañana) puede tener el motivo de tarde en null y aun así necesitar
-  // aviso. La franja y el motivo los decide el bucle, no el filtro.
+  // Sin filtro por motivo: un candidato de NOCHE puede tener el motivo de
+  // tarde en null y aun así necesitar aviso. La franja la decide el bucle;
+  // el motivo de cada franja, la vista.
   const { data, error } = await db.from('push_pendientes').select('*')
   if (error) throw error
 
@@ -90,12 +95,12 @@ async function repartir(forzarFranja: Franja | null) {
       continue
     }
 
-    // Cada franja tiene su motivo. La noche es SOLO el recordatorio de
-    // programar, y solo para el adulto que no ha dejado plan de mañana; la
-    // tarde, lo de siempre (racha, validar, vuelve).
-    const motivo: Motivo | null = franja === 'noche'
-      ? (p.role === 'adulto' && p.sin_plan_manana ? 'sin_programar' : null)
-      : p.motivo
+    // Cada franja tiene su motivo, y los dos los decide la vista. La noche
+    // es SOLO el recordatorio de programar; la tarde, lo de siempre (racha,
+    // validar, vuelve). Hasta la 062 la noche se decidía aquí, con
+    // `sin_plan_manana`, y era el único «a quién» que vivía fuera del SQL:
+    // por eso el freno de los avisos no habría llegado a ella.
+    const motivo: Motivo | null = franja === 'noche' ? p.motivo_noche : p.motivo
     if (!motivo) {
       resumen.saltados.push(`${p.name}: nada que decir de ${franja}`)
       continue

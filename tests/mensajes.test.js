@@ -6,11 +6,22 @@ const BASE = { nombre: 'Junior', n: 12, dia: '2026-08-16', profileId: 'p1' }
 
 describe('el tono de los avisos', () => {
   it('ninguna frase riñe: nada de fallar, deber ni llevar sin', () => {
-    // Esto lo lee una niña de once años en su móvil. La app puede picar,
-    // echar de menos y retar; no puede reprochar.
+    // Esto lo lee una niña de once años en su móvil. La app puede picar y
+    // retar; no puede reprochar.
     const prohibidas = /has fallado|no has hecho|llevas .* sin|deberías|tienes que|otra vez sin|perdid/i
     for (const a of todasLasPlantillas()) {
       expect(`${a.titulo} ${a.cuerpo}`, `frase con reproche: ${a.titulo}`).not.toMatch(prohibidas)
+    }
+  })
+
+  it('y tampoco se hace la víctima: la app no echa de menos a nadie', () => {
+    // Hasta la 062 se permitía. Durante siete semanas «Te echo de menos» y
+    // «Se te echa en falta» llegaron cada tarde al móvil de un junior que no
+    // abría la app, y repetida a diario la frase deja de ser un guiño: es una
+    // voz que pide cuentas. Se pica y se reta; no se suplica.
+    const victimismo = /echo de menos|echa(mos)? de menos|echa en falta|sin ti\b|te extraño|por favor/i
+    for (const a of todasLasPlantillas()) {
+      expect(`${a.titulo} ${a.cuerpo}`, `frase que suplica: ${a.titulo}`).not.toMatch(victimismo)
     }
   })
 
