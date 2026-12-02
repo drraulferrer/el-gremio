@@ -7523,7 +7523,7 @@ en la web, y gh-pages queda a la par con la etiqueta
 Lo siguiente es la fase 4: la lista para adultos de lo marcado en la
 nevera, con deshacer y elogio a posteriori.
 
-## 7cm. Una pasada de unslop por toda la app (2 de diciembre) · 2.44.1 SIN COMITEAR · sin migración
+## 7cm. Una pasada de unslop por toda la app (2 de diciembre) · 2.44.1 EN PRODUCCIÓN · sin migración
 
 Raúl pidió instalar dos skills de GitHub y aplicarlas a la estética y los
 textos: `heydamir/unslop` (superficie) y `felipebasurto/unslop-ui` (textos de
@@ -7557,6 +7557,10 @@ es parte de la dirección. Quedan como propuesta, no como cambio.
 Encontrado de paso y sin arreglar: con mascota, la barra del panel tiene siete
 pestañas y «Mascotas» no cabe por 1 px a 400 de ancho (ya pasaba antes).
 
+Comiteada en `5c57071` y publicada el 2-dic: `npm run health` da la 2.44.1
+en la web, y gh-pages queda a la par con la etiqueta
+`deploy-2026-12-02-2033`.
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
@@ -7568,9 +7572,9 @@ pestañas y «Mascotas» no cabe por 1 px a 400 de ancho (ya pasaba antes).
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.44.0** · `npm run health` en verde · `e1b6326`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.44.0 (`deploy-2026-12-02-2015`) |
-| Sin publicar | la **2.44.1**, la pasada de unslop (§7cm), sin comitear. Después, la fase 4 del calendario: lo marcado en la nevera, para adultos (§7cl y `docs/CALENDARIO.md`) |
+| Versión desplegada | **2.44.1** · `npm run health` en verde · `5c57071`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.44.1 (`deploy-2026-12-02-2033`) |
+| Sin publicar | nada. Lo siguiente es la fase 4 del calendario: lo marcado en la nevera, para adultos (§7cl y `docs/CALENDARIO.md`) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |

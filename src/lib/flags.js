@@ -20,7 +20,7 @@ const DEFECTOS = {
   // lo apaga sin esperar a un despliegue.
   luzAmbiental: true,
   // Si las manchas de luz se desplazan. Apagada por defecto desde la
-  // 2.45.0: la luz se queda, porque el cristal necesita ese color para
+  // 2.44.1: la luz se queda, porque el cristal necesita ese color para
   // refractar, pero quieta. Una mancha que deriva sin parar no dice nada
   // del gremio y gasta batería; quien la quiera la enciende en su aparato.
   luzEnMovimiento: false,
