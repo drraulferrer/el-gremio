@@ -307,8 +307,10 @@ const PASOS_MAPA = [
         <div className="carta">
           <strong>Validar</strong>
           <div className="suave">
-            Lo pendiente. Tocas un elogio y con eso queda validada. Debajo, «Hecho hoy» por si hay que
-            deshacer algo, y «Devuelto hoy» con lo que no validaste y el motivo que escribiste.
+            Lo pendiente. Tocas un elogio y con eso queda validada. Si hay tablet en la nevera, «Marcado en
+            la nevera» enseña lo de hoy y de ayer que contó sin pasar por ti, para ponerle el elogio que no
+            tuvo o deshacerlo. Debajo, «Hecho hoy» por si hay que deshacer algo, y «Devuelto hoy» con lo que
+            no validaste y el motivo que escribiste.
           </div>
         </div>
         <div className="carta">
@@ -351,7 +353,10 @@ const PASOS_MAPA = [
         </div>
         <div className="carta">
           <strong>En el panel</strong>
-          <div className="suave">Validar › «Hecho hoy», con un botón de deshacer por cada misión del día.</div>
+          <div className="suave">
+            Validar › «Hecho hoy», con un botón de deshacer por cada misión del día. Lo marcado en la nevera
+            se deshace desde su propia sección, hasta el día siguiente.
+          </div>
         </div>
         <div className="carta">
           <strong>En tu lista</strong>

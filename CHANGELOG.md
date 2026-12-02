@@ -18,6 +18,30 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.45.0 · 2 de diciembre de 2026
+
+**Lo marcado en la nevera, en el panel.** Es la fase 4 del calendario
+(`docs/CALENDARIO.md`). Desde la 2.44.0, lo que se marca en la tablet de la
+cocina cuenta en el acto, sin que un adulto lo valide, y con eso se perdía
+el elogio, que es lo que más respaldo tiene de todo el reconocimiento. Ahora
+Validar tiene, después de los canjes, una sección «Marcado en la nevera» con
+lo de hoy y de ayer que contó sin pasar por nadie y todavía no tiene elogio.
+Cada tarjeta dice quién y cuándo («Leo · ayer a las 20:40»), y lleva dos
+botones: «Elogiar», que abre las mismas frases de la validación, y
+«Deshacer», que devuelve XP y Talis.
+
+La lista no es una cola: no suma en el contador de Validar, y lo que nadie
+elogia sale solo al acabar el día siguiente. Las tarjetas van cerradas
+porque una nevera de verdad marca quince cosas al día, y abiertas
+empujarían los canjes fuera de la pantalla. Las mascotas no entran: su
+elogio sería para quien lo hizo, que no tiene dónde verlo. Lo elogiado hoy
+pasa a «Hecho hoy» con su elogio y la marca «en la nevera».
+
+Un elogio no pisa otro: si dos adultos repasan a la vez, el segundo recibe
+«Esa marca ya tiene elogio, o ya no está». Sin migración: la política de
+`completions` ya dejaba escribir el elogio. El backend de la demo aprende
+`is()` y a devolver las filas de un `update` con `select()`, como PostgREST.
+
 ## 2.44.1 · 2 de diciembre de 2026
 
 **Una pasada de unslop por toda la app.** Se pasaron dos skills que buscan los

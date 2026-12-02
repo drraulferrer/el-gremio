@@ -7561,11 +7561,40 @@ Comiteada en `5c57071` y publicada el 2-dic: `npm run health` da la 2.44.1
 en la web, y gh-pages queda a la par con la etiqueta
 `deploy-2026-12-02-2033`.
 
+## 7cn. Lo marcado en la nevera, en el panel: fase 4 (2 de diciembre) · 2.45.0 SIN COMITEAR · sin migración
+
+La fase 4 del calendario. En Validar, después de los canjes, «Marcado en la
+nevera» enseña lo que contó en la tablet sin pasar por un adulto y todavía
+no tiene elogio, de hoy y de ayer. Detalle y razones en `docs/CALENDARIO.md`,
+«Lo marcado en la nevera, en el panel».
+
+- **El código**: `src/lib/repasoNevera.js` (qué entra, el ayer a prueba de
+  cambio de hora, «a la 1:30» y «a las 8:05», el texto del elogio),
+  `elogiarDespues` en `src/lib/accionesNevera.js` y
+  `src/screens/RepasoNevera.jsx`, que se monta en `ParentPanel.jsx`.
+  Tests en `tests/nevera-repaso.test.js` (8).
+- **Sin migración**: el elogio se escribe con un `update` a `completions`
+  filtrado por `canal = 'nevera'` y `praise is null`, que la política
+  `familia_miembro` ya permitía. El backend de la demo aprende `is()` y a
+  devolver las filas de un `update` con `select()`.
+- **Decisiones**: hoy y ayer, nada más; sin mascotas; tarjetas cerradas
+  con «Elogiar» y «Deshacer»; deshacer llega hasta ayer porque nadie lo
+  validó; no es una cola, así que no suma en el contador ni tiene «visto».
+  Lo elogiado hoy pasa a «Hecho hoy» con «en la nevera».
+- **El recorrido** cuenta la sección nueva en la tarjeta de Validar y en
+  «Si te equivocas».
+
+Probado en la demo a 400 px: lo de Mia (hoy) y Leo (ayer) sale y lo del
+perro y lo de hace tres días no; elogiar con una frase y con texto propio
+lo guarda y lo saca de la lista; deshacer una marca de ayer la borra y le
+quita a Leo los 15 XP y 8 Talis. `npm run verify` en verde, 1862 tests en
+100 ficheros. El PIN de la demo quedó en un valor de prueba.
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl y §7cm.
+**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl, §7cm y §7cn.
 
 ## Dónde está todo
 
@@ -7574,7 +7603,7 @@ en la web, y gh-pages queda a la par con la etiqueta
 | Repositorio | `~/el-gremio`, rama `main` |
 | Versión desplegada | **2.44.1** · `npm run health` en verde · `5c57071`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.44.1 (`deploy-2026-12-02-2033`) |
-| Sin publicar | nada. Lo siguiente es la fase 4 del calendario: lo marcado en la nevera, para adultos (§7cl y `docs/CALENDARIO.md`) |
+| Sin publicar | la **2.45.0**, la fase 4 del calendario (§7cn), sin comitear |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |

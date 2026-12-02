@@ -33,7 +33,8 @@ Los contrapesos que se ponen son tres:
 - **Deshacer.** Diez segundos para deshacer el toque en la propia tablet, y
   después desde el panel con `undo_completion`, que ya existe.
 - **El elogio llega después.** Los adultos ven en el panel lo marcado en la
-  nevera y pueden añadir el elogio cuando lo vean (fase 4).
+  nevera y pueden añadir el elogio cuando lo vean (fase 4, 2.45.0: ver «Lo
+  marcado en la nevera, en el panel»).
 
 **Hora exacta.** Se permite también «sin hora» (todo el día), porque un
 cumpleaños no tiene hora y obligar a poner una fabricaría datos falsos. Lo
@@ -190,6 +191,43 @@ lugar del selector de perfiles, y:
   el canal de tiempo real que ya usa la app, con `agenda` añadida.
 - **Salir del modo nevera, colocar y editar** piden el PIN de adulto.
 
+## Lo marcado en la nevera, en el panel
+
+**Hecho en la 2.45.0** (2-dic). En Validar, después de los canjes, una
+sección «Marcado en la nevera» con lo que contó en la tablet sin pasar por
+un adulto. El código: `src/lib/repasoNevera.js` (qué entra y cómo se dice
+la hora, con tests), `elogiarDespues` en `src/lib/accionesNevera.js` y
+`src/screens/RepasoNevera.jsx`.
+
+- **Qué entra.** Lo de `canal = 'nevera'`, aprobado y sin elogio, de hoy y
+  de ayer en la zona del gremio. Ayer entra porque lo de la noche se repasa
+  a la mañana siguiente; más atrás, un elogio ya no dice nada. Ayer se
+  calcula desde el mediodía de ayer, porque el día que se retrasa la hora
+  dura 25 y restar 24 horas a las 23:30 cae en el mismo día.
+- **Sin mascotas.** Su elogio sería para quien lo hizo (`registrado_por`),
+  y esa persona no tiene dónde verlo. Lo de la mascota sigue en «Hecho hoy».
+- **Cada tarjeta, cerrada.** Cara, misión, «Leo · ayer a las 20:40» y dos
+  botones: «Elogiar», que abre las mismas frases de la validación (cada una
+  ES el botón, más «Escribir otro»), y «Deshacer». Cerrada porque una
+  nevera de verdad marca quince cosas al día.
+- **El elogio no pisa.** Se escribe con un `update` filtrado por
+  `canal = 'nevera'` y `praise is null`: si otro adulto se adelantó, el
+  segundo recibe «Esa marca ya tiene elogio, o ya no está». La política
+  `familia_miembro` de `completions` ya permitía escribir, así que no hubo
+  migración.
+- **Deshacer llega hasta ayer**, no solo hoy como en «Hecho hoy». Allí
+  deshacer lo antiguo es reescribir algo que un adulto validó; aquí nadie
+  lo validó, y el repaso es la validación que faltó.
+- **No es una cola.** No suma en el contador de Validar ni tiene «visto»:
+  lo que nadie elogia sale de la lista al acabar el día siguiente. Una vez
+  elogiado, lo de hoy pasa a «Hecho hoy» con su elogio y la marca «en la
+  nevera»; lo de ayer se ve en el historial y en el muro de esa persona.
+
+Si la familia quisiera una cola de verdad, con «visto sin elogio», haría
+falta una columna (`completions.repasado_at`) y una migración. Se dejó
+fuera a propósito: obliga a despachar cada marca, y eso es lo que la
+nevera vino a quitar.
+
 ## Fases
 
 | Fase | Qué | Se ve |
@@ -197,7 +235,7 @@ lugar del selector de perfiles, y:
 | 1 | Migración 063, su espejo en `schema.sql`, `src/lib/calendario.js`, el backend simulado y los tests | Nada todavía. La migración se aplica en producción con la fase 2 |
 | 2 | El calendario en la app: día, semana y mes; colocar misiones, crear eventos y la hora habitual en el editor de misiones. Hecha el 2-dic, con la 063 aplicada ese día | 2.43.0 |
 | 3 | El modo nevera: disposición de tablet, marcar con confirmación, deshacer, vuelta a hoy, pantalla encendida. Hecha el 2-dic, con la semana y el mes para lo puntual | 2.44.0 |
-| 4 | Lo marcado en la nevera: lista para adultos, deshacer y elogio a posteriori | parche o menor |
+| 4 | Lo marcado en la nevera: lista para adultos, deshacer y elogio a posteriori. Hecha el 2-dic, sin migración | 2.45.0 |
 
 ## Lo que queda abierto
 

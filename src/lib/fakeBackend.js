@@ -100,6 +100,14 @@ class Consulta {
     return this
   }
 
+  // `is` con null, como en PostgREST: el elogio a posteriori de la nevera
+  // solo escribe donde no había. Una fila sin la columna cuenta como null,
+  // que es lo que devolvería la base.
+  is(columna, valor) {
+    this.nulos = [...(this.nulos || []), { columna, valor }]
+    return this
+  }
+
   // `in` existe porque la pantalla de Estado pide los registros de dos
   // niveles a la vez. Sin esto, la llamada revienta con «this.in is not
   // a function» SOLO en demo: producción funciona y la demo miente
@@ -156,6 +164,7 @@ class Consulta {
 
   coincide(fila) {
     return this.filtros.every((f) => fila[f.columna] === f.valor) &&
+      (this.nulos || []).every((n) => (fila[n.columna] ?? null) === n.valor) &&
       this.rangos.every((r) => (fila[r.columna] ?? '') >= r.valor) &&
       (this.conjuntos || []).every((c) => c.valores.includes(fila[c.columna]))
   }
@@ -323,7 +332,10 @@ class Consulta {
       }
       escribir({ ...db, [this.tabla]: siguientes })
       notificar()
-      return { data: null, error: null }
+      // Con `.select()` PostgREST devuelve las filas tocadas, y una lista
+      // vacía dice que el filtro no encontró ninguna.
+      const tocadas = this.retornar ? siguientes.filter((f, i) => f !== tabla[i]) : null
+      return { data: this.unico ? tocadas?.[0] || null : tocadas, error: null }
     }
 
     if (this.op === 'delete') {

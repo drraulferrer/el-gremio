@@ -15,6 +15,7 @@
 
 import { supabase, operacion } from './supabase'
 import { log, nuevoRequestId } from './log'
+import { revisarElogio } from './repasoNevera'
 
 /**
  * Apunta y aprueba una misión marcada en la tablet.
@@ -67,6 +68,37 @@ export async function marcarEnNevera({ family, perfil, reto, quien = null, clien
     }
   }
   return { ok: true, id: alta.data.id, mensaje: '' }
+}
+
+/**
+ * El elogio que no hubo en la nevera, añadido desde el panel (fase 4).
+ *
+ * Solo escribe si la marca es de la nevera y sigue sin elogio: con dos
+ * adultos mirando a la vez, el segundo no pisa las palabras del primero.
+ * El texto no va a los registros, que puede llevar nombres de la casa.
+ */
+export async function elogiarDespues({ id, texto, cliente = supabase }) {
+  const revision = revisarElogio(texto)
+  if (!revision.ok) return { ok: false, mensaje: revision.mensaje }
+
+  const { data, error, mensaje } = await operacion(
+    'nevera.elogio.error',
+    () =>
+      cliente
+        .from('completions')
+        .update({ praise: revision.texto })
+        .eq('id', id)
+        .eq('canal', 'nevera')
+        .is('praise', null)
+        .select(),
+    { completion_id: id }
+  )
+  if (error) return { ok: false, mensaje: mensaje || 'No se ha podido guardar el elogio.' }
+  if (!Array.isArray(data) || data.length === 0) {
+    return { ok: false, mensaje: 'Esa marca ya tiene elogio, o ya no está.' }
+  }
+  log.info('nevera.elogio_despues', { completion_id: id })
+  return { ok: true, mensaje: '' }
 }
 
 /** El «Deshacer» de la tablet: borra la marca y devuelve XP y Talis. */

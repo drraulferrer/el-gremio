@@ -59,6 +59,9 @@ import { flag } from '../lib/flags'
 import { campanaActiva, esDeOperacion, esfuerzoDeMision } from '../lib/limpieza'
 import ModoLimpieza from './ModoLimpieza'
 import Calendario from './Calendario'
+import RepasoNevera from './RepasoNevera'
+import { marcadoEnNevera } from '../lib/repasoNevera'
+import { elogiarDespues } from '../lib/accionesNevera'
 import { leerPerfil } from '../lib/gremios'
 
 export default function ParentPanel({ family, data, refresh, refreshFamily, onVerTutorial, onExit }) {
@@ -90,9 +93,15 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
   // Lo aprobado hoy, para poder deshacer un toque equivocado sin entrar
   // en la base de datos. Se limita al día en curso a propósito: deshacer
   // lo de la semana pasada ya no es corregir un error, es reescribir.
+  //
+  // Lo marcado en la nevera sin elogio va en su propia sección, con su
+  // propio «Deshacer», y no se repite aquí.
+  const deLaNevera = marcadoEnNevera({ completions: data.completions, perfiles: data.profiles })
+  const enRepaso = new Set(deLaNevera.map((i) => i.completion.id))
   const hoy = dayKey(new Date())
   const hechasHoy = data.completions
     .filter((c) => c.status === 'aprobado' && c.resolved_at && dayKey(new Date(c.resolved_at)) === hoy)
+    .filter((c) => !enRepaso.has(c.id))
     .sort((a, b) => new Date(b.resolved_at) - new Date(a.resolved_at))
 
   // Lo devuelto hoy. Faltaba: al pulsar «Todavía no» la misión salía de la
@@ -121,6 +130,13 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
     // donde la misión se valida pero el elogio se queda por el camino.
     if (mensaje) setAviso(mensaje)
     else if (!ok) setAviso('No se pudo validar la misión.')
+  }
+
+  async function elogiarLoDeLaNevera(id, texto) {
+    setAviso('')
+    const { ok, mensaje } = await elogiarDespues({ id, texto })
+    if (ok) await refresh()
+    else setAviso(mensaje || 'No se ha podido guardar el elogio.')
   }
 
   async function resolverCanje(id, estado) {
@@ -226,6 +242,17 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
               </div>
             )
           })}
+          {/* Después de los canjes: un premio que espera es alguien
+              esperando, y lo de la nevera ya contó. */}
+          <RepasoNevera
+            items={deLaNevera}
+            perfilDe={perfilDe}
+            retoDe={retoDe}
+            completions={data.completions}
+            onElogiar={elogiarLoDeLaNevera}
+            onDeshacer={deshacer}
+          />
+
           <div className="titulo-seccion">Hecho hoy · se puede deshacer</div>
           {hechasHoy.length === 0 && <div className="vacio">Todavía no hay nada conseguido hoy.</div>}
           {hechasHoy.map((c) => {
@@ -237,7 +264,10 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
                   <Retrato perfil={p} tamano={40} />
                   <div className="crece">
                     <strong>{ch?.emoji} {flex(ch?.title, generoDe(p)) || 'Misión'}</strong>
-                    <div className="suave">{p?.name} · +{c.xp} XP · +<Talis n={c.coins} /></div>
+                    <div className="suave">
+                      {p?.name} · +{c.xp} XP · +<Talis n={c.coins} />
+                      {c.canal === 'nevera' && <> · en la nevera</>}
+                    </div>
                   </div>
                   <button
                     className="btn btn-fantasma btn-mini"
