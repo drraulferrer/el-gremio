@@ -129,7 +129,9 @@ export function olvidarTodo(almacen = localStorage) {
     const claves = []
     for (let i = 0; i < almacen.length; i++) {
       const k = almacen.key(i)
-      if (k === CLAVE_ACTIVO || k === CLAVE_PERFIL_VIEJA || k?.startsWith(`${CLAVE_PERFIL}:`)) {
+      // `gremio_nevera` es CLAVE_NEVERA de nevera.js, escrita a mano para no
+      // traer aquí el calendario entero: la marca de la nevera es de un gremio.
+      if (k === CLAVE_ACTIVO || k === CLAVE_PERFIL_VIEJA || k === 'gremio_nevera' || k?.startsWith(`${CLAVE_PERFIL}:`)) {
         claves.push(k)
       }
     }

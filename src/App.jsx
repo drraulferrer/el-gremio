@@ -41,6 +41,8 @@ import { useVersionNueva } from './lib/actualizacion'
 import Home from './screens/Home'
 import KidHome from './screens/KidHome'
 import ParentPanel from './screens/ParentPanel'
+import Nevera from './screens/Nevera'
+import { esNevera } from './lib/nevera'
 import ReconsentimientoLegal from './screens/ReconsentimientoLegal'
 import { VERSION_LEGAL } from './lib/legal'
 import Tutorial, { tutorialPendiente } from './screens/Tutorial'
@@ -753,6 +755,18 @@ export default function App() {
     // una vez por dispositivo y se reabre desde ⚙️.
     if (verTutorial) return <Tutorial modo={verTutorial} onCerrar={() => setVerTutorial(null)} />
 
+    const modalPin = pidePin && (
+      <PinModal
+        family={family}
+        onOk={() => {
+          setPidePin(false)
+          setParentMode(true)
+          log.info('panel.abierto')
+        }}
+        onClose={() => setPidePin(false)}
+      />
+    )
+
     if (parentMode) {
       // Consentir es cosa de quien tiene la patria potestad, y esta es la
       // única puerta del panel: entrar por aquí ya demostró el PIN. Se
@@ -771,6 +785,24 @@ export default function App() {
           onVerTutorial={(modo) => { setParentMode(false); setVerTutorial(modo || 'todo') }}
           onExit={() => setParentMode(false)}
         />
+      )
+    }
+
+    // La tablet de la nevera (docs/CALENDARIO.md): una marca de ESTE aparato
+    // y de este gremio. Se lee en cada pintado y no se guarda en estado: se
+    // pone y se quita desde el panel, y al salir de él ya vale lo nuevo.
+    if (esNevera(family.id)) {
+      return (
+        <>
+          <Nevera
+            family={family}
+            data={data}
+            refresh={recargar}
+            versionNueva={versionNueva}
+            onAdultos={() => setPidePin(true)}
+          />
+          {modalPin}
+        </>
       )
     }
 
@@ -925,17 +957,7 @@ export default function App() {
           <TalisAMano premios={talisAMano} onClose={cerrarTalisAMano} />
         )}
 
-        {pidePin && (
-          <PinModal
-            family={family}
-            onOk={() => {
-              setPidePin(false)
-              setParentMode(true)
-              log.info('panel.abierto')
-            }}
-            onClose={() => setPidePin(false)}
-          />
-        )}
+        {modalPin}
       </div>
     )
   }

@@ -108,23 +108,30 @@ export function diaDelGremio({ perfiles = [], challenges = [], plan = [], agenda
   return { items: porHora(items), cuandoSea }
 }
 
-const esFicha = (item) => item.tipo === 'evento' || item.colocada
+/**
+ * Lo puntual es lo que la semana y el mes enseñan: una cita, un evento que
+ * no se repite cada semana (un cumpleaños sale una vez al año, así que en
+ * su mes es puntual) y una misión colocada en un día. Lo que se repite, las
+ * diarias y lo semanal, se ve entrando en el día: así lo pidió la familia
+ * el 2-dic, con la semana llena de diarias que tapaban las citas.
+ */
+const esPuntual = (item) => (item.tipo === 'evento' ? item.evento.repite !== 'semanal' : !!item.colocada)
 
-function resumenDelDia(datos, fecha, ahora) {
+/** Lo puntual de un día, entero, y si además hay algo de lo que se repite. */
+export function puntualesDelDia({ fecha, ahora = new Date(), ...datos }) {
   const { items } = diaDelGremio({ ...datos, fecha })
-  const diarias = items.filter((i) => !esFicha(i))
+  const fichas = items.filter(esPuntual)
   return {
     fecha,
     clave: dayKey(fecha),
     esHoy: dayKey(fecha) === dayKey(ahora),
-    fichas: items.filter(esFicha),
-    // Plegadas en la semana («diarias de siempre»), se despliegan al tocar.
-    diarias,
-    hayDiarias: diarias.length > 0
+    fichas,
+    hayDeSiempre: fichas.length < items.length
   }
 }
 
-/** Los siete días de la semana de `fecha`, con sus fichas. */
+const resumenDelDia = (datos, fecha, ahora) => puntualesDelDia({ ...datos, fecha, ahora })
+
 export function semanaDelGremio({ fecha, ahora = new Date(), ...datos }) {
   return semanaDe(fecha).map((dia) => resumenDelDia(datos, dia, ahora))
 }

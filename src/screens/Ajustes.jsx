@@ -67,7 +67,7 @@ export default function Ajustes({ family, data, refresh, refreshFamily, onVerTut
       {seccion === 'miembros' && <Miembros family={family} data={data} refresh={refresh} />}
       {seccion === 'casa' && <Casa family={family} data={data} refresh={refresh} />}
       {seccion === 'pin' && <Seguridad family={family} onCambiado={refreshFamily} />}
-      {seccion === 'dispositivos' && <Dispositivos />}
+      {seccion === 'dispositivos' && <Dispositivos family={family} />}
       {seccion === 'datos' && <Datos family={family} data={data} onCambiada={refreshFamily} />}
       {seccion === 'avisos' && <Avisos family={family} data={data} />}
       {seccion === 'evidencia' && (

@@ -7470,13 +7470,57 @@ Hecho en la fase 2, la **2.43.0**, comiteada en `60b1e5b` y publicada el 2-dic
   panel a 375 px «Salir» no cabía; ahora se queda en su icono por debajo
   de 400 px.
 
-Lo siguiente es la fase 3, el modo nevera, que sale como 2.44.0.
+Lo siguiente es la fase 3, el modo nevera, que sale como 2.44.0 (§7cl).
+
+## 7cl. La tablet de la nevera: fase 3 (2 de diciembre) · 2.44.0 SIN COMITEAR · sin migración
+
+La fase 3 entera, más un cambio que pidió la familia al ver la 2.43.0: la
+semana y el mes enseñan **solo lo puntual** (citas, eventos que no son
+semanales, cumpleaños y misiones colocadas). La semana de la 2.43.0 plegaba
+las diarias pero seguía pintando la natación de cada miércoles y jueves, y
+el mes no servía para apuntar. Detalle en `docs/CALENDARIO.md`, «Las tres
+vistas» y «El modo nevera».
+
+- **La marca del aparato**, en ⚙️ → Dispositivos, detrás del PIN: «Esta
+  tablet es la de la nevera». Vive en `localStorage` (`gremio_nevera`) con
+  el id del gremio, y `olvidarTodo` la borra al cerrar sesión. Con ella,
+  `App.jsx` arranca en `Nevera.jsx` en lugar del selector de perfiles.
+- **El día en columnas**, una por persona con su cara, lo de todo el
+  gremio una vez arriba y una línea con la hora de ahora
+  (`src/lib/nevera.js`, `NeveraVistas.jsx`).
+- **Marcar en el acto**: «¿Lo has hecho tú, …?» con la cara grande, o
+  «¿Quién lo ha hecho?» en la columna de una mascota. Se inserta con
+  `canal = 'nevera'` y se aprueba con `resolve_completion`; diez segundos
+  para deshacer con `undo_completion` (`src/lib/accionesNevera.js`). Si la
+  aprobación falla, la marca queda pendiente y lo dice.
+- **Una tablet que nadie atiende** (`src/lib/usarNevera.js`): vuelve a hoy,
+  al día y a «Todos» tras dos minutos sin tocarla; pide Screen Wake Lock; y
+  si hay versión nueva se recarga sola en uno de esos ratos quieta, con
+  `recargarSiToca`, que sale de `useRecargarAlVolver` en `actualizacion.js`.
+- **Semana y mes**: `puntualesDelDia` sustituye a `resumenDelDia`. En la
+  semana, un «+» por día (en el panel) y «Y lo de cada día ›»; en el mes,
+  tocar un día lo elige y debajo sale lo suyo, con «+ Evento» y «+ Misión».
+
+Probado en la demo a 1.024 × 768: Leo marca y queda aprobado con
+`canal = 'nevera'`, deshacer lo borra, el aviso de Mia se va a los diez
+segundos y su marca se queda; en la columna de Toby la pregunta es quién, y
+con Ana queda `registrado_por` Ana y 10 de XP para Toby; mañana no tiene
+nada que marcar. La vuelta a hoy se comprobó dejando la nevera en enero de
+2027, vista de mes: volvió a «miércoles, 2 de diciembre», día y «Todos».
+**Ojo con esa prueba**: el panel del navegador, oculto, congela los
+temporizadores, así que volvió al despertarlo y no a los dos minutos; está
+apuntado en `docs/CALENDARIO.md`, «Lo que queda abierto». A 375 px la semana
+y el mes caben (`scrollWidth` 375).
+
+Sin probar en el aparato de verdad: el wake lock en el iPad, y cinco
+columnas en la tablet de la casa (en la demo, a 1.024 caben cuatro y la
+quinta se desplaza).
 
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj y §7ck.
+**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck y §7cl.
 
 ## Dónde está todo
 
@@ -7485,10 +7529,10 @@ Lo siguiente es la fase 3, el modo nevera, que sale como 2.44.0.
 | Repositorio | `~/el-gremio`, rama `main` |
 | Versión desplegada | **2.43.0** · `npm run health` en verde · `60b1e5b`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.43.0 (`deploy-2026-12-02-1405`) |
-| Sin publicar | nada. Lo siguiente es la fase 3 del calendario, el modo nevera (2.44.0, §7ck y `docs/CALENDARIO.md`) |
+| Sin publicar | **la 2.44.0**, la tablet de la nevera y la semana y el mes para lo puntual (§7cl). Sin migración; volver a la 2.43.0 es seguro |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1838 en 98 ficheros (2-dic, con la 2.43.0) |
+| Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0 sin comitear). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de

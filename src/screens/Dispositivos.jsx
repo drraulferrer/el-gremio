@@ -2,6 +2,8 @@ import { useState } from 'react'
 import QR from '../components/QR'
 import GuiaInstalar from '../components/GuiaInstalar'
 import { urlDelGremio, urlDeLaNarrativa, mirandoDireccionVieja } from '../lib/dominio'
+import { esNevera, ponerNevera, quitarNevera } from '../lib/nevera'
+import { sabeMantenerEncendida } from '../lib/usarNevera'
 
 // ------------------------------------------------------------------
 // Alta de dispositivos.
@@ -15,7 +17,7 @@ import { urlDelGremio, urlDeLaNarrativa, mirandoDireccionVieja } from '../lib/do
 // El razonamiento entero está en src/lib/dominio.js.
 // ------------------------------------------------------------------
 
-export default function Dispositivos() {
+export default function Dispositivos({ family = null }) {
   const url = urlDelGremio()
   const heredada = mirandoDireccionVieja()
   const [copiado, setCopiado] = useState('')
@@ -113,6 +115,62 @@ export default function Dispositivos() {
           botones y no vuelve a pedir nada.
         </p>
       </div>
+
+      {family && <LaNevera familyId={family.id} />}
     </div>
+  )
+}
+
+/**
+ * La marca de «esta tablet es la de la nevera» (docs/CALENDARIO.md). Vive
+ * aquí, detrás del PIN, porque quitarla también tiene que pedirlo: si no,
+ * cualquiera saldría del modo nevera tocando la pantalla.
+ */
+function LaNevera({ familyId }) {
+  const [activa, setActiva] = useState(() => esNevera(familyId))
+  const [fallo, setFallo] = useState(false)
+
+  function alternar() {
+    if (activa) {
+      quitarNevera()
+      setActiva(false)
+      return
+    }
+    const ok = ponerNevera(familyId)
+    setFallo(!ok)
+    setActiva(ok)
+  }
+
+  return (
+    <>
+      <div className="titulo-seccion">La tablet de la nevera</div>
+      <div className="carta">
+        <p className="suave" style={{ marginTop: 0 }}>
+          Con esta marca, este aparato abre en el calendario de hoy, con una columna por persona, y cada
+          cual marca lo suyo tocándolo y confirmando con su cara. <strong>Lo marcado ahí cuenta en el
+          acto, sin pasar por la validación</strong>, y se puede deshacer durante diez segundos. Salir del
+          modo nevera, colocar misiones y apuntar eventos siguen pidiendo el PIN.
+        </p>
+        {!sabeMantenerEncendida() && (
+          <p className="suave">
+            Este navegador no puede impedir que la pantalla se apague. En un iPad, pon el bloqueo
+            automático en «Nunca» desde Ajustes › Pantalla y brillo.
+          </p>
+        )}
+        {fallo && (
+          <p className="aviso" role="alert">
+            Este navegador no deja guardar la marca (¿ventana privada?). Ábrelo en una ventana normal.
+          </p>
+        )}
+        <button type="button" className={activa ? 'btn btn-fantasma btn-bloque' : 'btn btn-bloque'} onClick={alternar}>
+          {activa ? 'Dejar de ser la nevera' : 'Esta tablet es la de la nevera'}
+        </button>
+        {activa && (
+          <p className="suave" style={{ marginBottom: 0 }}>
+            Hecho. Al salir del panel, esta pantalla pasa a ser la nevera.
+          </p>
+        )}
+      </div>
+    </>
   )
 }

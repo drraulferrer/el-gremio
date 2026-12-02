@@ -117,15 +117,23 @@ no guarda para qué día cuenta, solo cuándo se pidió.
 - **Día.** En el móvil, una lista por horas con la cara de cada cual. En la
   tablet, una columna por persona con su retrato arriba y una línea que
   marca la hora actual.
-- **Semana.** Siete columnas. Para no ahogarla, las diarias van plegadas en
-  una línea por día («diarias de siempre») y se despliegan al tocar; lo que
-  se ve de entrada son los eventos y las misiones colocadas.
-- **Mes.** La rejilla clásica con los eventos y lo colocado como fichas
-  pequeñas. Tocar un día abre su vista de día.
+- **Semana.** Siete columnas con **lo puntual** de cada día: citas,
+  eventos que no son semanales, cumpleaños y misiones colocadas. Lo que se
+  repite (las diarias y los eventos semanales) no se despliega aquí: «Y lo
+  de cada día ›» y el nombre del día abren su vista entera. En el panel,
+  cada día lleva un «+» para apuntar en él una cita o una misión.
+- **Mes.** La rejilla clásica con lo puntual como fichas pequeñas. Tocar
+  un día lo **elige**: debajo sale lo puntual de ese día, con «Ver el día
+  entero ›» y, en el panel, «+ Evento» y «+ Misión» para ese día.
+
+Lo de «puntual» lo pidió la familia el 2-dic al ver la 2.43.0: la primera
+semana plegaba las diarias pero enseñaba la natación de cada miércoles y
+jueves, y el mes no servía para apuntar. Un cumpleaños se repite cada año,
+pero en su mes sale una vez, y por eso cuenta como puntual.
 
 En las tres, una fila de caras para filtrar por persona.
 
-**Dónde está (2.43.0).** Sin pestaña propia en la barra, que ya va llena:
+**Dónde está (2.44.0).** Sin pestaña propia en la barra, que ya va llena:
 
 - **Para mirar**, en la pestaña Misiones de cada cual, con un conmutador
   «Lista · Calendario». Empieza filtrado por la persona que lo abre. Se
@@ -134,11 +142,13 @@ En las tres, una fila de caras para filtrar por persona.
 - **Para colocar y apuntar**, en el panel, con el icono del calendario de
   la cabecera (junto a los ajustes). Tocar un evento lo edita; tocar una
   misión colocada la mueve o la quita del día; tocar una diaria la coloca
-  a otra hora solo ese día; tocar una de la bandeja le da un día.
+  a otra hora solo ese día; tocar una de la bandeja le da un día. Para
+  apuntar en un día concreto sin pasar por su vista: el «+» de cada día en
+  la semana, o «+ Evento» y «+ Misión» bajo el día elegido en el mes.
 - **La hora habitual**, en el editor de misiones del panel.
 
 La columna por persona del día y la línea de la hora actual son de la
-tablet y llegan con la fase 3.
+tablet, desde la 2.44.0.
 
 Quién puede qué: **todo el mundo ve**; **colocar misiones, crear eventos y
 poner la hora habitual** es de adultos y va detrás del PIN, como el resto
@@ -146,9 +156,17 @@ del panel.
 
 ## El modo nevera
 
-Se activa en el aparato desde Ajustes, con el PIN de adulto: «Esta tablet
-es la de la nevera». Es una marca del aparato en `localStorage`, como las
-demás marcas de aparato, no un dato del gremio.
+Se activa en el aparato desde Ajustes › Dispositivos, detrás del PIN: «Esta
+tablet es la de la nevera». Es una marca del aparato en `localStorage`
+(`gremio_nevera`), como las demás marcas de aparato, no un dato del gremio.
+Guarda el gremio y no un simple «sí»: con dos gremios en la misma tablet,
+la nevera es de uno. Cerrar sesión la quita.
+
+**Hecho en la 2.44.0** (2-dic). El código: `src/lib/nevera.js` (la marca,
+las columnas, qué se marca y la línea de la hora, con tests),
+`src/lib/accionesNevera.js` (apuntar y aprobar, deshacer),
+`src/lib/usarNevera.js` (reloj, vuelta a hoy, pantalla encendida),
+`src/screens/Nevera.jsx` y `src/screens/NeveraVistas.jsx`.
 
 Con la marca puesta, la app arranca en la vista de día del calendario en
 lugar del selector de perfiles, y:
@@ -156,11 +174,18 @@ lugar del selector de perfiles, y:
 - **Marcar.** Se toca una tarea de hoy en la columna de alguien y sale su
   cara con «¿Lo has hecho tú?». Al confirmar se apunta y se aprueba en el
   acto con `canal = 'nevera'`, y aparece «Deshacer» durante diez segundos.
-  Para la peque es su estrella de siempre (`estrellaInmediata`). En la
+  Para la peque suena su estrella, la misma de su pantalla. En la
   columna de una mascota la pregunta es otra, «¿Quién lo ha hecho?», y se
   guarda en `registrado_por`, como ya hace `apuntarMisionDeMascota`.
+- **Lo de todo el gremio va una vez, arriba**, y no repetido en cada
+  columna. Un evento con participantes sale en la columna de cada uno.
+- **Solo se marca lo de hoy que no está hecho ni pendiente.** Lo que alguien
+  pidió desde su móvil lo resuelve un adulto en el panel, no un toque en la
+  cocina.
 - **Vuelve a hoy sola** tras dos minutos sin que nadie la toque.
 - **No se apaga la pantalla**, con la API Screen Wake Lock donde exista.
+- **Se recarga sola** si hay versión nueva, en uno de esos ratos de dos
+  minutos quieta, con la guarda contra el bucle de `recargarSiToca`.
 - **Se entera sola** de lo que se marca o se coloca desde los móviles, por
   el canal de tiempo real que ya usa la app, con `agenda` añadida.
 - **Salir del modo nevera, colocar y editar** piden el PIN de adulto.
@@ -171,7 +196,7 @@ lugar del selector de perfiles, y:
 |---|---|---|
 | 1 | Migración 063, su espejo en `schema.sql`, `src/lib/calendario.js`, el backend simulado y los tests | Nada todavía. La migración se aplica en producción con la fase 2 |
 | 2 | El calendario en la app: día, semana y mes; colocar misiones, crear eventos y la hora habitual en el editor de misiones. Hecha el 2-dic, con la 063 aplicada ese día | 2.43.0 |
-| 3 | El modo nevera: disposición de tablet, marcar con confirmación, deshacer, vuelta a hoy, pantalla encendida | 2.44.0 |
+| 3 | El modo nevera: disposición de tablet, marcar con confirmación, deshacer, vuelta a hoy, pantalla encendida. Hecha el 2-dic, con la semana y el mes para lo puntual | 2.44.0 |
 | 4 | Lo marcado en la nevera: lista para adultos, deshacer y elogio a posteriori | parche o menor |
 
 ## Lo que queda abierto
@@ -180,6 +205,15 @@ lugar del selector de perfiles, y:
   casa. Si no funciona, la alternativa es el Acceso guiado de iPadOS con
   el bloqueo automático desactivado, que es configuración del aparato y no
   de la app.
+- **Muchas columnas en la tablet.** Cada columna pide 230 píxeles: a
+  1.024 de ancho caben cuatro, y con cinco o más personas las columnas se
+  desplazan de lado. Medido en la demo con cinco (992 píxeles visibles de
+  1.190); la página no se ensancha. Falta verlo en la tablet de la casa.
+- **La vuelta a hoy depende de que la página esté despierta.** Un
+  navegador que congela la pestaña (pantalla apagada, otra app delante)
+  aplaza el temporizador, y la nevera vuelve a hoy al despertar, no a los
+  dos minutos exactos. En la prueba del 2-dic, con el panel del navegador
+  oculto, pasó eso: volvió al despertarlo.
 - **Saltarse una repetición** (no hay natación en vacaciones). Queda fuera
   de la primera versión: se borra y se vuelve a crear con `hasta`.
 - **Purgar la agenda antigua.** Con el tope de 3.000 filas y el ritmo

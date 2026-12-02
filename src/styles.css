@@ -4692,6 +4692,25 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 
 .cal-dia.hoy { border-color: var(--oro); }
 
+/* El nombre del día lleva a su vista entera; el «+», a apuntar en él. */
+.cal-dia-arriba { display: flex; align-items: center; gap: 4px; }
+.cal-dia-arriba .cal-dia-cabecera { flex: 1 1 auto; min-width: 0; }
+
+.cal-mas-dia {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--filo-control);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--oro-claro);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .cal-dia-cabecera {
   display: flex;
   align-items: center;
@@ -4762,6 +4781,23 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 
 .cal-celda.fuera { opacity: 0.45; }
 .cal-celda.hoy { border-color: var(--oro); }
+.cal-celda.sel { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+
+/* Lo puntual del día elegido, debajo de la rejilla. */
+.cal-elegido {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-filo);
+  border-radius: var(--radio-s);
+}
+
+.cal-elegido-titulo { margin: 0 0 10px; font-family: var(--display); font-size: 1rem; }
+.cal-elegido-titulo::first-letter { text-transform: uppercase; }
+.cal-elegido-vacio { margin: 0 0 4px; }
+.cal-elegido-botones { margin-top: 10px; flex-wrap: wrap; }
+
+.cal-que-apuntar { display: flex; flex-direction: column; gap: 10px; }
 
 .cal-celda-num { font-family: var(--display); font-weight: 700; font-size: 0.85rem; }
 
@@ -4807,4 +4843,203 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 /* Texto que sobra en un móvil estrecho: el botón se queda en su icono. */
 @media (max-width: 400px) {
   .texto-ancho { display: none; }
+}
+
+/* ================= la tablet de la nevera (2.44.0) =================
+   docs/CALENDARIO.md, «El modo nevera». Se mira desde la puerta: letra y
+   toques más grandes que en el móvil, y la pantalla entera, sin la
+   columna de 720 px del resto de la app. */
+
+.app.nevera {
+  max-width: none;
+  padding-bottom: calc(24px + var(--sab));
+}
+
+.nev-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.nev-gremio {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nev-reloj {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--oro-claro);
+}
+
+/* `min-width: 0` en los hijos: sin él, las columnas imponen su ancho
+   mínimo a la página entera y el reloj y los botones se salen por la
+   derecha en lugar de desplazarse las columnas. */
+.nevera-dia { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.nevera-dia > * { min-width: 0; }
+
+/* Lo de todo el gremio, una vez y arriba. */
+.nev-comunes { display: flex; flex-wrap: wrap; gap: 8px; }
+.nev-comunes .nev-fila { flex: 1 1 260px; }
+
+/* Una columna por persona. Si no caben, se desplazan de lado en vez de
+   estrecharse hasta no leerse. */
+.nev-columnas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(230px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+}
+
+.nev-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-filo);
+  border-radius: var(--radio-s);
+  scroll-snap-align: start;
+}
+
+.nev-cara {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--display);
+  font-size: 1.1rem;
+}
+
+.nev-cara strong { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.nev-lista,
+.nev-hueco { display: flex; flex-direction: column; gap: 6px; }
+
+.nev-vacio { margin: 4px 2px; }
+
+.nev-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  background: var(--tablero-hondo);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+
+button.nev-fila { cursor: pointer; }
+button.nev-fila:active { transform: scale(0.98); }
+
+.nev-fila.evento { border-left: 4px solid var(--teal); }
+.nev-fila.hecha .nev-titulo { color: var(--tinta-suave); }
+
+.nev-emoji { flex: none; font-size: 1.5rem; }
+
+.nev-texto { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+
+.nev-hora {
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--oro-claro);
+}
+
+.nev-hora.sin { font-family: inherit; font-size: 0.7rem; font-weight: 600; color: var(--tinta-suave); }
+
+/* Se parte por los espacios; una palabra solo se corta si no cabe entera.
+   Sin `hyphens: auto`: en columnas estrechas partía «Com-pra». */
+.nev-titulo { font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+
+/* La casilla: vacía, hecha o por validar. Hecha lleva el ✓ además del
+   color, para quien no distinga el verde. */
+.nev-marca {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--filo-control);
+  font-weight: 800;
+}
+
+.nev-marca.aprobada { border-color: var(--exito); background: var(--exito); color: var(--tablero-hondo); }
+.nev-marca.pendiente { border-style: dashed; font-size: 0.95rem; }
+
+/* La hora de ahora, entre lo que ya ha empezado y lo que viene. */
+.nev-ahora {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--coral);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nev-ahora::after { content: ''; flex: 1 1 auto; height: 2px; border-radius: 1px; background: var(--coral); }
+
+.nev-bandeja {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-suave);
+}
+
+.nev-confirmar { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
+
+.nev-pregunta { margin: 0; font-family: var(--display); font-size: 1.25rem; text-align: center; }
+
+.nev-quienes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+
+.nev-deshacer {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + var(--sab));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 12px 16px;
+  transform: translateX(-50%);
+  font-weight: 600;
+  background: var(--cristal-fondo-alto);
+  border: 1px solid var(--cristal-filo);
+  border-radius: var(--radio-s);
+  box-shadow: var(--sombra-3);
+}
+
+@media (min-width: 1000px) {
+  .nev-reloj { font-size: 2.6rem; }
+  .nev-fila { font-size: 1.05rem; }
 }

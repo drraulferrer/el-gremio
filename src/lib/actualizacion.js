@@ -168,6 +168,41 @@ export function apuntarIntento(commitPublicado, almacen = localStorage) {
 }
 
 /**
+ * Recarga si hay versión nueva y nadie está usando la pantalla. Lo usan la
+ * peque al volver de segundo plano y la tablet de la nevera cuando lleva
+ * un rato sin que nadie la toque: para la nevera, «oculta» es «quieta»,
+ * porque está siempre a la vista y no se esconde nunca.
+ *
+ * Devuelve `false` si no toca; si toca, recarga y no vuelve.
+ */
+export async function recargarSiToca({ ocultaMs = 0, listo = () => true, motivo = 'vuelve' } = {}) {
+  if (ocultaMs < OCULTA_MINIMA || !listo()) return false
+
+  const publicado = await consultarPublicado()
+  const decision = debeRecargar({
+    ocultaMs,
+    versionNueva: hayVersionNueva(publicado),
+    listo: listo(),
+    commitPublicado: publicado?.commit || null,
+    yaIntentadoPara: leerIntento()
+  })
+  if (!decision) return false
+
+  apuntarIntento(publicado.commit)
+  log.info('version.recarga_automatica', {
+    motivo,
+    corriendo: COMMIT,
+    publicada: publicado.commit,
+    oculta_s: Math.round(ocultaMs / 1000)
+  })
+  // Se vacía la cola ANTES de recargar: si no, esa línea —la única
+  // prueba de que esto ocurrió— se va con la página.
+  await vaciar()
+  window.location.reload()
+  return true
+}
+
+/**
  * Recarga la pantalla de la peque al volver de segundo plano si hay
  * versión nueva. `listo` es una función: la evalúa en el momento de
  * decidir, no cuando se montó el efecto.
@@ -183,28 +218,7 @@ export function useRecargarAlVolver(listo = () => true) {
       }
       const ocultaMs = ocultaDesde.current ? Date.now() - ocultaDesde.current : 0
       ocultaDesde.current = 0
-      if (ocultaMs < OCULTA_MINIMA || !listo()) return
-
-      const publicado = await consultarPublicado()
-      const decision = debeRecargar({
-        ocultaMs,
-        versionNueva: hayVersionNueva(publicado),
-        listo: listo(),
-        commitPublicado: publicado?.commit || null,
-        yaIntentadoPara: leerIntento()
-      })
-      if (!decision) return
-
-      apuntarIntento(publicado.commit)
-      log.info('version.recarga_automatica', {
-        corriendo: COMMIT,
-        publicada: publicado.commit,
-        oculta_s: Math.round(ocultaMs / 1000)
-      })
-      // Se vacía la cola ANTES de recargar: si no, esa línea —la única
-      // prueba de que esto ocurrió— se va con la página.
-      await vaciar()
-      window.location.reload()
+      await recargarSiToca({ ocultaMs, listo, motivo: 'vuelve' })
     }
 
     document.addEventListener('visibilitychange', alCambiar)

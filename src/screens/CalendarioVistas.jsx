@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Retrato from '../components/Retrato'
 import { DIAS_SEMANA } from '../lib/misiones'
 import { FREQ_LABEL } from '../lib/supabase'
@@ -14,14 +13,14 @@ import { flex, generoDe } from '../lib/genero'
 // quedó, sin reproche.
 // ------------------------------------------------------------------
 
-const deMinutos = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`
+export const deMinutos = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`
 
-function tituloDe(item, perfilesPorId) {
+export function tituloDe(item, perfilesPorId) {
   if (item.tipo === 'evento') return item.evento.titulo
   return flex(item.reto.title, generoDe(perfilesPorId.get(item.perfilId))) || 'Misión'
 }
 
-const emojiDe = (item) => (item.tipo === 'evento' ? item.evento.emoji || '📅' : item.reto.emoji || '⭐')
+export const emojiDe = (item) => (item.tipo === 'evento' ? item.evento.emoji || '📅' : item.reto.emoji || '⭐')
 
 function Marca({ estado }) {
   if (estado === 'aprobada') return <span className="chip chip-hecho">✓ hecha</span>
@@ -143,30 +142,40 @@ function Ficha({ item, perfilesPorId, onTocar, mini = false }) {
 
 const nombreCorto = (fecha, i) => `${DIAS_SEMANA[i].nombre.slice(0, 3)} ${Number(fecha.slice(fecha.lastIndexOf('-') + 1))}`
 
-function DiaDeSemana({ dia, indice, perfilesPorId, onAbrirDia, onTocarFicha, tocable }) {
-  const [abierto, setAbierto] = useState(false)
+/**
+ * Un día de la semana: arriba lo puntual (citas, eventos que no son
+ * semanales, misiones colocadas). Lo que se repite no se despliega aquí:
+ * se ve tocando el día, que abre su vista entera.
+ */
+function DiaDeSemana({ dia, indice, perfilesPorId, onAbrirDia, onTocarFicha, tocable, onApuntar }) {
   return (
     <div className={'cal-dia' + (dia.esHoy ? ' hoy' : '')}>
-      <button type="button" className="cal-dia-cabecera" onClick={() => onAbrirDia(dia.fecha)}>
-        {nombreCorto(dia.clave, indice)}
-        {dia.esHoy && <span className="cal-hoy">hoy</span>}
-      </button>
+      <div className="cal-dia-arriba">
+        <button type="button" className="cal-dia-cabecera" onClick={() => onAbrirDia(dia.fecha)}>
+          {nombreCorto(dia.clave, indice)}
+          {dia.esHoy && <span className="cal-hoy">hoy</span>}
+        </button>
+        {onApuntar && (
+          <button type="button" className="cal-mas-dia" aria-label={`Apuntar algo el ${nombreCorto(dia.clave, indice)}`} onClick={() => onApuntar(dia.fecha)}>
+            +
+          </button>
+        )}
+      </div>
       <div className="cal-fichas">
         {dia.fichas.map((f) => (
           <Ficha key={f.clave} item={f} perfilesPorId={perfilesPorId} onTocar={tocable(f) ? onTocarFicha : null} />
         ))}
-        {dia.hayDiarias && (
-          <button type="button" className="cal-diarias" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
-            {abierto ? '▾' : '▸'} Diarias de siempre
+        {dia.hayDeSiempre && (
+          <button type="button" className="cal-diarias" onClick={() => onAbrirDia(dia.fecha)}>
+            Y lo de cada día ›
           </button>
         )}
-        {abierto && dia.diarias.map((f) => <Ficha key={f.clave} item={f} perfilesPorId={perfilesPorId} />)}
       </div>
     </div>
   )
 }
 
-export function VistaSemana({ dias, perfilesPorId, onAbrirDia, onTocarFicha, tocable = () => true }) {
+export function VistaSemana({ dias, perfilesPorId, onAbrirDia, onTocarFicha, tocable = () => true, onApuntar = null }) {
   return (
     <div className="cal-semana">
       {dias.map((dia, i) => (
@@ -178,13 +187,19 @@ export function VistaSemana({ dias, perfilesPorId, onAbrirDia, onTocarFicha, toc
           onAbrirDia={onAbrirDia}
           onTocarFicha={onTocarFicha}
           tocable={tocable}
+          onApuntar={onApuntar}
         />
       ))}
     </div>
   )
 }
 
-export function VistaMes({ filas, perfilesPorId, onAbrirDia }) {
+/**
+ * La rejilla del mes. Tocar un día lo ELIGE: debajo sale lo puntual de ese
+ * día y, en el panel, desde ahí se apunta. A la vista entera del día se va
+ * con «Ver el día entero».
+ */
+export function VistaMes({ filas, perfilesPorId, elegida, onElegir }) {
   return (
     <div className="cal-mes" role="grid">
       <div className="cal-mes-fila cal-mes-letras" role="row">
@@ -197,8 +212,11 @@ export function VistaMes({ filas, perfilesPorId, onAbrirDia }) {
               key={celda.clave}
               type="button"
               role="gridcell"
-              className={'cal-celda' + (celda.enMes ? '' : ' fuera') + (celda.esHoy ? ' hoy' : '')}
-              onClick={() => onAbrirDia(celda.fecha)}
+              aria-selected={celda.clave === elegida}
+              className={
+                'cal-celda' + (celda.enMes ? '' : ' fuera') + (celda.esHoy ? ' hoy' : '') + (celda.clave === elegida ? ' sel' : '')
+              }
+              onClick={() => onElegir(celda.fecha)}
             >
               <span className="cal-celda-num">{Number(celda.clave.slice(celda.clave.lastIndexOf('-') + 1))}</span>
               {celda.fichas.map((f) => <Ficha key={f.clave} item={f} perfilesPorId={perfilesPorId} mini />)}
@@ -208,5 +226,37 @@ export function VistaMes({ filas, perfilesPorId, onAbrirDia }) {
         </div>
       ))}
     </div>
+  )
+}
+
+/**
+ * Debajo del mes: lo puntual del día elegido, para leerlo sin salir del
+ * mes y, con PIN, apuntar en él una cita o una misión.
+ */
+export function DiaElegido({ dia, titulo, perfilesPorId, onTocarItem, tocable = () => true, onAbrirDia, onApuntar = null }) {
+  return (
+    <section className="cal-elegido" aria-label={titulo}>
+      <h4 className="cal-elegido-titulo">{titulo}</h4>
+      {dia.fichas.length === 0 ? (
+        <p className="suave cal-elegido-vacio">Nada puntual este día.</p>
+      ) : (
+        <div className="cal-lista">
+          {dia.fichas.map((item) => (
+            <FilaDelDia key={item.clave} item={item} perfilesPorId={perfilesPorId} onTocar={tocable(item) ? onTocarItem : null} />
+          ))}
+        </div>
+      )}
+      <div className="fila-botones cal-elegido-botones">
+        {onApuntar && (
+          <>
+            <button type="button" className="btn btn-mini" onClick={() => onApuntar('evento', dia.fecha)}>+ Evento</button>
+            <button type="button" className="btn btn-mini" onClick={() => onApuntar('colocar', dia.fecha)}>+ Misión</button>
+          </>
+        )}
+        <button type="button" className="btn btn-fantasma btn-mini" onClick={() => onAbrirDia(dia.fecha)}>
+          {dia.hayDeSiempre ? 'Ver el día entero, con lo de cada día ›' : 'Ver el día entero ›'}
+        </button>
+      </div>
+    </section>
   )
 }

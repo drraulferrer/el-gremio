@@ -18,6 +18,45 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.44.0 · 2 de diciembre de 2026
+
+**La tablet de la nevera.** En Ajustes › Dispositivos, detrás del PIN, hay una
+marca nueva: «Esta tablet es la de la nevera». Con ella puesta, ese aparato ya no
+abre en el selector de perfiles sino en el calendario de hoy, con una columna por
+persona (su cara arriba, sus tareas por horas y una línea con la hora actual) y,
+encima de todas, lo que es de todo el gremio. Arriba, un reloj grande y el botón
+«🔑 Adultos», que pide el PIN para colocar, editar o quitar la marca.
+
+**Marcar en el acto.** Se toca una tarea de hoy en la columna de alguien, sale su
+cara con «¿Lo has hecho tú?» y, al confirmar, queda aprobada sin pasar por la
+validación, como decidió la familia. Durante diez segundos se puede deshacer. En
+la columna de una mascota la pregunta es «¿Quién lo ha hecho?»: los Talis van al
+animal y la persona queda apuntada. Todo lo marcado ahí lleva
+`completions.canal = 'nevera'`, para que siempre se sepa qué se aprobó sin
+validar; la lista para los adultos, con el elogio a posteriori, es la fase 4.
+Solo se marca hoy, y lo que alguien pidió desde su móvil sigue esperando a un
+adulto en el panel.
+
+**Una tablet que nadie atiende.** Tras dos minutos sin que nadie la toque vuelve
+sola a hoy, a la vista de día y a todos. Pide al navegador que no apague la
+pantalla (donde no sabe hacerlo, Ajustes › Dispositivos lo avisa). Y si hay una
+versión nueva publicada, se recarga sola en uno de esos ratos quietos, con la
+misma guarda contra el bucle que la pantalla de la peque.
+
+**La semana y el mes, para lo puntual.** Lo pidió la familia al ver la 2.43.0:
+la semana se llenaba de «diarias de siempre» y las citas quedaban debajo. Ahora
+la semana y el mes enseñan solo lo puntual (citas, eventos que no se repiten
+cada semana, cumpleaños y misiones colocadas en un día) y lo que se repite se ve
+entrando en el día, con «Y lo de cada día ›». En el mes, tocar un día lo elige y
+debajo de la rejilla sale lo suyo. En el panel, ese día y cada día de la semana
+(con su «+») sirven para apuntar ahí mismo una cita o una misión.
+
+En el móvil, marcar no cambia. No hay migración: la 063 ya trajo `canal`. Volver
+a la 2.43.0 es seguro; esa versión no lee la marca del aparato y la tablet vuelve
+al selector de perfiles.
+
+---
+
 ## 2.43.0 · 2 de diciembre de 2026
 
 **El calendario.** Las misiones se ven por día, por semana y por mes, desde la

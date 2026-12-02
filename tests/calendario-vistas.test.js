@@ -8,6 +8,7 @@ import {
   diaDelGremio,
   semanaDelGremio,
   mesDelGremio,
+  puntualesDelDia,
   tituloDeVista,
   moverFecha
 } from '../src/lib/calendarioVistas'
@@ -21,8 +22,10 @@ import {
 //
 //  1. Un evento de varias personas sale UNA vez, con sus caras, y no una
 //     vez por cada participante.
-//  2. La semana y el mes no se ahogan en diarias: enseñan eventos y lo
-//     colocado, y de las diarias solo dicen que las hay.
+//  2. La semana y el mes enseñan lo PUNTUAL (citas, eventos que no se
+//     repiten cada semana y misiones colocadas en un día) y de lo que se
+//     repite solo dicen que lo hay: eso se ve entrando en el día. Lo pidió
+//     la familia el 2-dic, con la semana llena de «diarias de siempre».
 //  3. Cargar la agenda en dos trozos (lo reciente y lo que se repite) no
 //     puede duplicar una fila que esté en los dos.
 // ------------------------------------------------------------------
@@ -48,6 +51,14 @@ const natacion = {
   dia: '2026-12-1', hora: '17:30', minutos: 60, repite: 'semanal', dias: [2, 4], participantes: null
 }
 const banoSabado = { id: 'col', challenge_id: 'bano', profile_id: 'j', dia: '2026-12-05', hora: '11:00', repite: 'no' }
+const dentista = {
+  id: 'den', challenge_id: null, profile_id: null, titulo: 'Dentista', emoji: '🦷',
+  dia: '2026-12-01', hora: '17:00', repite: 'no', participantes: ['j']
+}
+const cumple = {
+  id: 'cum', challenge_id: null, profile_id: null, titulo: 'Cumple', emoji: '🎂',
+  dia: '2025-12-10', hora: null, repite: 'anual', participantes: null
+}
 
 describe('las fechas que viajan a la base', () => {
   it('la fecha va con ceros, como la guarda Postgres', () => {
@@ -103,7 +114,8 @@ describe('el día de todo el gremio', () => {
 })
 
 describe('la semana', () => {
-  const semana = () => semanaDelGremio({ perfiles, challenges: retos, agenda: [natacion, banoSabado], fecha: MIERCOLES, ahora: AHORA })
+  const semana = () =>
+    semanaDelGremio({ perfiles, challenges: retos, agenda: [natacion, banoSabado, dentista], fecha: MIERCOLES, ahora: AHORA })
 
   it('son siete días de lunes a domingo, y sabe cuál es hoy', () => {
     const s = semana()
@@ -111,24 +123,27 @@ describe('la semana', () => {
     expect(s.filter((d) => d.esHoy).map((d) => d.clave)).toEqual(['2026-12-2'])
   })
 
-  it('enseña los eventos y lo colocado, no las diarias', () => {
+  it('enseña lo puntual: la cita y lo colocado, no lo semanal ni las diarias', () => {
     const s = semana()
     const martes = s[1]
     const sabado = s[5]
-    expect(martes.fichas.map((f) => f.evento?.id)).toEqual(['nat'])
+    expect(martes.fichas.map((f) => f.evento?.id)).toEqual(['den'])
     expect(sabado.fichas.map((f) => f.reto?.id)).toEqual(['bano'])
-    expect(s.every((d) => d.fichas.every((f) => f.tipo === 'evento' || f.colocada))).toBe(true)
+    expect(s[3].fichas).toHaveLength(0) // jueves: solo natación, que es semanal
   })
 
-  it('de las diarias solo dice que las hay', () => {
-    expect(semana().every((d) => d.hayDiarias)).toBe(true)
-    const sinDiarias = semanaDelGremio({ perfiles, challenges: [], agenda: [], fecha: MIERCOLES, ahora: AHORA })
-    expect(sinDiarias.some((d) => d.hayDiarias)).toBe(false)
+  it('de lo que se repite solo dice que lo hay', () => {
+    expect(semana().every((d) => d.hayDeSiempre)).toBe(true)
+    const soloNatacion = semanaDelGremio({ perfiles, challenges: [], agenda: [natacion], fecha: MIERCOLES, ahora: AHORA })
+    expect(soloNatacion.map((d) => d.hayDeSiempre)).toEqual([false, true, false, true, false, false, false])
+    const vacia = semanaDelGremio({ perfiles, challenges: [], agenda: [], fecha: MIERCOLES, ahora: AHORA })
+    expect(vacia.some((d) => d.hayDeSiempre)).toBe(false)
   })
 })
 
 describe('el mes', () => {
-  const mes = (extra = {}) => mesDelGremio({ perfiles, challenges: retos, agenda: [natacion, banoSabado], fecha: MIERCOLES, ahora: AHORA, ...extra })
+  const mes = (extra = {}) =>
+    mesDelGremio({ perfiles, challenges: retos, agenda: [natacion, banoSabado, dentista, cumple], fecha: MIERCOLES, ahora: AHORA, ...extra })
 
   it('semanas completas, con los días de fuera marcados', () => {
     const filas = mes()
@@ -137,12 +152,21 @@ describe('el mes', () => {
     expect(filas[0][1].enMes).toBe(true)
   })
 
-  it('cada día con sus eventos repetidos y lo colocado', () => {
+  it('cada día con lo puntual: la cita, el cumpleaños del año y lo colocado', () => {
     const filas = mes()
     const celda = (clave) => filas.flat().find((c) => c.clave === clave)
-    expect(celda('2026-12-3').fichas.map((f) => f.evento?.id)).toEqual(['nat'])
+    expect(celda('2026-12-1').fichas.map((f) => f.evento?.id)).toEqual(['den'])
+    expect(celda('2026-12-10').fichas.map((f) => f.evento?.id)).toEqual(['cum'])
     expect(celda('2026-12-5').fichas.map((f) => f.reto?.id)).toEqual(['bano'])
+    expect(celda('2026-12-3').fichas).toHaveLength(0) // natación es semanal
     expect(celda('2026-12-2').esHoy).toBe(true)
+  })
+
+  it('el día elegido trae todo lo puntual, sin el tope de la celda', () => {
+    const muchos = Array.from({ length: 5 }, (_, i) => ({ ...dentista, id: `e${i}`, dia: '2026-12-10' }))
+    const dia = puntualesDelDia({ perfiles, challenges: retos, agenda: muchos, fecha: fechaDeClave('2026-12-10'), ahora: AHORA })
+    expect(dia.fichas).toHaveLength(5)
+    expect(dia.hayDeSiempre).toBe(true)
   })
 
   it('lo colocado para alguien de fuera del filtro no sale', () => {
