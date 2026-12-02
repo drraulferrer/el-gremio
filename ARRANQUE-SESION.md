@@ -7561,7 +7561,7 @@ Comiteada en `5c57071` y publicada el 2-dic: `npm run health` da la 2.44.1
 en la web, y gh-pages queda a la par con la etiqueta
 `deploy-2026-12-02-2033`.
 
-## 7cn. Lo marcado en la nevera, en el panel: fase 4 (2 de diciembre) · 2.45.0 SIN COMITEAR · sin migración
+## 7cn. Lo marcado en la nevera, en el panel: fase 4 (2 de diciembre) · 2.45.0 EN PRODUCCIÓN · sin migración
 
 La fase 4 del calendario. En Validar, después de los canjes, «Marcado en la
 nevera» enseña lo que contó en la tablet sin pasar por un adulto y todavía
@@ -7590,6 +7590,11 @@ lo guarda y lo saca de la lista; deshacer una marca de ayer la borra y le
 quita a Leo los 15 XP y 8 Talis. `npm run verify` en verde, 1862 tests en
 100 ficheros. El PIN de la demo quedó en un valor de prueba.
 
+Comiteada en `9cb9a9d` y publicada el 2-dic: `npm run health` da la 2.45.0
+en la web, y gh-pages queda a la par con la etiqueta
+`deploy-2026-12-02-2158`. Con esto el calendario tiene sus cuatro fases
+hechas; lo abierto está en `docs/CALENDARIO.md`, «Lo que queda abierto».
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
@@ -7601,12 +7606,12 @@ quita a Leo los 15 XP y 8 Talis. `npm run verify` en verde, 1862 tests en
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.44.1** · `npm run health` en verde · `5c57071`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.44.1 (`deploy-2026-12-02-2033`) |
-| Sin publicar | la **2.45.0**, la fase 4 del calendario (§7cn), sin comitear |
+| Versión desplegada | **2.45.0** · `npm run health` en verde · `9cb9a9d`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.45.0 (`deploy-2026-12-02-2158`) |
+| Sin publicar | nada. El calendario tiene sus cuatro fases; lo abierto, en `docs/CALENDARIO.md` |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
+| Tests | 1862 en 100 ficheros (2-dic, con la 2.45.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de
