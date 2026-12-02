@@ -7422,7 +7422,7 @@ adultos con 0 entregados en el mismo periodo. Con el freno se quedan en una
 fracción, y quitarlos del todo exigiría tocar el orden «apuntar antes de
 enviar», que está razonado en la cabecera de `notificar`.
 
-## 7ck. El calendario y la tablet de la nevera: fases 1 y 2 (2 de diciembre) · 2.43.0 SIN COMITEAR · migración 063 APLICADA
+## 7ck. El calendario y la tablet de la nevera: fases 1 y 2 (2 de diciembre) · 2.43.0 EN PRODUCCIÓN · migración 063 APLICADA
 
 La familia pidió un calendario de día, semana y mes donde colocar las
 tareas, y una tablet en la nevera en la que toda la casa vea qué toca y lo
@@ -7450,8 +7450,8 @@ Hecho en la fase 1:
 - 88 tests nuevos: `tests/calendario.test.js`, `tests/agenda-sql.test.js`
   y `tests/agenda-demo.test.js`.
 
-Hecho en la fase 2, la **2.43.0**, **sin comitear ni publicar** a falta del
-visto bueno:
+Hecho en la fase 2, la **2.43.0**, comiteada en `60b1e5b` y publicada el 2-dic
+(gh-pages `deploy-2026-12-02-1405`):
 
 - `src/screens/Calendario.jsx` (día, semana y mes; filtro de caras),
   `CalendarioVistas.jsx` (solo pintar) y `CalendarioFormularios.jsx`
@@ -7483,9 +7483,9 @@ Lo siguiente es la fase 3, el modo nevera, que sale como 2.44.0.
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.42.4** · `npm run health` en verde · `9c41d93`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.42.4 (`deploy-2026-11-29-1248`) |
-| Sin publicar | la **2.43.0** (el calendario), escrita y probada, sin comitear (§7ck). La 063 ya está en producción y la 2.42.4 la ignora |
+| Versión desplegada | **2.43.0** · `npm run health` en verde · `60b1e5b`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.43.0 (`deploy-2026-12-02-1405`) |
+| Sin publicar | nada. Lo siguiente es la fase 3 del calendario, el modo nevera (2.44.0, §7ck y `docs/CALENDARIO.md`) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1838 en 98 ficheros (2-dic, con la 2.43.0) |
