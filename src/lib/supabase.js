@@ -41,6 +41,15 @@ export function mensajeDeError(error) {
   if (/violates row-level security|permission denied/i.test(texto)) {
     return 'Esta sesión no tiene permiso para eso. Cierra sesión y vuelve a entrar.'
   }
+  // La agenda del calendario (migración 063). El formulario ya lo avisa
+  // antes; esto es para cuando la base y el aparato no coinciden en qué
+  // día es hoy, o dos personas colocan lo mismo a la vez.
+  if (/agenda_fuera_de_rango/i.test(texto)) {
+    return 'Esa fecha queda fuera del calendario: se puede apuntar desde una semana atrás hasta algo más de un año adelante.'
+  }
+  if (/agenda_mision_una_vez/i.test(texto)) {
+    return 'Esa misión ya está colocada ese día para esa persona.'
+  }
   if (/duplicate key/i.test(texto)) return 'Eso ya estaba registrado.'
   if (/column .*active.* does not exist/i.test(texto)) {
     return 'Falta ejecutar migracion-003-miembros.sql en el SQL Editor de Supabase.'

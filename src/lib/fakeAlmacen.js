@@ -34,6 +34,8 @@ export const TABLAS = [
   'zonas_casa',
   'informes_fallo',
   'reconocimientos',
+  // El calendario (063).
+  'agenda',
   // Identidad y pertenencia (044 a 052). `usuarios` es el espejo de
   // `auth.users`: la demo no tiene esquema `auth`, pero tres funciones
   // buscan por correo —las invitaciones, la credencial nueva, la lectura
@@ -116,8 +118,8 @@ export function uidActual() {
 // la encuentra nunca: el fallo silencioso perfecto.
 export const DEFECTOS_TABLA = {
   profiles: { emoji: '🙂', color: '#a78bfa', xp: 0, coins: 0, active: true, gender: 'neutro', xp_maxima: 0, retrato_piel: null, retrato_pelo: null, retrato_peinado: null, retrato_gafas: null, retrato_tunica: null, retrato_barba: null, retrato_flequillo: null },
-  challenges: { emoji: '⭐', xp: 10, coins: 5, frequency: 'diario', active: true, profile_id: null, target_roles: null, skill: null, days: null, campana_id: null },
-  completions: { status: 'pendiente', resolved_at: null, praise: null },
+  challenges: { emoji: '⭐', xp: 10, coins: 5, frequency: 'diario', active: true, profile_id: null, target_roles: null, skill: null, days: null, campana_id: null, hora: null },
+  completions: { status: 'pendiente', resolved_at: null, praise: null, canal: null },
   rewards: { emoji: '🎁', cost: 50, active: true, tier: 2 },
   redemptions: { status: 'pendiente', resolved_at: null },
   family_goals: { emoji: '🏆', target_xp: 1000, achieved: false, achieved_at: null },
@@ -135,6 +137,7 @@ export const DEFECTOS_TABLA = {
   zonas_casa: { emoji: '🚪', plantilla: 'generica', tipo: 'comun', dueno: null, orden: 0 },
   informes_fallo: { profile_id: null, pantalla: null, version_app: null, agente: null, huellas: [], estado: 'nuevo' },
   reconocimientos: { tipo: 'gracias', texto: null, completion_id: null },
+  agenda: { hora: null, minutos: null, challenge_id: null, profile_id: null, titulo: null, emoji: null, participantes: null, repite: 'no', dias: null, hasta: null, nota: null, created_by: null },
   // Identidad, pertenencia y expansión.
   pertenencias: { rol: 'miembro', estado: 'activa', hasta: null },
   movimientos_coins: { resultado: 'ok', referencia: null, clave: null, persona: null },
@@ -160,6 +163,7 @@ export const SELLOS_TABLA = {
   zonas_casa: ['created_at'],
   informes_fallo: ['created_at'],
   reconocimientos: ['created_at'],
+  agenda: ['created_at'],
   usuarios: ['created_at'],
   credenciales: ['created_at'],
   pertenencias: ['desde'],

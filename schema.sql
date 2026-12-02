@@ -433,6 +433,71 @@ create table if not exists public.plan_diario (
 create index if not exists idx_plan_diario_dia on public.plan_diario (family_id, dia);
 
 -- ------------------------------------------------------------------
+-- La agenda (migración 063): el calendario de día, semana y mes, y la
+-- tablet de la nevera. Diseño y decisiones en docs/CALENDARIO.md.
+--
+-- Una capa por fecha encima del patrón y del plan, como el plan lo es del
+-- patrón. Cada fila es UNA de dos cosas: una misión colocada (challenge_id
+-- + profile_id, en un día y a una hora) o un evento sin puntos (título,
+-- participantes, repetición). La lógica que la lee vive en
+-- src/lib/calendario.js.
+--
+-- `challenges.hora` es la hora habitual de una misión, para que el día de
+-- la nevera se ordene solo. `completions.canal = 'nevera'` marca lo que
+-- se aprobó en la tablet sin validación de un adulto, que es lo que la
+-- familia decidió para ella.
+-- ------------------------------------------------------------------
+alter table public.challenges
+  add column if not exists hora time;
+
+alter table public.completions
+  add column if not exists canal text check (canal is null or canal in ('nevera'));
+
+create table if not exists public.agenda (
+  id uuid primary key default gen_random_uuid(),
+  family_id uuid not null references public.families(id) on delete cascade,
+  dia date not null,
+  -- Null es «sin hora» (todo el dia): un cumpleanos no tiene hora, y
+  -- obligar a poner una fabricaria datos falsos.
+  hora time,
+  minutos integer check (minutos is null or minutos between 5 and 1440),
+  -- Mision colocada.
+  challenge_id uuid references public.challenges(id) on delete cascade,
+  profile_id uuid references public.profiles(id) on delete cascade,
+  -- Evento.
+  titulo text check (titulo is null or length(btrim(titulo)) between 1 and 120),
+  emoji text check (emoji is null or length(emoji) <= 16),
+  participantes uuid[] check (participantes is null or cardinality(participantes) between 1 and 30),
+  repite text not null default 'no' check (repite in ('no','semanal','anual')),
+  dias smallint[] check (
+    dias is null
+    or (cardinality(dias) between 1 and 7 and dias <@ array[1,2,3,4,5,6,7]::smallint[])
+  ),
+  hasta date,
+  nota text check (nota is null or length(nota) <= 280),
+  created_at timestamptz not null default now(),
+  created_by uuid references public.profiles(id) on delete set null,
+  constraint agenda_mision_o_evento check (
+    (challenge_id is not null and profile_id is not null and titulo is null
+      and participantes is null and repite = 'no')
+    or (challenge_id is null and profile_id is null and titulo is not null)
+  ),
+  constraint agenda_dias_solo_semanal check (dias is null or repite = 'semanal'),
+  constraint agenda_hasta_tras_dia check (hasta is null or hasta >= dia),
+  constraint agenda_minutos_con_hora check (minutos is null or hora is not null)
+);
+
+create index if not exists idx_agenda_dia on public.agenda (family_id, dia);
+
+create unique index if not exists agenda_mision_una_vez
+  on public.agenda (family_id, dia, challenge_id, profile_id)
+  where challenge_id is not null;
+
+-- Las tablas nuevas no heredan los grants de siempre (lección de la 028).
+grant select on public.agenda to anon;
+grant select, insert, update, delete on public.agenda to authenticated;
+
+-- ------------------------------------------------------------------
 -- Modo limpieza (migración 031): campañas acotadas de limpieza.
 --
 -- Una campaña es una "operación" que lanza UN ADULTO desde el panel:
@@ -936,6 +1001,7 @@ alter table public.redemptions enable row level security;
 alter table public.family_goals enable row level security;
 alter table public.profile_badges enable row level security;
 alter table public.plan_diario enable row level security;
+alter table public.agenda enable row level security;
 -- La 028 la enciende (su línea 168) y producción la tiene. Aquí faltaba, y eso
 -- significa que CUALQUIER base creada desde este fichero nacía con la tabla sin
 -- RLS y con `grant select` para anon: expuesta. La política ya estaba —está en
@@ -975,7 +1041,7 @@ create policy familia_miembro_lee on public.families
 do $$
 declare t text;
 begin
-  foreach t in array array['profiles','challenges','completions','rewards','redemptions','family_goals','profile_badges','plan_diario','mission_families','campanas_limpieza','zonas_casa','informes_fallo','reconocimientos']
+  foreach t in array array['profiles','challenges','completions','rewards','redemptions','family_goals','profile_badges','plan_diario','mission_families','campanas_limpieza','zonas_casa','informes_fallo','reconocimientos','agenda']
   loop
     execute format('drop policy if exists familia_miembro on public.%I', t);
     execute format($f$
@@ -1031,6 +1097,10 @@ create trigger tope_goals before insert on public.family_goals
 drop trigger if exists tope_challenges on public.challenges;
 create trigger tope_challenges before insert on public.challenges
   for each row execute function public.tg_tope_filas('600');
+
+drop trigger if exists tope_agenda on public.agenda;
+create trigger tope_agenda before insert on public.agenda
+  for each row execute function public.tg_tope_filas('3000');
 
 drop trigger if exists tope_campanas on public.campanas_limpieza;
 create trigger tope_campanas before insert on public.campanas_limpieza
@@ -1096,6 +1166,29 @@ end $$;
 drop trigger if exists plan_dia_cercano on public.plan_diario;
 create trigger plan_dia_cercano before insert on public.plan_diario
   for each row execute function public.tg_plan_dia_cercano();
+
+-- La agenda va de una semana atrás a 400 días adelante (migración 063).
+-- `plan_diario` limita a dos días porque solo sirve para mañana; aquí el
+-- eje es el año, y el tope existe por lo mismo que allí. Solo se mira
+-- cuando la fecha cambia: un evento semanal creado hace un año tiene que
+-- poder editarse sin moverle el día.
+create or replace function public.tg_agenda_en_rango()
+returns trigger language plpgsql security invoker as $$
+begin
+  -- Editar sin mover el dia no vuelve a mirar el rango.
+  if tg_op = 'UPDATE' and new.dia = old.dia then
+    return new;
+  end if;
+  if new.dia < current_date - 7 or new.dia > current_date + 400 then
+    raise exception 'agenda_fuera_de_rango: % no esta entre hace 7 dias y dentro de 400', new.dia
+      using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists agenda_en_rango on public.agenda;
+create trigger agenda_en_rango before insert or update on public.agenda
+  for each row execute function public.tg_agenda_en_rango();
 
 -- ---------------------------------------------------------------------
 -- Funciones atómicas (evitan puntos duplicados o saldos negativos)
@@ -1252,6 +1345,7 @@ do $$ begin alter publication supabase_realtime add table public.redemptions; ex
 do $$ begin alter publication supabase_realtime add table public.family_goals; exception when duplicate_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.profile_badges; exception when duplicate_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.plan_diario; exception when duplicate_object then null; end $$;
+do $$ begin alter publication supabase_realtime add table public.agenda; exception when duplicate_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.campanas_limpieza; exception when duplicate_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.zonas_casa; exception when duplicate_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.reconocimientos; exception when duplicate_object then null; end $$;

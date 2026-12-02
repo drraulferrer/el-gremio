@@ -1,0 +1,190 @@
+# El calendario y la tablet de la nevera
+
+Un calendario con vista de día, de semana y de mes donde se colocan las
+misiones y los eventos de la casa, y un modo para tablet pensado para
+dejarla en la nevera: toda la familia ve qué toca, a quién le toca y lo va
+marcando sobre la marcha. Propuesto por la familia el 2-dic-2026; este
+documento recoge sus decisiones y el diseño que sale de ellas.
+
+## Lo que decidió la familia, y lo que cuesta
+
+Cuatro preguntas, cuatro respuestas (2-dic-2026):
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Qué va en el calendario? | **Misiones y eventos.** Además de colocar misiones en un día, citas sin puntos: dentista, cumpleaños, natación |
+| ¿Qué pasa al marcar en la nevera? | **Cuenta en el acto**, sin pasar por la validación de un adulto |
+| ¿Cómo se sabe quién marca? | **Tocar y confirmar**: se toca la tarea en la columna de cada persona y sale su cara con «¿Lo has hecho tú?» |
+| ¿Con qué detalle se coloca? | **Hora exacta** |
+
+Dos de ellas se apartan de reglas que la app tenía razonadas, y conviene
+dejar escrito el coste para que nadie lo descubra después:
+
+**Cuenta en el acto.** Hasta ahora lo que marca una junior queda pendiente
+y un adulto lo valida con un elogio concreto, que es el componente con más
+respaldo de todo el sistema de reconocimiento (ver la cabecera de
+`completions` en `schema.sql`). En la nevera se pierde ese momento: la
+misión se aprueba sin elogio y los Talis no pasan por las manos de nadie.
+Los contrapesos que se ponen son tres:
+
+- **Solo en la nevera.** En el móvil todo sigue como hoy. Lo marcado en la
+  tablet lleva `completions.canal = 'nevera'`, así que siempre se puede
+  saber qué se aprobó sin validar.
+- **Deshacer.** Diez segundos para deshacer el toque en la propia tablet, y
+  después desde el panel con `undo_completion`, que ya existe.
+- **El elogio llega después.** Los adultos ven en el panel lo marcado en la
+  nevera y pueden añadir el elogio cuando lo vean (fase 4).
+
+**Hora exacta.** Se permite también «sin hora» (todo el día), porque un
+cumpleaños no tiene hora y obligar a poner una fabricaría datos falsos. Lo
+que lleva hora se ordena por ella; lo que no, va arriba.
+
+## Qué es y qué no es
+
+Es **una capa de fechas encima de lo que ya hay**. No sustituye el patrón
+semanal de las diarias ni «programar mañana» (`plan_diario`): una diaria
+sigue saliendo los días que marca su patrón, y el calendario solo le añade
+una hora habitual para ordenarla dentro del día.
+
+**No es un ranking.** La regla de `Cuadro.jsx` («la app no tiene ranking a
+propósito») vale aquí con más motivo, porque la nevera la ve toda la casa a
+la vez. Cada tarea lleva su marca de hecha o no hecha y nada más: ni
+contadores por persona («3 de 5»), ni barras de progreso, ni orden por lo
+hecho. Las columnas van por rol, como en el resto de la app.
+
+## El modelo (migración 063)
+
+Tres cambios, todos aditivos: un cliente anterior sigue funcionando.
+
+**`challenges.hora` (time, null).** La hora habitual de una misión: «hacer
+la cama, 8:00». Con ella el día de la nevera se ordena solo, sin colocar
+cada diaria a mano. Null es «sin hora».
+
+**`agenda`, tabla nueva.** Una fila es una de dos cosas:
+
+- **Una misión colocada**: `challenge_id` y `profile_id` (para quién), en
+  un `dia` y, si se quiere, a una `hora`. Es «limpiar el baño, el sábado a
+  las 11, Marta».
+- **Un evento**: `titulo`, `emoji`, `participantes` (null es todo el
+  gremio), `dia`, `hora` y `minutos` de duración. No da XP ni Talis y no se
+  marca como hecho.
+
+Los eventos pueden repetirse: `repite` es `'no'`, `'semanal'` (con `dias`,
+los mismos números ISO que `challenges.days`, y un `hasta` opcional) o
+`'anual'` (cumpleaños). Una misión colocada no se repite: para eso ya
+están las frecuencias de las misiones.
+
+Reglas en la base, igual que el resto:
+
+- RLS `familia_miembro`, el mismo patrón que `plan_diario`.
+- Una `check` que obliga a ser una cosa o la otra: misión (`challenge_id`
+  y `profile_id`, sin `titulo`) o evento (`titulo`, sin `challenge_id`).
+- `dia` entre hace 7 días y dentro de 400. `plan_diario` limita a ±2 días
+  porque solo sirve para mañana; aquí el eje es el año, y el tope existe
+  por lo mismo que allí: que una cuenta no pueda insertar diez mil fechas.
+- `tope_de_filas` con un máximo de 3.000 filas por gremio.
+- En `supabase_realtime`, para que la nevera se entere de lo que se coloca
+  desde un móvil.
+
+**`completions.canal` (text, null).** `'nevera'` cuando se marcó en la
+tablet; null en todo lo demás.
+
+## Qué sale cada día (`src/lib/calendario.js`)
+
+Lógica pura, sin red, con tests. Para una fecha y una persona salen:
+
+1. **Las diarias de ese día**, por la vía de siempre (`planDelDia`: patrón
+   semanal, o plan si lo hay), a su hora habitual.
+2. **Las misiones colocadas ese día** para esa persona, a la hora de la
+   colocación, que manda sobre la habitual.
+3. **Los eventos** en los que participa, con la repetición ya resuelta.
+4. **Una bandeja «cuando sea»** con las semanales y mensuales que no
+   tienen día colocado en ese periodo. Se pueden hacer cualquier día, como
+   ahora; si se colocan, salen en su día y desaparecen de la bandeja.
+
+Hecha o no hecha se decide con la misma regla que `canDo`, pero mirando la
+fecha del calendario y no la de hoy: una diaria está hecha si hay una
+completación aprobada o pendiente ese día, una semanal si la hay esa
+semana, una mensual si la hay ese mes y una única si la hay alguna vez.
+Todo en la zona horaria del gremio, con `dayKey`, `weekKey` y `monthKey`.
+
+**Solo se marca hoy.** Los días pasados se ven como quedaron y los futuros
+son plan. Marcar ayer desde la nevera apuntaría hoy, porque `completions`
+no guarda para qué día cuenta, solo cuándo se pidió.
+
+## Las tres vistas
+
+- **Día.** En el móvil, una lista por horas con la cara de cada cual. En la
+  tablet, una columna por persona con su retrato arriba y una línea que
+  marca la hora actual.
+- **Semana.** Siete columnas. Para no ahogarla, las diarias van plegadas en
+  una línea por día («diarias de siempre») y se despliegan al tocar; lo que
+  se ve de entrada son los eventos y las misiones colocadas.
+- **Mes.** La rejilla clásica con los eventos y lo colocado como fichas
+  pequeñas. Tocar un día abre su vista de día.
+
+En las tres, una fila de caras para filtrar por persona.
+
+**Dónde está (2.43.0).** Sin pestaña propia en la barra, que ya va llena:
+
+- **Para mirar**, en la pestaña Misiones de cada cual, con un conmutador
+  «Lista · Calendario». Empieza filtrado por la persona que lo abre. Se
+  toca un evento para leer su detalle; las misiones se marcan desde la
+  lista, como siempre.
+- **Para colocar y apuntar**, en el panel, con el icono del calendario de
+  la cabecera (junto a los ajustes). Tocar un evento lo edita; tocar una
+  misión colocada la mueve o la quita del día; tocar una diaria la coloca
+  a otra hora solo ese día; tocar una de la bandeja le da un día.
+- **La hora habitual**, en el editor de misiones del panel.
+
+La columna por persona del día y la línea de la hora actual son de la
+tablet y llegan con la fase 3.
+
+Quién puede qué: **todo el mundo ve**; **colocar misiones, crear eventos y
+poner la hora habitual** es de adultos y va detrás del PIN, como el resto
+del panel.
+
+## El modo nevera
+
+Se activa en el aparato desde Ajustes, con el PIN de adulto: «Esta tablet
+es la de la nevera». Es una marca del aparato en `localStorage`, como las
+demás marcas de aparato, no un dato del gremio.
+
+Con la marca puesta, la app arranca en la vista de día del calendario en
+lugar del selector de perfiles, y:
+
+- **Marcar.** Se toca una tarea de hoy en la columna de alguien y sale su
+  cara con «¿Lo has hecho tú?». Al confirmar se apunta y se aprueba en el
+  acto con `canal = 'nevera'`, y aparece «Deshacer» durante diez segundos.
+  Para la peque es su estrella de siempre (`estrellaInmediata`). En la
+  columna de una mascota la pregunta es otra, «¿Quién lo ha hecho?», y se
+  guarda en `registrado_por`, como ya hace `apuntarMisionDeMascota`.
+- **Vuelve a hoy sola** tras dos minutos sin que nadie la toque.
+- **No se apaga la pantalla**, con la API Screen Wake Lock donde exista.
+- **Se entera sola** de lo que se marca o se coloca desde los móviles, por
+  el canal de tiempo real que ya usa la app, con `agenda` añadida.
+- **Salir del modo nevera, colocar y editar** piden el PIN de adulto.
+
+## Fases
+
+| Fase | Qué | Se ve |
+|---|---|---|
+| 1 | Migración 063, su espejo en `schema.sql`, `src/lib/calendario.js`, el backend simulado y los tests | Nada todavía. La migración se aplica en producción con la fase 2 |
+| 2 | El calendario en la app: día, semana y mes; colocar misiones, crear eventos y la hora habitual en el editor de misiones. Hecha el 2-dic, con la 063 aplicada ese día | 2.43.0 |
+| 3 | El modo nevera: disposición de tablet, marcar con confirmación, deshacer, vuelta a hoy, pantalla encendida | 2.44.0 |
+| 4 | Lo marcado en la nevera: lista para adultos, deshacer y elogio a posteriori | parche o menor |
+
+## Lo que queda abierto
+
+- **Screen Wake Lock en iPad.** No está comprobado en el aparato de la
+  casa. Si no funciona, la alternativa es el Acceso guiado de iPadOS con
+  el bloqueo automático desactivado, que es configuración del aparato y no
+  de la app.
+- **Saltarse una repetición** (no hay natación en vacaciones). Queda fuera
+  de la primera versión: se borra y se vuelve a crear con `hasta`.
+- **Purgar la agenda antigua.** Con el tope de 3.000 filas y el ritmo
+  esperable (unas diez colocaciones por semana) hay años de margen, pero
+  hará falta una purga como la de `plan_diario` en el cron de las 4:12.
+- **Privacidad en la cocina.** La nevera la ve quien entre en casa. Los
+  títulos de los eventos se leen desde la puerta; si eso molesta, la
+  solución es un evento «privado» que en la nevera solo enseñe la hora.

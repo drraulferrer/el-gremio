@@ -16,6 +16,7 @@ import {
   CLAVE, CLAVE_SESION, escribir, filaNueva, leer, notificar, oyentes,
   sesionActual, uidActual, uuid, vacia
 } from './fakeAlmacen'
+import { errorDeAgenda } from './fakeAgenda'
 import { rpcDeGremios, completarConversion } from './fakeRpc'
 import { versionDeTipo } from './fakeCatalogo'
 import { altaDeCuenta, misGremios } from './fakeIdentidad'
@@ -226,6 +227,13 @@ class Consulta {
           }
         }
 
+        // Espejo de los checks, el índice único y el rango de `agenda`
+        // (migración 063). Las filas del mismo insert cuentan entre sí.
+        if (this.tabla === 'agenda') {
+          const error = errorDeAgenda(nueva, [...tabla, ...nuevas])
+          if (error) return { data: null, error }
+        }
+
         if (this.tabla === 'completions') {
           const reto = (db.challenges || []).find((c) => c.id === nueva.challenge_id)
           nueva.snapshot_title = nueva.snapshot_title ?? (reto?.title || '').slice(0, 160)
@@ -306,6 +314,13 @@ class Consulta {
 
     if (this.op === 'update') {
       const siguientes = tabla.map((f) => (this.coincide(f) ? { ...f, ...this.cambios } : f))
+      if (this.tabla === 'agenda') {
+        for (const [i, fila] of siguientes.entries()) {
+          if (fila === tabla[i]) continue
+          const error = errorDeAgenda(fila, siguientes, { anterior: tabla[i] })
+          if (error) return { data: null, error }
+        }
+      }
       escribir({ ...db, [this.tabla]: siguientes })
       notificar()
       return { data: null, error: null }

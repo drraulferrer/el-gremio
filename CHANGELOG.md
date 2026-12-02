@@ -18,6 +18,35 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.43.0 · 2 de diciembre de 2026
+
+**El calendario.** Las misiones se ven por día, por semana y por mes, desde la
+pestaña Misiones («Lista · Calendario»). El día pone lo de cada cual por horas,
+con su cara; la semana y el mes enseñan los eventos y lo colocado, y de las
+diarias solo dicen que las hay, para que no se ahoguen en las de toda la casa.
+Una fila de caras filtra por persona, y cada cual empieza viendo lo suyo.
+
+**Colocar y apuntar, detrás del PIN.** Desde el panel (el icono del calendario,
+junto a los ajustes) un adulto coloca una misión en un día y a una hora («la
+limpieza, el sábado a las 11») y apunta eventos sin puntos: el dentista, la
+natación de los miércoles y jueves, un cumpleaños que vuelve cada año. Lo que no
+tiene día fijo sigue en la bandeja «cuando sea», y vale cualquier día de su
+semana o de su mes, como hasta ahora.
+
+**La hora habitual.** El editor de misiones tiene un campo para la hora de
+siempre («hacer la cama, 8:00»), que ordena el día sin colocar cada diaria a
+mano.
+
+Marcar no cambia: en el móvil se marca desde la lista y pasa por la validación
+de siempre. Marcar en el acto es cosa de la tablet de la nevera, que llega en la
+2.44.0 (docs/CALENDARIO.md).
+
+Trae la migración 063, aplicada el 2 de diciembre. Es aditiva (una columna en
+`challenges`, otra en `completions` y la tabla `agenda`), así que volver a la
+2.42.4 es seguro: lo único que se pierde es ver el calendario.
+
+---
+
 ## 2.42.4 · 29 de noviembre de 2026
 
 **Los avisos saben callarse.** Mientras el gremio se mueve, llegan como siempre.

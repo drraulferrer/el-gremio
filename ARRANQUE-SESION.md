@@ -7422,9 +7422,61 @@ adultos con 0 entregados en el mismo periodo. Con el freno se quedan en una
 fracción, y quitarlos del todo exigiría tocar el orden «apuntar antes de
 enviar», que está razonado en la cabecera de `notificar`.
 
+## 7ck. El calendario y la tablet de la nevera: fases 1 y 2 (2 de diciembre) · 2.43.0 SIN COMITEAR · migración 063 APLICADA
+
+La familia pidió un calendario de día, semana y mes donde colocar las
+tareas, y una tablet en la nevera en la que toda la casa vea qué toca y lo
+marque sobre la marcha. Las cuatro decisiones de producto, su coste y el
+diseño completo están en **`docs/CALENDARIO.md`**: misiones y eventos;
+en la nevera marcar **cuenta en el acto**, sin validación; se marca
+tocando y confirmando con la cara; y hora exacta, con «sin hora» permitido.
+
+Hecho en la fase 1:
+
+- `migracion-063-el-calendario.sql` y su espejo en `schema.sql`:
+  `challenges.hora`, `completions.canal` y la tabla `agenda` (misión
+  colocada O evento, con repetición semanal o anual). **Aplicada en
+  producción el 2-dic** como `migracion_063_el_calendario`, con el visto
+  bueno pedido en la sesión: la comprobación del final del fichero da 1 en las seis
+  columnas, el md5 del cuerpo de `tg_agenda_en_rango` coincide con el de
+  `schema.sql`, y una prueba dentro de una transacción revertida confirmó
+  que la base rechaza lo que debe (0 filas sobrantes). El asesor solo avisa
+  del `search_path` mutable de `tg_agenda_en_rango`, igual que en
+  `tg_plan_dia_cercano`; se deja así.
+- `src/lib/calendario.js`: qué sale cada día, la bandeja «cuando sea», si
+  está hecho según la fecha del calendario, la semana y la rejilla del mes,
+  y la validación de los formularios.
+- La demo imita las reglas de `agenda` (`src/lib/fakeAgenda.js`).
+- 88 tests nuevos: `tests/calendario.test.js`, `tests/agenda-sql.test.js`
+  y `tests/agenda-demo.test.js`.
+
+Hecho en la fase 2, la **2.43.0**, **sin comitear ni publicar** a falta del
+visto bueno:
+
+- `src/screens/Calendario.jsx` (día, semana y mes; filtro de caras),
+  `CalendarioVistas.jsx` (solo pintar) y `CalendarioFormularios.jsx`
+  (evento y misión colocada). Las cuentas, en `src/lib/calendarioVistas.js`;
+  la escritura, en `src/lib/accionesAgenda.js` (fuera de `acciones.js`,
+  que pasa de las mil líneas).
+- Para mirar: conmutador «Lista · Calendario» en la pestaña Misiones. Para
+  colocar: icono del calendario en la cabecera del panel. La hora habitual,
+  en el editor de misiones. Detalle en `docs/CALENDARIO.md`, «Dónde está».
+- `App.jsx` carga la agenda en dos trozos degradables (desde diez semanas
+  atrás, y todo lo que se repite) unidos por id, y la escucha por tiempo
+  real.
+- Probado en la demo, en escritorio y a 375 px: crear un evento semanal,
+  colocar una semanal en sábado a las 11, poner la hora habitual, y la
+  vista de solo lectura con el detalle del evento. Con la cabecera del
+  panel a 375 px «Salir» no cabía; ahora se queda en su icono por debajo
+  de 400 px.
+
+Lo siguiente es la fase 3, el modo nevera, que sale como 2.44.0.
+
+---
+
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al 29-nov-2026.** Lo de abajo es del 31-ago salvo lo que dice §7cj.
+**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj y §7ck.
 
 ## Dónde está todo
 
@@ -7433,10 +7485,10 @@ enviar», que está razonado en la cabecera de `notificar`.
 | Repositorio | `~/el-gremio`, rama `main` |
 | Versión desplegada | **2.42.4** · `npm run health` en verde · `9c41d93`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.42.4 (`deploy-2026-11-29-1248`) |
-| Nada sin publicar | el repo y producción sirven lo mismo |
-| Migraciones aplicadas | hasta la **062** (27-nov). La siguiente libre es la **063** |
+| Sin publicar | la **2.43.0** (el calendario), escrita y probada, sin comitear (§7ck). La 063 ya está en producción y la 2.42.4 la ignora |
+| Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1717 en 93 ficheros |
+| Tests | 1838 en 98 ficheros (2-dic, con la 2.43.0) |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de

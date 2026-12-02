@@ -4499,3 +4499,312 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   display: flex;
   gap: 8px;
 }
+
+/* ------------------------------------------------------------------
+   El calendario (docs/CALENDARIO.md).
+
+   En el móvil todo es una columna: el día es una lista por horas y la
+   semana, siete tarjetas una debajo de otra. Desde 760 px la semana pasa
+   a siete columnas y el mes enseña el texto de cada ficha.
+   ------------------------------------------------------------------ */
+
+.cal-vistas { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-nav .btn-icono { font-size: 1.4rem; line-height: 1; }
+
+.cal-titulo {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 1.02rem;
+}
+
+/* «Miércoles, 2 de diciembre»: mayúscula solo en la inicial. Con
+   `capitalize` salía «2 De Diciembre». */
+.cal-titulo::first-letter { text-transform: uppercase; }
+
+/* ---------------- caras para filtrar ---------------- */
+
+.cal-caras {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.cal-caras::-webkit-scrollbar { display: none; }
+
+.cal-cara {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 6px 6px 4px;
+  border-radius: var(--radio-s);
+  border: 1.5px solid var(--filo-control);
+  background: var(--tablero-hondo);
+  color: var(--tinta-suave);
+  font: inherit;
+}
+
+.cal-cara.sel {
+  border-color: var(--oro);
+  background: var(--carta-alta);
+  color: var(--tinta);
+}
+
+.cal-cara-todos { font-size: 1.5rem; line-height: 34px; }
+
+.cal-cara-nombre {
+  max-width: 72px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-acciones { margin-bottom: 10px; }
+
+/* ---------------- el día ---------------- */
+
+.cal-lista { display: flex; flex-direction: column; gap: 8px; }
+
+.cal-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-filo);
+  border-radius: var(--radio-s);
+  box-shadow: var(--sombra-1);
+}
+
+button.cal-fila { cursor: pointer; }
+button.cal-fila:active { transform: scale(0.985); }
+
+/* Un evento no se marca: se distingue con un filo de color, no con un
+   fondo que compita con las misiones. */
+.cal-fila.evento { border-left: 4px solid var(--teal); }
+
+.cal-fila.hecha .cal-texto strong { color: var(--tinta-suave); }
+
+.cal-hora {
+  flex: none;
+  width: 52px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--oro-claro);
+}
+
+.cal-hora.sin { font-size: 0.7rem; font-weight: 600; color: var(--tinta-suave); line-height: 1.2; }
+
+.cal-emoji { flex: none; font-size: 1.5rem; }
+
+.cal-texto { display: flex; flex-direction: column; min-width: 0; }
+.cal-texto strong { overflow-wrap: anywhere; }
+.cal-texto .suave { font-size: 0.8rem; }
+
+.cal-caras-mini { flex: none; display: flex; }
+.cal-caras-mini > * + * { margin-left: -8px; }
+
+.cal-todos {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+
+/* ---------------- fichas (semana y mes) ---------------- */
+
+.cal-ficha {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  color: var(--tinta);
+  background: var(--tablero-hondo);
+  border: 1px solid var(--linea);
+  border-radius: 9px;
+}
+
+button.cal-ficha { min-height: 36px; cursor: pointer; }
+
+.cal-ficha.evento { border-left: 3px solid var(--teal); }
+.cal-ficha.hecha { color: var(--tinta-suave); }
+
+.cal-ficha-hora {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--oro-claro);
+}
+
+.cal-ficha-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-ficha-marca { flex: none; color: var(--exito); font-weight: 700; }
+
+/* ---------------- la semana ---------------- */
+
+.cal-semana { display: flex; flex-direction: column; gap: 8px; }
+
+.cal-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-filo);
+  border-radius: var(--radio-s);
+}
+
+.cal-dia.hoy { border-color: var(--oro); }
+
+.cal-dia-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--display);
+  font-weight: 700;
+  text-align: left;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.cal-hoy {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--oro);
+}
+
+.cal-fichas { display: flex; flex-direction: column; gap: 5px; }
+
+.cal-diarias {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: var(--tinta-suave);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ---------------- el mes ---------------- */
+
+.cal-mes { display: flex; flex-direction: column; gap: 4px; }
+
+.cal-mes-fila { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+
+.cal-mes-letras span {
+  text-align: center;
+  font-family: var(--display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+
+.cal-celda {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 4px 3px;
+  font: inherit;
+  color: var(--tinta);
+  text-align: center;
+  background: var(--cristal-fondo);
+  border: 1px solid var(--cristal-filo);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.cal-celda.fuera { opacity: 0.45; }
+.cal-celda.hoy { border-color: var(--oro); }
+
+.cal-celda-num { font-family: var(--display); font-weight: 700; font-size: 0.85rem; }
+
+/* En el móvil la celda mide unos 45 px: solo cabe el dibujo. */
+.cal-celda .cal-ficha {
+  justify-content: center;
+  padding: 1px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.cal-celda .cal-ficha-hora,
+.cal-celda .cal-ficha-texto,
+.cal-celda .cal-ficha-marca { display: none; }
+
+.cal-mas { font-size: 0.7rem; font-weight: 700; color: var(--tinta-suave); }
+
+@media (min-width: 760px) {
+  .cal-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+
+  .cal-dia { min-height: 180px; padding: 6px; }
+  .cal-dia-cabecera { justify-content: center; padding: 0; font-size: 0.88rem; }
+  .cal-ficha { font-size: 0.74rem; padding: 4px 5px; }
+
+  /* Columnas de unos 90 px: la hora y el dibujo arriba, el texto debajo
+     en hasta tres líneas. En una sola línea solo se leía la hora. */
+  .cal-semana .cal-ficha { flex-wrap: wrap; align-items: flex-start; }
+  .cal-semana .cal-ficha-texto {
+    flex-basis: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cal-celda { min-height: 96px; text-align: left; padding: 5px; }
+  .cal-celda .cal-ficha { justify-content: flex-start; background: var(--tablero-hondo); border-radius: 6px; font-size: 0.7rem; padding: 2px 4px; }
+  .cal-celda .cal-ficha-texto { display: block; }
+}
+
+/* Texto que sobra en un móvil estrecho: el botón se queda en su icono. */
+@media (max-width: 400px) {
+  .texto-ancho { display: none; }
+}

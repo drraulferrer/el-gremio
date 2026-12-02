@@ -19,6 +19,7 @@ import {
   leerPerfil, recordarPerfil, olvidarPerfil
 } from './lib/gremios'
 import { RELEASE } from './lib/version'
+import { desdeCargaAgenda, unirAgenda } from './lib/calendarioVistas'
 import { registrarServiceWorker, apuntarPerfil } from './lib/push'
 import { PinModal, Celebracion, Talis } from './components/ui'
 import Retrato from './components/Retrato'
@@ -333,7 +334,14 @@ export default function App() {
       // interruptores salen de aquí, no de comparar `tipo_gremio` a mano. En el
       // bloque degradable como las demás: sin la migración viene vacía y cada
       // pantalla cae a lo que hacía antes.
-      supabase.rpc('plantilla_de_gremio')
+      supabase.rpc('plantilla_de_gremio'),
+      // La agenda del calendario (migración 063), en dos trozos que se unen
+      // por id: lo de las últimas semanas en adelante, y lo que se repite,
+      // que un cumpleaños apuntado hace dos años sigue saliendo cada año.
+      // Degradable como las demás: sin la tabla, el calendario sale sin
+      // eventos ni colocaciones y lo demás no se entera.
+      supabase.from('agenda').select('*').eq('family_id', fid).gte('dia', desdeCargaAgenda()),
+      supabase.from('agenda').select('*').eq('family_id', fid).in('repite', ['semanal', 'anual'])
     ])
 
     const fallo = respuestas.slice(0, 7).find((r) => r.error)
@@ -344,7 +352,7 @@ export default function App() {
     }
     setErrorCarga('')
 
-    const [pr, ch, co, rw, rd, gl, bg, bo, pu, pl, pd, cl, zc, rc, sv, pt] = respuestas
+    const [pr, ch, co, rw, rd, gl, bg, bo, pu, pl, pd, cl, zc, rc, sv, pt, ag, ar] = respuestas
     const metas = gl.data || []
 
     // El saldo que se puede gastar sustituye a `coins` en el objeto que ve la
@@ -377,7 +385,8 @@ export default function App() {
       planDiario: pd.error ? [] : pd.data || [],
       campanas: cl.error ? [] : cl.data || [],
       zonas: zc.error ? [] : zc.data || [],
-      reconocimientos: rc.error ? [] : rc.data || []
+      reconocimientos: rc.error ? [] : rc.data || [],
+      agenda: unirAgenda(ag?.error ? [] : ag?.data, ar?.error ? [] : ar?.data)
     }
     log.debug('datos.cargados', {
       request_id: requestId,
@@ -565,6 +574,8 @@ export default function App() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'family_goals', filter: 'family_id=eq.' + family.id }, programarRecarga)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'campanas_limpieza', filter: 'family_id=eq.' + family.id }, programarRecarga)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'zonas_casa', filter: 'family_id=eq.' + family.id }, programarRecarga)
+      // Lo que se coloca desde un móvil tiene que llegar a la nevera.
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'agenda', filter: 'family_id=eq.' + family.id }, programarRecarga)
       .subscribe()
 
     const alVolver = () => {

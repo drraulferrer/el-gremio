@@ -24,6 +24,7 @@ import { PREMIOS_DE_LA_PEQUE } from '../lib/setup'
 import { SUBIDA_POR_TEMPORADA, precioSiguienteTemporada, premiosQueSuben } from '../lib/temporadas'
 import { quienMasAporta } from '../lib/meritos'
 import { borrarORetirar } from '../lib/retirarMision'
+import { horaDeFormulario } from '../lib/accionesAgenda'
 import { habilidad, HABILIDADES } from '../lib/habilidades'
 import { sugerenciasDeElogio, rachaDeMision, sugerenciasDeCorreccion, correccionValida } from '../lib/elogio'
 import { flex, generoDe } from '../lib/genero'
@@ -57,6 +58,7 @@ import { talis } from '../lib/talis'
 import { flag } from '../lib/flags'
 import { campanaActiva, esDeOperacion, esfuerzoDeMision } from '../lib/limpieza'
 import ModoLimpieza from './ModoLimpieza'
+import Calendario from './Calendario'
 import { leerPerfil } from '../lib/gremios'
 
 export default function ParentPanel({ family, data, refresh, refreshFamily, onVerTutorial, onExit }) {
@@ -139,6 +141,17 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
           <Icono nombre="candado" tamano={20} /> Panel parental
         </h2>
         <div className="fila">
+          {/* El calendario editable: colocar misiones y apuntar eventos. En
+              la cabecera y no en la barra, como los ajustes, porque la
+              barra ya va llena y esto se usa al planificar, no a diario. */}
+          <button
+            className={'btn-icono' + (tab === 'calendario' ? ' activo' : '')}
+            aria-label="Calendario"
+            title="Calendario"
+            onClick={() => setTab(tab === 'calendario' ? 'pendientes' : 'calendario')}
+          >
+            <Icono nombre="calendario" />
+          </button>
           <button
             className={'btn-icono' + (tab === 'ajustes' ? ' activo' : '')}
             aria-label="Miembros y ajustes"
@@ -150,8 +163,10 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
           >
             <Icono nombre="ajustes" />
           </button>
-          <button className="btn btn-fantasma btn-mini" onClick={onExit}>
-            <Icono nombre="salir" tamano={18} /> Salir
+          {/* En un móvil estrecho no caben tres botones y el título: «Salir»
+              se queda en su icono, con la etiqueta para el lector. */}
+          <button className="btn btn-fantasma btn-mini" onClick={onExit} aria-label="Salir">
+            <Icono nombre="salir" tamano={18} /> <span className="texto-ancho">Salir</span>
           </button>
         </div>
       </div>
@@ -323,6 +338,10 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
           onVerTutorial={onVerTutorial}
           seccionInicial={seccionAjustes}
         />
+      )}
+
+      {tab === 'calendario' && (
+        <Calendario family={family} data={data} editable autorId={quien?.id || null} refresh={refresh} />
       )}
 
       {programar && (
@@ -723,6 +742,8 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
       target_roles: m.target_roles || null,
       skill: m.skill || null,
       days: diasDe(m),
+      // La hora habitual (migración 063): ordena el día del calendario.
+      hora: horaDeFormulario(m.hora),
       active: m.active
     }
     const escribir = (f) =>
@@ -736,10 +757,11 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
     // perdido: callarlo sería peor que el fallo, porque el patrón se
     // daría por puesto. Mismo criterio que con `families.timezone`.
     if (error && esColumnaQueNoExiste(error)) {
-      const { days, ...sinDias } = fila
+      const { days, hora, ...sinDias } = fila
       ;({ error } = await escribir(sinDias))
-      if (!error && days) {
-        setFallo('La misión se ha guardado, pero los días de la semana no: a esta base le falta la migración 024.')
+      const perdido = [days && 'los días de la semana (migración 024)', hora && 'la hora habitual (migración 063)'].filter(Boolean)
+      if (!error && perdido.length) {
+        setFallo(`La misión se ha guardado, pero no ${perdido.join(' ni ')}: a esta base le falta esa migración.`)
         setEditando(null)
         await refresh()
         return
@@ -1108,6 +1130,16 @@ function FormMision({ mision, perfiles, onGuardar, onBorrar, onClose }) {
           <span className="suave">{textoDias(m)}</span>
         </div>
       )}
+      <div className="campo">
+        <label htmlFor="mision-hora">Hora habitual</label>
+        <input
+          id="mision-hora"
+          type="time"
+          value={horaDeFormulario(m.hora) || ''}
+          onChange={(e) => set({ hora: e.target.value || null })}
+        />
+        <span className="suave">Opcional. Ordena el día en el calendario; lo que no tiene hora va arriba.</span>
+      </div>
       <div className="campo">
         <label>Para</label>
         <select value={destinoDe(m)} onChange={(e) => set(destinoA(e.target.value))}>

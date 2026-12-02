@@ -29,6 +29,7 @@ import { retratoDe } from '../lib/retrato'
 import Muro from '../components/Muro'
 import Estandarte from '../components/Estandarte'
 import Panorama from './Panorama'
+import Calendario from './Calendario'
 import { semana, etiquetaDeSemana, validadasDe, resumenDeSemana, semanasConDatos } from '../lib/historial'
 
 export default function Home({ family, data, profile, refresh, onSwitchProfile, onParent, historial, onCelebrar, onIrAlGremio }) {
@@ -38,6 +39,10 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
   // dejaba todo el progreso —racha, nivel, habilidades, meta— dentro de
   // una pestaña que hay que ir a buscar. Ver src/lib/panorama.js.
   const [tab, setTab] = useState('panorama')
+  // Las misiones en lista (donde se marcan) o en calendario (donde se ve
+  // cuándo toca cada cosa). Sin pestaña propia: es otra forma de mirar lo
+  // mismo, no otro sitio.
+  const [modoMisiones, setModoMisiones] = useState('lista')
   // El retrato se abre desde la cabecera de CUALQUIER pestaña, y la
   // cabecera son dos sitios distintos: la tarjeta de las pestañas de
   // trabajo y el saludo del Panorama. El estado vive aquí, que es el
@@ -155,6 +160,21 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
       )}
 
       {tab === 'misiones' && (
+        <div className="segmentos" role="tablist" aria-label="Cómo ver las misiones" style={{ marginBottom: 12 }}>
+          <button type="button" role="tab" aria-selected={modoMisiones === 'lista'} className={modoMisiones === 'lista' ? 'activo' : ''} onClick={() => setModoMisiones('lista')}>
+            Lista
+          </button>
+          <button type="button" role="tab" aria-selected={modoMisiones === 'calendario'} className={modoMisiones === 'calendario' ? 'activo' : ''} onClick={() => setModoMisiones('calendario')}>
+            Calendario
+          </button>
+        </div>
+      )}
+
+      {tab === 'misiones' && modoMisiones === 'calendario' && (
+        <Calendario family={family} data={data} perfil={profile} refresh={refresh} />
+      )}
+
+      {tab === 'misiones' && modoMisiones === 'lista' && (
         <Misiones
           data={data}
           profile={profile}
