@@ -18,6 +18,51 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.44.1 · 2 de diciembre de 2026
+
+**Una pasada de unslop por toda la app.** Se pasaron dos skills que buscan los
+rasgos de una interfaz generada sin decisiones de diseño: unslop
+(`heydamir/unslop`) para la superficie y unslop-ui (`felipebasurto/unslop-ui`)
+para los textos. Las dos dieron el mismo veredicto, «light»: la hoja de estilos
+ya tenía una dirección propia (el taller nocturno, el oro que solo reconoce, los
+dos mundos), así que no se tocaron la paleta, las tipografías ni la maqueta.
+Las decisiones de la familia quedan en `.unslop-ui/taste.md`, para que la
+siguiente pasada no las deshaga.
+
+**Textos.** Diecisiete botones y las ocho pestañas de los ajustes pierden el
+emoji de delante. `Icono.jsx` ya decía que el emoji es contenido y los mandos
+son estructura, y los botones no lo cumplían. Los dos mandos que piden PIN
+llevan ahora el candado de la casa: «Panel parental» en el selector y
+«Adultos» en la nevera. También se van las exclamaciones de las pantallas de
+adultos («¡Hecho!» pasa a «Hecho»), las once rayas de inciso que quedaban a la
+vista y el destello ✨ de «Nadie te lo pidió». El mundo de la peque no se ha
+tocado, porque ahí la exclamación es la entonación de un elogio dicho en voz
+alta. Y dos erratas: «pausálos», con acento de voseo, pasa a «páusalos», y
+«Marcado sale ✓ va mañana» pasa a «Lo marcado con ✓ va mañana».
+
+**Rutas de ayuda que no coincidían con la pantalla.** El recorrido, el alta y
+el recordatorio de los avisos mandaban a «⚙️ Ajustes → 🔔 Avisos», con un
+engranaje y una campana que no aparecen en ningún sitio: el botón se llama
+«Miembros y ajustes» y su icono son dos deslizadores. Ahora dicen «Miembros y
+ajustes › Avisos». El recorrido contaba además cinco secciones de ajustes
+cuando hay ocho; faltaban Casa, Datos y Avisos.
+
+**Superficie.** Los catorce rótulos en mayúsculas con espaciado abierto pasan a
+minúscula, un punto más grandes para que se sigan leyendo. Los pesos 800 bajan
+a 600. Sesenta y ocho espaciados que estaban fuera de la escala de 4 px (18, 3,
+5, 7…) entran en ella. El botón de éxito degradaba de verde a menta, dos tonos;
+ahora es un solo tono que se aclara. Y el emoji de la celebración de un hito ya
+no respira en bucle.
+
+**El fondo, quieto.** La bandera `luzEnMovimiento` queda apagada por defecto:
+las manchas de luz siguen, porque el cristal necesita ese color, pero ya no se
+desplazan. Quien las quiera en movimiento las enciende en su aparato, en
+Miembros y ajustes › Estado › Banderas.
+
+Sin migración: volver a la 2.44.0 es seguro.
+
+---
+
 ## 2.44.0 · 2 de diciembre de 2026
 
 **La tablet de la nevera.** En Ajustes › Dispositivos, detrás del PIN, hay una

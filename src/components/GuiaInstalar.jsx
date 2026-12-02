@@ -141,7 +141,7 @@ export default function GuiaInstalar({ onCerrar, todos = false }) {
 
       {verIos && (
         <div className="carta">
-          {todos && <strong>📱 iPhone y iPad</strong>}
+          {todos && <strong>iPhone y iPad</strong>}
           <div className="fila" style={{ alignItems: 'center', gap: 14 }}>
             <Movil><IconoCompartir /></Movil>
             <ol className="lista-instalar crece">
@@ -163,7 +163,7 @@ export default function GuiaInstalar({ onCerrar, todos = false }) {
 
       {verAndroid && (
         <div className="carta">
-          {todos && <strong>🤖 Android</strong>}
+          {todos && <strong>Android</strong>}
           <div className="fila" style={{ alignItems: 'center', gap: 14 }}>
             <Movil arriba><IconoMenu /></Movil>
             <ol className="lista-instalar crece">

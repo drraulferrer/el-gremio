@@ -410,7 +410,7 @@ export default function Onboarding({ onDone }) {
       {paso === 'casa' && (
         <PasoSimple
           titulo="¿Cómo es la casa?"
-          ayuda="De aquí sale el mapa del modo limpieza: las zonas sobre las que se lanzan las operaciones. Retoca la lista aquí mismo, y siempre después en ⚙️ → Casa."
+          ayuda="De aquí sale el mapa del modo limpieza: las zonas sobre las que se lanzan las operaciones. Retoca la lista aquí mismo, y después cuando quieras desde el panel, en Miembros y ajustes › Casa."
           porque="Ninguna casa es la del catálogo: hay chalets con dos baños y pisos con buhardilla. Y las plantas no se guardan como dato: solo deciden nombres, «Baño de arriba» y «Baño de abajo», que es todo lo que una planta aporta a la limpieza."
         >
           {!saltarCasa && (
@@ -561,11 +561,11 @@ export default function Onboarding({ onDone }) {
         <PasoSimple
           titulo="Los avisos"
           ayuda="Un aviso al día como mucho, entre las cinco y las nueve de la tarde, y otro a la noche para dejar programado mañana. Solo cuando hay algo que hacer: una racha a punto de romperse, misiones esperando validación o alguien que lleva días sin aparecer."
-          porque="Se activan APARATO POR APARATO, no de una vez para todo el gremio: el permiso lo concede el navegador de cada móvil y nadie puede darlo por otro. Por eso no se puede hacer aquí todavía —el gremio aún no existe— y por eso hay que repetirlo en cada teléfono."
+          porque="Se activan aparato por aparato, no de una vez para todo el gremio: el permiso lo concede el navegador de cada móvil y nadie puede darlo por otro. Por eso no se puede hacer aquí todavía (el gremio aún no existe) y por eso hay que repetirlo en cada teléfono."
         >
           <div className="carta">
             <p style={{ margin: 0 }}>
-              <strong>Dónde se activan:</strong> Panel parental → ⚙️ Ajustes → 🔔 Avisos.
+              <strong>Dónde se activan:</strong> Panel parental › Miembros y ajustes › Avisos.
             </p>
             <p className="suave" style={{ margin: '8px 0 0' }}>
               En cuanto entres al panel te lo recordaremos ahí arriba, y seguirá saliendo
@@ -696,7 +696,7 @@ function Pregunta({ pregunta, respuestas, onResponder }) {
                 <strong>{o.etiqueta}</strong>
                 {o.detalle && <em>{o.detalle}</em>}
               </span>
-              {o.recomendada && !sel && <span className="setup-sello">recomendado</span>}
+              {o.recomendada && !sel && <span className="setup-sello">Recomendado</span>}
               {sel && <span className="setup-tic">✓</span>}
             </button>
           )

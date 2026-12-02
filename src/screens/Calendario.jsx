@@ -247,10 +247,10 @@ export default function Calendario({ family, data, perfil = null, editable = fal
         <Modal titulo={`Apuntar el ${tituloDeVista('dia', apuntandoEn)}`} onClose={() => setApuntandoEn(null)}>
           <div className="cal-que-apuntar">
             <button type="button" className="btn btn-bloque" onClick={() => apuntar('evento', apuntandoEn)}>
-              📅 Un evento o una cita
+              Un evento o una cita
             </button>
             <button type="button" className="btn btn-bloque" onClick={() => apuntar('colocar', apuntandoEn)}>
-              ⭐ Una misión ese día
+              Una misión ese día
             </button>
           </div>
         </Modal>

@@ -2,7 +2,7 @@
 
 Por qué El Gremio está diseñado así y no como un sistema de puntos por
 tareas. Este documento es la versión larga de lo que la app enseña en
-**Panel parental → ⚙️ → Evidencia**.
+**Panel parental › Miembros y ajustes › Evidencia**.
 
 ---
 

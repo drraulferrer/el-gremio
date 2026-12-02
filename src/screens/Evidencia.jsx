@@ -27,7 +27,7 @@ export default function Evidencia() {
         rel="noopener noreferrer"
         style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}
       >
-        <strong>📖 Cómo funciona El Gremio, entero</strong>
+        <strong>Cómo funciona El Gremio, entero</strong>
         <div className="suave">
           Exposición completa: el problema que resuelve, las ocho habilidades, el día a
           día, la economía y sus cifras, la pantalla de la peque, las temporadas, las

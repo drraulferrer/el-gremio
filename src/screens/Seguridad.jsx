@@ -102,7 +102,7 @@ export default function Seguridad({ family, onCambiado }) {
         {nuevo && !revision.ok && <p className="error-texto">{revision.mensaje}</p>}
         {revision.aviso && <p className="suave">⚠ {revision.aviso}</p>}
         {fallo && <p className="error-texto" role="alert">{fallo}</p>}
-        {hecho && <p style={{ color: 'var(--exito)', fontWeight: 800 }}>✓ PIN cambiado.</p>}
+        {hecho && <p style={{ color: 'var(--exito)', fontWeight: 600 }}>✓ PIN cambiado.</p>}
 
         <button className="btn btn-bloque" disabled={!listo || ocupado} onClick={cambiar}>
           {ocupado ? 'Guardando…' : 'Cambiar PIN'}

@@ -19,9 +19,11 @@ const DEFECTOS = {
   // Luz ambiental del fondo. Si el fondo tintinea en algún aparato, esto
   // lo apaga sin esperar a un despliegue.
   luzAmbiental: true,
-  // Y esto deja la luz pero quieta: mantiene el color que el cristal
-  // necesita para refractar, sin nada en movimiento.
-  luzEnMovimiento: true,
+  // Si las manchas de luz se desplazan. Apagada por defecto desde la
+  // 2.45.0: la luz se queda, porque el cristal necesita ese color para
+  // refractar, pero quieta. Una mancha que deriva sin parar no dice nada
+  // del gremio y gasta batería; quien la quiera la enciende en su aparato.
+  luzEnMovimiento: false,
   // El motor de los sellos de oficio (catálogo v1). Encendido: concede.
   //
   // Tiene interruptor porque una insignia concedida NO SE QUITA. Si el

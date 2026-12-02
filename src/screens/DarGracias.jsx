@@ -155,7 +155,7 @@ export default function DarGracias({ family, data, profile, genero = 'neutro', o
           aria-pressed={espontaneo}
           onClick={() => { setEspontaneo(!espontaneo); setHecho(null) }}
         >
-          ✨ Fue algo que nadie le pidió
+          Fue algo que nadie le pidió
         </button>
       )}
 

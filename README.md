@@ -90,7 +90,7 @@ deja fuera dinero, chucherías y pantallas.
 
 Todo esto está razonado, con sus referencias, en
 **[docs/FUNDAMENTO-CIENTIFICO.md](docs/FUNDAMENTO-CIENTIFICO.md)** y dentro
-de la app en ⚙️ → Evidencia. La primera vez que se abre, un tutorial de seis
+de la app en Miembros y ajustes › Evidencia. La primera vez que se abre, un tutorial de seis
 pasos lo explica.
 
 ## Economía
@@ -104,7 +104,7 @@ pasos lo explica.
 - **Meta del gremio**: la XP aprobada de todos suma hacia un objetivo común.
 - **Equilibrio**: los precios no están puestos a ojo. `src/lib/economia.js`
   declara cuánto se gana al día y cada cuánto debería caer cada nivel de
-  premio (2 / 7 / 30 días) y de ahí salen las bandas. El panel ⚙️ → Estado
+  premio (2 / 7 / 30 días) y de ahí salen las bandas. El panel, en Miembros y ajustes › Estado,
   enseña el diagnóstico con las misiones activas de verdad, por si el
   tablón crece y la economía se dispara sin que nadie lo note.
 - **Validación**: lo de adultos y junior queda "pendiente" hasta que alguien

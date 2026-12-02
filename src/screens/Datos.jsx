@@ -234,7 +234,7 @@ export default function Datos({ family, data, onCambiada, onCuentaBorrada }) {
         )}
 
         {fallo && <p className="error-texto" role="alert">{fallo}</p>}
-        {guardada && <p style={{ color: 'var(--exito)', fontWeight: 800 }}>✓ Zona guardada.</p>}
+        {guardada && <p style={{ color: 'var(--exito)', fontWeight: 600 }}>✓ Zona guardada.</p>}
 
         <button
           className="btn btn-bloque"
@@ -262,11 +262,11 @@ export default function Datos({ family, data, onCambiada, onCuentaBorrada }) {
           {bajando ? 'Preparando…' : '⬇ Descargar una copia (JSON)'}
         </button>
         {copiaHecha && (
-          <p style={{ color: 'var(--exito)', fontWeight: 800 }}>✓ Descargado: {copiaHecha}</p>
+          <p style={{ color: 'var(--exito)', fontWeight: 600 }}>✓ Descargado: {copiaHecha}</p>
         )}
         <p className="suave">
           No entran los registros técnicos de errores, que son diagnósticos y no historia de la familia.
-          Están en ⚙️ → Estado.
+          Están en la sección Estado.
         </p>
       </div>
 

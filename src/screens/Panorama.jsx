@@ -90,7 +90,7 @@ export default function Panorama({
         <Arco
           pct={dia.pct}
           cifra={dia.tocan === 0 ? '—' : `${dia.hechas}/${dia.tocan}`}
-          rotulo="EL DÍA"
+          rotulo="El día"
           cerrado={dia.tocan > 0 && dia.quedan === 0}
           topes={dia.tocan > 0 ? ['0', String(dia.tocan)] : null}
           etiqueta={

@@ -103,7 +103,7 @@ export default function GenteDeFuera({ family, data, refresh }) {
         style={{ marginBottom: 12 }}
         onClick={() => setAbriendo(true)}
       >
-        ✉️ Invitar a alguien de fuera
+        Invitar a alguien de fuera
       </button>
     )
   }

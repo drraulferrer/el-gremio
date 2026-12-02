@@ -7523,11 +7523,45 @@ en la web, y gh-pages queda a la par con la etiqueta
 Lo siguiente es la fase 4: la lista para adultos de lo marcado en la
 nevera, con deshacer y elogio a posteriori.
 
+## 7cm. Una pasada de unslop por toda la app (2 de diciembre) · 2.44.1 SIN COMITEAR · sin migración
+
+Raúl pidió instalar dos skills de GitHub y aplicarlas a la estética y los
+textos: `heydamir/unslop` (superficie) y `felipebasurto/unslop-ui` (textos de
+interfaz). Están en `~/.claude/skills/unslop` y `~/.claude/skills/unslop-ui`,
+cada una con su `ORIGEN.txt`. Veredicto de las dos: «light», modo pulido, sin
+tocar paleta, tipografías ni maqueta.
+
+- **Sus decisiones**, en `.unslop-ui/taste.md`: las exclamaciones del mundo de
+  la peque se quedan (KidHome, FichaPeque, JuegosPeque, `juego.js`); las
+  manchas del fondo, quietas; los emoji que son contenido, intocables; la
+  regla 14 de unslop-ui (dos puntos entre cláusulas) apagada por la voz de la
+  casa.
+- **Textos** (27 ficheros de `src`): fuera los emoji delante de botones, pestañas de
+  ajustes y títulos; el candado de `Icono.jsx` en «Panel parental» y
+  «Adultos»; fuera las exclamaciones de adultos, las rayas de inciso visibles
+  y el ✨. Las rutas de ayuda dicen «Miembros y ajustes › …», que es lo que se
+  ve, y el recorrido cuenta las ocho secciones de ajustes.
+- **Superficie** (`styles.css`): 14 rótulos sin mayúsculas, pesos 800 a 600
+  (también los `fontWeight` en línea), 68 espaciados a la escala de 4, el
+  verde de `.btn-exito` en un solo tono y sin bucle el emoji de la
+  celebración del hito. El latido del avatar de la peque y la llama inquieta
+  se quedan porque responden a un estado real.
+- **El fondo**: `luzEnMovimiento` apagada por defecto en `flags.js`, en vez de
+  borrar la animación, para que un aparato pueda volver a encenderla.
+
+Probado en la demo a 400 px: la portada, Misiones, el panel y los ajustes.
+Lo que no se ha tocado y la skill marcaría: 59 tamaños de letra distintos,
+radios sueltos (7, 9, 22, 26 px) y el brillo de cristal de las tarjetas, que
+es parte de la dirección. Quedan como propuesta, no como cambio.
+
+Encontrado de paso y sin arreglar: con mascota, la barra del panel tiene siete
+pestañas y «Mascotas» no cabe por 1 px a 400 de ancho (ya pasaba antes).
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck y §7cl.
+**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl y §7cm.
 
 ## Dónde está todo
 
@@ -7536,7 +7570,7 @@ nevera, con deshacer y elogio a posteriori.
 | Repositorio | `~/el-gremio`, rama `main` |
 | Versión desplegada | **2.44.0** · `npm run health` en verde · `e1b6326`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.44.0 (`deploy-2026-12-02-2015`) |
-| Sin publicar | nada. Lo siguiente es la fase 4 del calendario: lo marcado en la nevera, para adultos (§7cl y `docs/CALENDARIO.md`) |
+| Sin publicar | la **2.44.1**, la pasada de unslop (§7cm), sin comitear. Después, la fase 4 del calendario: lo marcado en la nevera, para adultos (§7cl y `docs/CALENDARIO.md`) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |

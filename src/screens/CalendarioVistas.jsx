@@ -167,7 +167,7 @@ function DiaDeSemana({ dia, indice, perfilesPorId, onAbrirDia, onTocarFicha, toc
         ))}
         {dia.hayDeSiempre && (
           <button type="button" className="cal-diarias" onClick={() => onAbrirDia(dia.fecha)}>
-            Y lo de cada día ›
+            Y lo de cada día
           </button>
         )}
       </div>
@@ -254,7 +254,7 @@ export function DiaElegido({ dia, titulo, perfilesPorId, onTocarItem, tocable = 
           </>
         )}
         <button type="button" className="btn btn-fantasma btn-mini" onClick={() => onAbrirDia(dia.fecha)}>
-          {dia.hayDeSiempre ? 'Ver el día entero, con lo de cada día ›' : 'Ver el día entero ›'}
+          {dia.hayDeSiempre ? 'Ver el día entero, con lo de cada día' : 'Ver el día entero'}
         </button>
       </div>
     </section>

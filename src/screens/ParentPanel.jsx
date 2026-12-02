@@ -188,7 +188,7 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
               programado lo de mañana. Vive aquí y no en pestaña propia
               porque es lo que se hace al cerrar el día. */}
           <button className="btn btn-bloque" style={{ marginBottom: 14 }} onClick={() => setProgramar(true)}>
-            🌙 Programar mañana
+            Programar mañana
           </button>
           <div className="titulo-seccion">Misiones por validar</div>
           {pendientes.length === 0 && <div className="vacio">Nada por validar. Todo al día.</div>}
@@ -622,8 +622,8 @@ function ModoPeque({ family, data, refresh, onCeleb }) {
     <div>
       <p className="suave" style={{ margin: '0 4px 10px' }}>
         Mismo efecto que su pantalla: la estrella y los puntos caen al momento. Útil cuando la tablet no está a
-        mano. El botón ▶/⏸ enciende y apaga la misión en un toque, el lápiz la edita —título, dibujo, puntos y
-        frecuencia— y el botón del final de cada lista crea una nueva, ya asignada a quien corresponde.
+        mano. El botón ▶/⏸ enciende y apaga la misión en un toque, el lápiz la edita (título, dibujo, puntos y
+        frecuencia) y el botón del final de cada lista crea una nueva, ya asignada a quien corresponde.
       </p>
       {fallo && <p className="error-texto" role="alert">{fallo}</p>}
       {peques.map((p) => {
@@ -826,7 +826,7 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
     // si no tuvieran destino.
     const huerfanas = data.challenges.filter((c) => c.active && !asignadas.has(c.id))
     if (huerfanas.length) {
-      salida.push({ clave: 'sin-destino', titulo: '— Sin nadie a quien le toque', misiones: huerfanas })
+      salida.push({ clave: 'sin-destino', titulo: 'Sin nadie a quien le toque', misiones: huerfanas })
     }
     return salida
       .filter((g) => g.misiones.length)
@@ -853,7 +853,7 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
       )}
       <div className="fila" style={{ marginBottom: 12 }}>
         <button className="btn btn-mini crece" onClick={() => setEditando({ ...MISION_VACIA })}>+ Nueva misión</button>
-        <button className="btn btn-fantasma btn-mini" onClick={() => setPlantillas(true)}>📚 Biblioteca</button>
+        <button className="btn btn-fantasma btn-mini" onClick={() => setPlantillas(true)}>Biblioteca</button>
       </div>
 
       {data.challenges.length === 0 && <div className="vacio">Todavía no hay misiones. Crea una o activa varias desde la biblioteca.</div>}
@@ -993,7 +993,7 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
           <p className="suave" style={{ margin: '4px 4px 0' }}>
             Conservan su historial. Si buscas una que nunca has creado, está en la{' '}
             <button className="btn btn-fantasma btn-mini" onClick={() => setPlantillas(true)}>
-              📚 biblioteca
+              biblioteca
             </button>
           </p>
         </details>
@@ -1332,7 +1332,7 @@ function ProgramarManana({ family, data, refresh, onClose }) {
         <div>
           {fallo && <p className="error-texto" role="alert">{fallo}</p>}
           <p className="suave" style={{ marginTop: 0 }}>
-            Marcado sale ✓ va mañana. Puedes quitar alguna, o añadir una pausada solo por ese día.
+            Lo marcado con ✓ va mañana. Puedes quitar alguna, o añadir una pausada solo por ese día.
           </p>
 
           {ninos.length === 0 && <div className="vacio">No hay junior ni peque en el gremio.</div>}
@@ -1385,7 +1385,7 @@ function ProgramarManana({ family, data, refresh, onClose }) {
               {guardando ? 'Guardando…' : `Confirmar ${totalSel} para mañana`}
             </button>
             <button className="btn btn-fantasma btn-mini" onClick={() => setAbrirBiblioteca(true)}>
-              📚 Biblioteca
+              Biblioteca
             </button>
           </div>
           <p className="suave" style={{ fontSize: '0.8rem' }}>
@@ -1493,7 +1493,7 @@ function Biblioteca({ family, data, refresh, onClose }) {
   }
 
   return (
-    <Modal titulo="📚 Biblioteca" onClose={onClose}>
+    <Modal titulo="Biblioteca" onClose={onClose}>
       <div className="campo">
         <label>Para</label>
         <select value={perfilId} onChange={(e) => { setPerfilId(e.target.value); setSel(new Set()) }}>
@@ -1773,13 +1773,13 @@ function PremiosDeArranque({ family, data, refresh, onClose }) {
     .filter((p) => sel.has(p.title) && !puestos.has(p.title)).length
 
   return (
-    <Modal titulo="✨ Premios de arranque" onClose={onClose}>
+    <Modal titulo="Premios de arranque" onClose={onClose}>
       <p className="suave" style={{ marginTop: 0 }}>
         Premios pequeños para las primeras semanas, mientras el hábito todavía no se sostiene solo. Son
         decisiones, no cosas: elegir la música, elegir la cena, quedarse un rato más.
       </p>
       <p className="suave">
-        <strong>Están pensados para retirarse.</strong> Cuando la rutina aguante sin ellos, pausálos desde la
+        <strong>Están pensados para retirarse.</strong> Cuando la rutina aguante sin ellos, páusalos desde la
         lista y la tienda vuelve a ser la de siempre. No suben de precio al cambiar de temporada ni entran en el
         diagnóstico de la economía.
       </p>
@@ -2017,7 +2017,7 @@ function GestionMeta({ family, data, refresh }) {
             style={{ marginTop: 10 }}
             onClick={conseguida}
           >
-            {lograda ? '🎉 ¡Conseguida! Cerrar y celebrar' : 'Cerrar la meta y empezar otra'}
+            {lograda ? 'Conseguida: cerrar y celebrar' : 'Cerrar la meta y empezar otra'}
           </button>
         </div>
       )}

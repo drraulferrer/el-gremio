@@ -442,7 +442,7 @@ export function Conversion({ family, profile, conIntroduccion = true }) {
           </p>
           <p className="suave">
             <strong>Qué no cambia:</strong> la casa sigue entrando como siempre, tu personaje es
-            el mismo y no pierdes nada —ni nivel, ni historial, ni tus Talis, que pasan a ser
+            el mismo y no pierdes nada: ni nivel, ni historial, ni tus Talis, que pasan a ser
             tuyos y te acompañan a cualquier gremio.
           </p>
         </>

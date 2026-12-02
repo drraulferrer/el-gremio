@@ -37,13 +37,13 @@ casa (`zonas_casa`, migración 032; lógica y plantillas en
 `src/lib/zonas.js`). Cada zona = nombre de esta casa + una PLANTILLA
 (cocina, baño, dormitorio, salón, entrada, lavadero, juegos, exterior o
 genérica) con dos listas de tareas: `semanal` y `fondo`. Se siembran en
-el setup con la pregunta de la vivienda y se editan en ⚙️ → Casa.
+el setup con la pregunta de la vivienda y se editan en Miembros y ajustes › Casa.
 
 Decisiones que sostienen esto:
 
 - **Las plantas no se modelan**: solo ponen nombre («Baño de arriba»).
 - **Sin zonas guardadas, nada se rompe**: `zonasDeLaCasa` cae a las de
-  siempre (virtuales) y ⚙️ → Casa las adopta con un botón.
+  siempre (virtuales) y Miembros y ajustes › Casa las adopta con un botón.
 - **Modo compañeros de piso** (`families.tipo_gremio = 'piso'`): todo el
   mundo es adulto, cada conviviente tiene SU habitación (zona privada
   con `dueno`) y las campañas sobre ella se le sugieren enteras. El

@@ -173,7 +173,7 @@ export default function Estado({ family, data }) {
       {eco.fueraDelModelo > 0 && (
         <div className="carta">
           <div className="fila-separada">
-            <strong>✨ Andamio</strong>
+            <strong>Andamio</strong>
             <span className="chip">Fuera del modelo</span>
           </div>
           <div className="suave" style={{ marginTop: 4 }}>
@@ -187,7 +187,7 @@ export default function Estado({ family, data }) {
       {eco.meta && (
         <div className="carta">
           <div className="fila-separada">
-            <strong>🏰 Meta del gremio</strong>
+            <strong>Meta del gremio</strong>
             <span className={'chip' + (veredicto(eco.meta.dias, eco.cadenciaMeta).estado === 'ok' ? ' chip-hecho' : ' chip-pendiente')}>
               {veredicto(eco.meta.dias, eco.cadenciaMeta).texto}
             </span>

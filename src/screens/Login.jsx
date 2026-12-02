@@ -332,7 +332,7 @@ export default function Login() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        📖 Qué es El Gremio y por qué funciona así
+        Qué es El Gremio y por qué funciona así
       </a>
 
       {/* Instalar en la pantalla de inicio. Aquí y no detrás del PIN
@@ -343,7 +343,7 @@ export default function Login() {
           Desaparece si ya está instalada. */}
       {!abiertaComoApp() && (
         <button className="enlace-instalar" onClick={() => setVerInstalar(true)}>
-          📲 Ponerla en la pantalla de inicio
+          Ponerla en la pantalla de inicio
         </button>
       )}
 

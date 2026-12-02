@@ -1,5 +1,6 @@
 import { Gema } from '../components/ui'
 import Retrato from '../components/Retrato'
+import Icono from '../components/Icono'
 import { RELEASE } from '../lib/version'
 import { modoDemo } from '../lib/supabase'
 
@@ -46,12 +47,12 @@ export default function ProfilePicker({
           >
             <Retrato perfil={p} tamano={p.role === 'peque' ? 84 : 72} vista="cabeza" />
             <span className="picker-nombre">{p.name}</span>
-            {p.role === 'peque' ? <span className="chip">⭐ modo peque</span> : <Gema xp={p.xp} color={p.color} mini />}
+            {p.role === 'peque' ? <span className="chip">modo peque</span> : <Gema xp={p.xp} color={p.color} mini />}
           </button>
         ))}
       </div>
       <button className="btn btn-fantasma" style={{ marginTop: 8 }} onClick={onParent}>
-        🔒 Panel parental
+        <Icono nombre="candado" tamano={18} /> Panel parental
       </button>
 
       {/* La bandeja va aquí y no dentro de un gremio: una invitación a B llega

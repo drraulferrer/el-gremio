@@ -69,7 +69,7 @@ export default function Dispositivos({ family = null }) {
       <div className="titulo-seccion">Explicar el gremio a alguien</div>
 
       <div className="carta">
-        <strong>📖 Cómo funciona El Gremio, entero</strong>
+        <strong>Cómo funciona El Gremio, entero</strong>
         <p className="suave">
           Una página que cuenta el sistema completo: por qué son habilidades y no tareas,
           el elogio como forma de validar, la economía con sus números, los topes por

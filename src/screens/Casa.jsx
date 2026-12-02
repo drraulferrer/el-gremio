@@ -81,7 +81,7 @@ export default function Casa({ family, data, refresh }) {
             ({ZONAS_POR_DEFECTO.map((z) => z.nombre.toLocaleLowerCase('es')).join(', ')}).
           </p>
           <button className="btn btn-bloque" onClick={adoptarLasDeSiempre}>
-            🏠 Adoptar esas zonas y hacerlas nuestras
+            Adoptar esas zonas y hacerlas nuestras
           </button>
           <p className="suave" style={{ fontSize: '0.8rem', marginBottom: 0 }}>
             Al adoptarlas se pueden renombrar, quitar o ampliar aquí mismo.

@@ -14,14 +14,14 @@ import Actividad from './Actividad'
 // detrás del ⚙️, en vez de robar sitio en la barra de pestañas: con seis
 // pestañas los rótulos ya no caben en un móvil.
 const SECCIONES = [
-  { id: 'miembros', etiqueta: '👥 Miembros' },
-  { id: 'casa', etiqueta: '🏠 Casa' },
-  { id: 'pin', etiqueta: '🔑 PIN' },
-  { id: 'dispositivos', etiqueta: '📱 Dispositivos' },
-  { id: 'datos', etiqueta: '🗂️ Datos' },
-  { id: 'avisos', etiqueta: '🔔 Avisos' },
-  { id: 'evidencia', etiqueta: '📚 Evidencia' },
-  { id: 'estado', etiqueta: '🩺 Estado' }
+  { id: 'miembros', etiqueta: 'Miembros' },
+  { id: 'casa', etiqueta: 'Casa' },
+  { id: 'pin', etiqueta: 'PIN' },
+  { id: 'dispositivos', etiqueta: 'Dispositivos' },
+  { id: 'datos', etiqueta: 'Datos' },
+  { id: 'avisos', etiqueta: 'Avisos' },
+  { id: 'evidencia', etiqueta: 'Evidencia' },
+  { id: 'estado', etiqueta: 'Estado' }
 ]
 
 export default function Ajustes({ family, data, refresh, refreshFamily, onVerTutorial, seccionInicial }) {
@@ -46,7 +46,7 @@ export default function Ajustes({ family, data, refresh, refreshFamily, onVerTut
     }
   }, [])
 
-  const secciones = esOperador ? [...SECCIONES, { id: 'actividad', etiqueta: '📈 Actividad' }] : SECCIONES
+  const secciones = esOperador ? [...SECCIONES, { id: 'actividad', etiqueta: 'Actividad' }] : SECCIONES
 
   return (
     <div>
@@ -73,10 +73,10 @@ export default function Ajustes({ family, data, refresh, refreshFamily, onVerTut
       {seccion === 'evidencia' && (
         <>
           <button className="btn btn-bloque" style={{ marginBottom: 8 }} onClick={() => onVerTutorial('porque')}>
-            ⚔️ Por qué funciona así
+            Por qué funciona así
           </button>
           <button className="btn btn-fantasma btn-bloque" style={{ marginBottom: 14 }} onClick={() => onVerTutorial('mapa')}>
-            🗺️ Dónde está cada cosa
+            Dónde está cada cosa
           </button>
           <Evidencia />
         </>

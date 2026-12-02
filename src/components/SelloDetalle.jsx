@@ -92,7 +92,7 @@ export default function SelloDetalle({ code, concesion, genero = 'neutro', onClo
           <h3 className="detalle-epigrafe">Qué implica en el Gremio</h3>
           <p>{texto.implica}</p>
           {poder ? (
-            <p className="detalle-poder">Da un poder — {poder}</p>
+            <p className="detalle-poder">Da un poder: {poder}</p>
           ) : (
             // Se dice en voz alta a propósito. Es la promesa del sistema
             // entero: si un sello diera Talis, sería un cupón, y la razón

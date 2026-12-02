@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Calendario from './Calendario'
+import Icono from '../components/Icono'
 import { recargarSiToca } from '../lib/actualizacion'
 import { minutosEnZona, textoReloj, VUELTA_A_HOY_MS } from '../lib/nevera'
 import { useAhora, useSinTocar, usePantallaEncendida } from '../lib/usarNevera'
@@ -35,7 +36,7 @@ export default function Nevera({ family, data, refresh, versionNueva = false, on
         <strong className="nev-gremio">{family.name}</strong>
         <span className="nev-reloj" aria-label="Hora">{textoReloj(minutosEnZona(ahora))}</span>
         <button type="button" className="btn btn-fantasma btn-mini" onClick={onAdultos}>
-          🔑 Adultos
+          <Icono nombre="candado" tamano={18} /> Adultos
         </button>
       </header>
       <Calendario family={family} data={data} nevera refresh={refresh} />

@@ -50,7 +50,7 @@ export default function ModoLimpieza({ data, refresh, onClose, onIrACasa }) {
   // se pagaba y el modal saltaba al asistente como si nada.
   const [cierre, setCierre] = useState(null)
   return (
-    <Modal titulo="🧹 Modo limpieza" onClose={onClose}>
+    <Modal titulo="Modo limpieza" onClose={onClose}>
       {cierre ? (
         <CierreDeCampana cierre={cierre} onClose={onClose} />
       ) : activa ? (
@@ -77,7 +77,7 @@ function CierreDeCampana({ cierre, onClose }) {
   return (
     <div>
       <p className="ok-texto" role="status">
-        🎉 ¡Operación completada! El botín ya está en la bolsa de cada participante.
+        Operación completada. El botín ya está en la bolsa de cada participante.
       </p>
       {cierre.botin.map((b) => (
         <div className="fila" key={b.perfil.id} style={{ padding: '4px 4px' }}>
@@ -236,7 +236,7 @@ function LanzarCampana({ data, refresh, onIrACasa }) {
     const nombreDe = (id) => data.profiles.find((p) => p.id === id)?.name
     return (
       <div>
-        <button className="btn btn-fantasma btn-mini" onClick={() => setTipo(null)}>‹ Formato</button>
+        <button className="btn btn-fantasma btn-mini" onClick={() => setTipo(null)}>Cambiar de formato</button>
 
         {tipo === 'blitz'
           ? campanasDeTipo('blitz').map((c) => (
@@ -273,7 +273,7 @@ function LanzarCampana({ data, refresh, onIrACasa }) {
 
         {tipo !== 'blitz' && onIrACasa && (
           <button className="btn btn-fantasma btn-mini btn-bloque" style={{ marginTop: 8 }} onClick={onIrACasa}>
-            🏠 Editar las zonas de la casa
+            Editar las zonas de la casa
           </button>
         )}
       </div>
@@ -285,7 +285,7 @@ function LanzarCampana({ data, refresh, onIrACasa }) {
 
   return (
     <div>
-      <button className="btn btn-fantasma btn-mini" onClick={() => setCamp(null)}>‹ Elegir otra</button>
+      <button className="btn btn-fantasma btn-mini" onClick={() => setCamp(null)}>Elegir otra</button>
       <div className="fila" style={{ margin: '10px 0 4px' }}>
         <span style={{ fontSize: '1.4rem' }}>{camp.emoji}</span>
         <strong className="crece">{camp.titulo}</strong>
@@ -310,7 +310,7 @@ function LanzarCampana({ data, refresh, onIrACasa }) {
       <div className="titulo-seccion">El reparto</div>
       <p className="suave" style={{ marginTop: 0 }}>
         Viene repartido para equilibrar el tiempo de cada cual. Con el lápiz se retoca una
-        tarea para esta casa —el nombre, el esfuerzo, el dibujo—, y «fuera» la deja para
+        tarea para esta casa (el nombre, el esfuerzo, el dibujo), y «fuera» la deja para
         otra vez.
       </p>
       {tareas.map((tarea, i) => {
@@ -340,7 +340,7 @@ function LanzarCampana({ data, refresh, onIrACasa }) {
                 onChange={(e) => asignar(i, e.target.value)}
                 aria-label={`Quién hace: ${tarea.t || 'la tarea nueva'}`}
               >
-                <option value="">— fuera</option>
+                <option value="">Fuera</option>
                 {aptos.map((p) => (
                   <option key={p.id} value={p.id}>{p.emoji} {p.name}</option>
                 ))}

@@ -57,7 +57,7 @@ export default function Estandarte({ data }) {
             <div className="xpbar-pips"><span /><span /><span /><span /><span /></div>
           </div>
           {progreso >= goal.target_xp && (
-            <p style={{ marginTop: 8, color: 'var(--exito)', fontWeight: 800 }}>¡Meta del gremio conseguida! 🎉</p>
+            <p style={{ marginTop: 8, color: 'var(--exito)', fontWeight: 600 }}>Meta del gremio conseguida</p>
           )}
         </>
       ) : (

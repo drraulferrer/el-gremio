@@ -59,7 +59,7 @@ export default function AvisoPush({ family, data, onIrAAvisos }) {
       <div className="aviso-panel aviso-panel-calmado" role="status">
         <p style={{ margin: 0 }}>
           Hecho, no vuelve a salir en este aparato. Puedes activarlos cuando quieras en{' '}
-          <strong>Panel parental → ⚙️ Ajustes → 🔔 Avisos</strong>.
+          <strong>Panel parental › Miembros y ajustes › Avisos</strong>.
         </p>
         <div className="fila" style={{ marginTop: 10 }}>
           <button className="btn btn-mini" onClick={() => setDespidiendo(false)}>
@@ -75,7 +75,7 @@ export default function AvisoPush({ family, data, onIrAAvisos }) {
   return (
     <div className="aviso-panel" role="status">
       <p style={{ margin: 0 }}>
-        <strong>🔔 {textoDelAviso(sinAparato)}</strong>
+        <strong>{textoDelAviso(sinAparato)}</strong>
       </p>
       <p className="suave" style={{ margin: '6px 0 0' }}>
         Se activan por aparato: hay que encenderlos en cada móvil, y quien lo use tiene que hacerlo desde el suyo.

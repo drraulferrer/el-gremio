@@ -402,7 +402,7 @@ function Misiones({ data, profile, ocupado, onPedir, misPendientes, misAprobadas
                     </div>
                   </div>
                   <button className="btn btn-mini" disabled={ocupado === ch.id} onClick={() => onPedir(ch)}>
-                    ¡Hecho!
+                    Hecho
                   </button>
                 </div>
               </div>
@@ -456,7 +456,7 @@ function Misiones({ data, profile, ocupado, onPedir, misPendientes, misAprobadas
  * El flujo es el del planificador del que sale el catálogo: se pulsa
  * «Empezar», el reloj cuenta atrás lo que esa tarea pide según su
  * esfuerzo, y al terminar se marca. El reloj es una ayuda, no un
- * requisito: «¡Hecho!» está disponible desde el principio, porque una
+ * requisito: «Hecho» está disponible desde el principio, porque una
  * tarea hecha sin reloj sigue siendo una tarea hecha.
  *
  * Dos detalles que no son opcionales:
@@ -513,7 +513,7 @@ function TareaDeOperacion({ reto, genero, ocupado, onPedir, profileId, rol }) {
           </button>
         ) : (
           <span className={'chip chip-reloj crece' + (estado.agotado ? ' agotado' : '')} role="timer">
-            {estado.agotado ? '⏰ ¡Tiempo! Márcala cuando esté' : `⏳ ${textoDeRestante(estado.ms)}`}
+            {estado.agotado ? '⏰ Se acabó el tiempo: márcala cuando esté' : `⏳ ${textoDeRestante(estado.ms)}`}
           </span>
         )}
         <button
@@ -521,7 +521,7 @@ function TareaDeOperacion({ reto, genero, ocupado, onPedir, profileId, rol }) {
           disabled={ocupado === reto.id}
           onClick={marcar}
         >
-          ¡Hecho!
+          Hecho
         </button>
       </div>
     </div>
@@ -691,7 +691,7 @@ function Progreso({ data, profile, genero, refresh, historial, elogios = [], alV
           que se gana jugando, y quien lo gana es quien mira esta pantalla. */}
       {onExpandirse && (
         <button className="btn btn-fantasma btn-bloque" onClick={onExpandirse}>
-          🗝️ Expandirse a otro gremio
+          Expandirse a otro gremio
         </button>
       )}
 

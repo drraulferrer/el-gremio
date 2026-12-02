@@ -188,19 +188,19 @@ const PASOS_PORQUE = [
           <strong>semana tres</strong>. Dos cosas están puestas justo contra eso.
         </p>
         <div className="carta">
-          <strong>🔥 Tu racha, con camino</strong>
+          <strong>Tu racha, con camino</strong>
           <div className="suave">
-            Días seguidos con algo validado. En Progreso ves los hitos —3, 7, 14, 21, 30, 50 y 100 días— y
+            Días seguidos con algo validado. En Progreso ves los hitos (3, 7, 14, 21, 30, 50 y 100 días) y
             cuánto falta para el siguiente. Cada uno paga Talis <strong>una sola vez en la vida</strong>: si
             se rompe y se vuelve a empezar, no se cobra otra vez. Si no, romperla a propósito cada semana
             saldría a cuenta.
           </div>
         </div>
         <div className="carta">
-          <strong>⚜️ Las temporadas del gremio</strong>
+          <strong>Las temporadas del gremio</strong>
           <div className="suave">
             Cada meta lograda cierra una temporada: el gremio sube de rango y los precios de la tienda pueden
-            subir un 30 %. Nadie pierde XP ni baja de nivel —eso es acumulativo y no tiene tope—, lo único que
+            subir un 30 %. Nadie pierde XP ni baja de nivel, que es acumulativo y no tiene tope; lo único que
             vuelve a cero es la barra de la meta, que es otro contador.
           </div>
         </div>
@@ -225,7 +225,7 @@ const PASOS_PORQUE = [
           </div>
         ))}
         <p className="suave">
-          Las referencias completas están en el panel parental, en ⚙️ → Evidencia.
+          Las referencias completas están en el panel parental, en Miembros y ajustes › Evidencia.
         </p>
       </>
     )
@@ -248,22 +248,22 @@ const PASOS_MAPA = [
     cuerpo: (
       <>
         <div className="carta">
-          <strong>👥 Quién juega</strong>
+          <strong>Quién juega</strong>
           <div className="suave">Lo primero al abrir. Cada aparato recuerda el perfil elegido, así que solo sale la primera vez.</div>
         </div>
         <div className="carta">
-          <strong>⚔️ Tu carnet</strong>
+          <strong>Tu carnet</strong>
           <div className="suave">Adultos y junior: tus misiones, la tienda y tu progreso por habilidades.</div>
         </div>
         <div className="carta">
-          <strong>⭐ La pantalla de la peque</strong>
+          <strong>La pantalla de la peque</strong>
           <div className="suave">
             Solo botones grandes. Sin pestañas, sin números, sin salida accidental. Tocando su avatar ve su
             propia ficha: los días de la semana que hizo algo, sus estrellas y sus premios.
           </div>
         </div>
         <div className="carta">
-          <strong>🔒 El panel parental</strong>
+          <strong>El panel parental</strong>
           <div className="suave">Detrás del PIN. Es donde se valida, se crean misiones y premios y se ajusta todo.</div>
         </div>
       </>
@@ -278,7 +278,7 @@ const PASOS_MAPA = [
         <p>La barra inferior tiene cinco sitios:</p>
         <div className="carta">
           <strong>Misiones</strong>
-          <div className="suave">Lo que puedes hacer hoy. «¡Hecho!» la manda a validar. Si te equivocas, cada pendiente tiene su «Me he equivocado, cancelar».</div>
+          <div className="suave">Lo que puedes hacer hoy. «Hecho» la manda a validar. Si te equivocas, cada pendiente tiene su «Me he equivocado, cancelar».</div>
         </div>
         <div className="carta">
           <strong>Tienda</strong>
@@ -288,7 +288,7 @@ const PASOS_MAPA = [
           <strong>Progreso</strong>
           <div className="suave">
             Tu racha con su camino de hitos, tus ocho habilidades y tus insignias. Si alguna te ha dado un
-            poder —comodín o voz de mando—, se gasta aquí.
+            poder (comodín o voz de mando), se gasta aquí.
           </div>
         </div>
         <div className="carta">
@@ -305,14 +305,14 @@ const PASOS_MAPA = [
     cuerpo: (
       <>
         <div className="carta">
-          <strong>✅ Validar</strong>
+          <strong>Validar</strong>
           <div className="suave">
             Lo pendiente. Tocas un elogio y con eso queda validada. Debajo, «Hecho hoy» por si hay que
             deshacer algo, y «Devuelto hoy» con lo que no validaste y el motivo que escribiste.
           </div>
         </div>
         <div className="carta">
-          <strong>📊 Cuadro</strong>
+          <strong>Cuadro</strong>
           <div className="suave">
             El gremio de un vistazo: qué tiene asignado cada cual, cuánto está cumpliendo, quién ha puesto qué
             en la meta y qué premios se ha llevado. No se lo ve nadie más: aquí la comparación es información,
@@ -320,15 +320,15 @@ const PASOS_MAPA = [
           </div>
         </div>
         <div className="carta">
-          <strong>⭐ Peque</strong>
+          <strong>Peque</strong>
           <div className="suave">Sus misiones, para dárselas tú cuando la tablet no está a mano. El lápiz de al lado las edita.</div>
         </div>
         <div className="carta">
-          <strong>⚔️ Misiones</strong>
-          <div className="suave">Crear, editar y pausar las de cualquiera. El botón 📚 Biblioteca abre el catálogo entero por edad.</div>
+          <strong>Misiones</strong>
+          <div className="suave">Crear, editar y pausar las de cualquiera. El botón Biblioteca abre el catálogo entero por edad.</div>
         </div>
         <div className="carta">
-          <strong>🎁 Premios · 🏰 Meta</strong>
+          <strong>Premios · Meta</strong>
           <div className="suave">
             La tienda y el objetivo común. En Premios está también «Talis a mano», para algo excepcional
             que no cabía en el catálogo: suma Talis sin dar XP, pide motivo y guarda qué adulto lo concedió.
@@ -351,7 +351,7 @@ const PASOS_MAPA = [
         </div>
         <div className="carta">
           <strong>En el panel</strong>
-          <div className="suave">Validar → «Hecho hoy», con un botón de deshacer por cada misión del día.</div>
+          <div className="suave">Validar › «Hecho hoy», con un botón de deshacer por cada misión del día.</div>
         </div>
         <div className="carta">
           <strong>En tu lista</strong>
@@ -367,28 +367,40 @@ const PASOS_MAPA = [
   {
     id: 'ajustes',
     emoji: '⚙️',
-    titulo: 'El engranaje del panel',
+    titulo: 'Miembros y ajustes',
     cuerpo: (
       <>
-        <p>Arriba a la derecha, dentro del panel. Cinco secciones:</p>
+        <p>Arriba a la derecha, dentro del panel. Ocho secciones:</p>
         <div className="carta">
-          <strong>👥 Miembros</strong>
+          <strong>Miembros</strong>
           <div className="suave">Añadir, editar, retirar y reincorporar. También el género con el que la app le habla a cada persona.</div>
         </div>
         <div className="carta">
-          <strong>🔑 PIN</strong>
+          <strong>Casa</strong>
+          <div className="suave">Las zonas sobre las que se lanzan las operaciones del modo limpieza: renombrarlas, quitarlas o añadir otras.</div>
+        </div>
+        <div className="carta">
+          <strong>PIN</strong>
           <div className="suave">Cambiar el PIN parental sin tocar nada más.</div>
         </div>
         <div className="carta">
-          <strong>📱 Dispositivos</strong>
-          <div className="suave">El QR y la dirección para abrir el gremio en otro móvil o tablet, con las instrucciones de instalación.</div>
+          <strong>Dispositivos</strong>
+          <div className="suave">El QR y la dirección para abrir el gremio en otro móvil o tablet, con las instrucciones de instalación, y la marca que convierte una tablet en la de la nevera.</div>
         </div>
         <div className="carta">
-          <strong>📚 Evidencia</strong>
+          <strong>Datos</strong>
+          <div className="suave">La zona horaria de la casa, la copia con todo lo del gremio, cerrar la sesión y borrar la cuenta.</div>
+        </div>
+        <div className="carta">
+          <strong>Avisos</strong>
+          <div className="suave">Encenderlos en cada aparato y ver los últimos que se enviaron.</div>
+        </div>
+        <div className="carta">
+          <strong>Evidencia</strong>
           <div className="suave">En qué se apoya cada decisión, con las referencias. Y el botón para volver a ver estas explicaciones.</div>
         </div>
         <div className="carta">
-          <strong>🩺 Estado</strong>
+          <strong>Estado</strong>
           <div className="suave">Versión desplegada, salud del servidor, equilibrio de la economía y últimos errores.</div>
         </div>
       </>

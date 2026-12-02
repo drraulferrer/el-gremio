@@ -97,7 +97,7 @@ export default function Avisos({ family, data }) {
             </span>
           </div>
           <button className="btn btn-bloque" disabled={ocupado || !quien} onClick={encender}>
-            🔔 Activar avisos en este aparato
+            Activar avisos en este aparato
           </button>
         </div>
       )}
@@ -105,7 +105,7 @@ export default function Avisos({ family, data }) {
       {estado === 'encendido' && (
         <div className="carta">
           <div className="fila-separada">
-            <strong>🔔 Avisos activados en este aparato</strong>
+            <strong>✓ Avisos activados en este aparato</strong>
             <button className="btn btn-fantasma btn-mini" disabled={ocupado} onClick={apagar}>
               Apagar
             </button>

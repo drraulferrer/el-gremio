@@ -419,12 +419,10 @@ button { font-family: inherit; }
 
 .titulo-seccion {
   font-family: var(--display);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
   color: var(--tinta-suave);
-  margin: 18px 4px 8px;
+  margin: 16px 4px 8px;
 }
 
 /* Encabezado de cada bloque de frecuencia en el tablero. Va un escalón por
@@ -451,7 +449,7 @@ button { font-family: inherit; }
   font-size: 0.7rem;
   font-weight: 700;
   line-height: 1;
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: var(--linea);
   color: var(--tinta-suave);
@@ -460,7 +458,7 @@ button { font-family: inherit; }
 .vacio {
   border: 1.5px dashed var(--linea);
   border-radius: var(--radio);
-  padding: 22px 16px;
+  padding: 24px 16px;
   text-align: center;
   color: var(--tinta-suave);
 }
@@ -470,7 +468,7 @@ button { font-family: inherit; }
 .btn {
   border: none;
   border-radius: 14px;
-  padding: 12px 18px;
+  padding: 12px 20px;
   font-family: var(--display);
   font-weight: 600;
   font-size: 1rem;
@@ -494,7 +492,7 @@ button { font-family: inherit; }
 }
 .btn-fantasma:active { transform: translateY(1px); }
 
-.btn-exito { background: linear-gradient(180deg, #8ff0b6, var(--exito)); box-shadow: 0 3px 0 #37985f; color: #06371d; }
+.btn-exito { background: linear-gradient(180deg, #bdeee6, var(--exito)); box-shadow: 0 3px 0 #37985f; color: #06371d; }
 .btn-exito:active { box-shadow: 0 1px 0 #37985f; }
 .btn-peligro { background: linear-gradient(180deg, #ff9d9d, var(--peligro)); box-shadow: 0 3px 0 #b23f3f; color: #3d0808; }
 .btn-peligro:active { box-shadow: 0 1px 0 #b23f3f; }
@@ -528,7 +526,7 @@ button { font-family: inherit; }
 .btn-icono.activo { background: var(--teal); color: #052b26; border-color: var(--teal); }
 
 /* Los botones con icono y texto necesitan alinear las dos cosas. */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-bloque { display: flex; }
 
 /* ---------------- gema de nivel (firma) ---------------- */
@@ -708,7 +706,7 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   background: var(--tablero-hondo);
   border: 1px solid var(--linea);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   font-family: var(--display);
   font-weight: 600;
   color: var(--oro-claro);
@@ -718,9 +716,9 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   border-radius: 999px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   font-size: 0.78rem;
   font-weight: 700;
   background: var(--tablero-hondo);
@@ -796,7 +794,7 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   -webkit-backdrop-filter: blur(var(--cristal-desenfoque)) saturate(var(--cristal-saturacion));
   border: 1px solid var(--cristal-filo);
   border-radius: 22px;
-  padding: 7px;
+  padding: 8px;
   box-shadow: var(--sombra-3), inset 0 1px 0 var(--cristal-brillo);
   z-index: 40;
 }
@@ -808,7 +806,7 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   background: transparent;
   color: var(--tinta-suave);
   border-radius: 16px;
-  padding: 7px 2px 6px;
+  padding: 8px 2px 6px;
   font-family: var(--display);
   font-weight: 600;
   /* 12 px es el suelo para texto de interfaz; por debajo deja de leerse
@@ -818,7 +816,7 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   cursor: pointer;
   /* 48 dp de alto útil: el mínimo de Material, por encima del de Apple. */
   min-height: 48px;
@@ -858,7 +856,7 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   background: var(--oro);
   color: #221a04;
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: 600;
   display: grid;
   place-items: center;
   box-shadow: var(--sombra-1);
@@ -877,7 +875,7 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   -webkit-backdrop-filter: blur(14px) saturate(var(--cristal-saturacion));
   border: 1px solid var(--cristal-filo);
   border-radius: 16px;
-  padding: 5px;
+  padding: 4px;
   margin-bottom: 14px;
   box-shadow: inset 0 1px 0 var(--cristal-brillo);
 }
@@ -941,7 +939,7 @@ input, select, textarea {
   border: 1.5px solid var(--filo-control);
   border-radius: var(--radio-s);
   color: var(--tinta);
-  padding: 11px 12px;
+  padding: 12px 12px;
   font-family: var(--cuerpo);
   font-size: 1rem;
   width: 100%;
@@ -1010,7 +1008,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
    ------------------------------------------------------------------ */
 .aviso {
   margin: 12px 0 0;
-  padding: 10px 13px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid rgba(255, 122, 110, 0.45);
   border-left: 3px solid var(--peligro);
@@ -1125,7 +1123,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   -webkit-backdrop-filter: blur(28px) saturate(var(--cristal-saturacion));
   border: 1px solid var(--cristal-filo);
   border-radius: 24px;
-  padding: 18px;
+  padding: 20px;
   box-shadow: var(--sombra-3), inset 0 1px 0 var(--cristal-brillo);
   animation: subir var(--t-medio) var(--ease-salida);
 }
@@ -1188,14 +1186,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
    más marcado, que es lo que separa «bien» de «por fin». */
 .celebracion-hito { background: radial-gradient(circle at 50% 45%, rgba(245, 184, 65, 0.4), rgba(12, 14, 30, 0.92) 70%); }
 .celebracion-hito .celebracion-caja { animation: pop 0.7s cubic-bezier(0.34, 1.8, 0.5, 1); }
-.celebracion-hito .celebracion-emoji { font-size: 6rem; animation: hito-respira 2.4s ease-in-out 0.7s infinite; }
+.celebracion-hito .celebracion-emoji { font-size: 6rem; }
 .celebracion-hito .celebracion-texto { font-size: 2.2rem; }
 .celebracion-hito .estrella-volandera { font-size: 2rem; animation-duration: 1.6s; }
 
-@keyframes hito-respira {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.07); }
-}
 
 /* La llama inquieta de la racha en riesgo.
    Solo el día que hay algo que hacer: una animación permanente deja de
@@ -1222,7 +1216,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 @media (min-width: 760px) {
   .pantalla-centrada h1 { font-size: 2.6rem; }
   .picker-grid { max-width: 660px; gap: 20px; }
-  .picker-perfil { padding: 30px 16px 24px; border-radius: 26px; }
+  .picker-perfil { padding: 32px 16px 24px; border-radius: 26px; }
   .picker-perfil .picker-emoji { font-size: 4rem; }
   .picker-peque .picker-emoji { font-size: 4.6rem; }
   .picker-perfil .picker-nombre { font-size: 1.35rem; }
@@ -1232,7 +1226,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   background: var(--carta);
   border: 2px solid var(--filo-control);
   border-radius: 20px;
-  padding: 18px 10px 14px;
+  padding: 16px 10px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1306,11 +1300,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .ins-estado {
   display: block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 4px;
   color: var(--tinta-suave);
 }
 .ins-estado-si { color: var(--teal); }
@@ -1349,7 +1341,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 /* ------------------------------------------------------------------
    El catálogo de sellos, plegable.
    ------------------------------------------------------------------ */
-.ver-catalogo { margin: 4px 0 18px; }
+.ver-catalogo { margin: 4px 0 16px; }
 .ver-catalogo > summary {
   cursor: pointer;
   padding: 12px 14px;
@@ -1432,9 +1424,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 .pieza-estado {
   display: block;
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  font-size: 0.7rem;
   color: var(--tinta-suave);
   margin-top: 2px;
 }
@@ -1475,7 +1465,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   justify-content: space-between;
   gap: 10px;
   font-size: 0.76rem;
-  padding: 3px 0;
+  padding: 4px 0;
 }
 .requisito-etiqueta { color: var(--tinta-suave); }
 .requisito-cifra { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1565,25 +1555,23 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .detalle-nombre { font-size: 1.5rem; margin: 14px 0 0; }
 .detalle-cifra { color: var(--tinta-suave); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
 
-.detalle-bloque { text-align: left; margin-top: 22px; }
+.detalle-bloque { text-align: left; margin-top: 24px; }
 .detalle-epigrafe {
   font-family: var(--cuerpo);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--tinta-suave);
   margin: 0 0 6px;
 }
 .detalle-fecha { margin: 0 0 8px; font-size: 0.9rem; }
-.detalle-condicion { margin: 0; padding-left: 18px; font-size: 0.88rem; }
-.detalle-condicion li { margin-bottom: 3px; }
+.detalle-condicion { margin: 0; padding-left: 16px; font-size: 0.88rem; }
+.detalle-condicion li { margin-bottom: 4px; }
 .detalle-nota { font-size: 0.86rem; color: var(--oro-claro); margin-top: 8px; }
 
 /* El lore va en otra voz: cursiva, filete dorado y aire alrededor. Se
    distingue de lo que es información sin necesidad de un rótulo. */
 .detalle-lore {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   padding: 14px 16px;
   border-left: 2px solid var(--oro-hondo);
   background: var(--carta);
@@ -1595,7 +1583,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   text-align: left;
 }
 
-.detalle-implica { margin-bottom: 22px; }
+.detalle-implica { margin-bottom: 24px; }
 .detalle-poder { color: var(--oro-claro); font-weight: 700; margin-top: 8px; }
 .detalle-sin-economia { font-size: 0.84rem; margin-top: 8px; }
 
@@ -1746,8 +1734,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   box-shadow: var(--sombra-2), inset 0 1px 0 rgba(255, 246, 229, 0.22);
   color: #fff6e5;
   border-radius: 0 0 30px 30px;
-  padding: calc(12px + var(--sat)) max(18px, var(--sal)) 16px max(18px, var(--sar));
-  margin-bottom: 18px;
+  padding: calc(12px + var(--sat)) max(16px, var(--sal)) 16px max(16px, var(--sar));
+  margin-bottom: 16px;
 }
 
 .kid-avatar {
@@ -1763,7 +1751,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .kid-nombre { font-size: 1.75rem; line-height: 1.1; font-weight: 700; }
 
-.kid-estrellas { display: flex; align-items: center; gap: 3px; margin-top: 3px; }
+.kid-estrellas { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
 .kid-estrella {
   font-size: 1.55rem;
   color: rgba(255, 246, 229, 0.28);
@@ -1866,7 +1854,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .kid-vacio {
   text-align: center;
-  padding: 30px 16px;
+  padding: 32px 16px;
   border: 4px dashed #d9c4a1;
   border-radius: 26px;
   margin-bottom: 16px;
@@ -1980,7 +1968,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 .pastilla-habilidad {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   padding: 8px 12px;
   min-height: 40px;
   border-radius: 999px;
@@ -2005,7 +1993,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
    no baje de lo que se puede tocar con el pulgar.
    La LETRA es lo que hace legible el patrón sin depender del color: quien
    no distingue el relleno del hueco sigue leyendo L X V. */
-.tira-dias { display: flex; gap: 5px; }
+.tira-dias { display: flex; gap: 4px; }
 
 .dia-casilla {
   flex: 1 1 0;
@@ -2032,7 +2020,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 /* La misma tira, en tamaño de lectura dentro de la lista de misiones.
    Aquí no se toca nada: son puntos con letra, no botones. */
-.tira-dias.mini { gap: 3px; margin-top: 4px; }
+.tira-dias.mini { gap: 4px; margin-top: 4px; }
 
 .dia-punto {
   flex: none;
@@ -2093,7 +2081,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   line-height: 24px;
   text-align: center;
   border-radius: 999px;
-  font-weight: 800;
+  font-weight: 600;
   background: var(--linea);
   color: var(--tinta-suave);
 }
@@ -2115,7 +2103,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-radius: 999px;
   border: 1.5px solid var(--linea);
   background: var(--tablero-hondo);
@@ -2130,7 +2118,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 9px 0;
+  padding: 8px 0;
 }
 .fila-habilidad + .fila-habilidad { border-top: 1px solid rgba(61, 66, 117, 0.5); }
 
@@ -2152,7 +2140,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   background: var(--tablero-hondo);
   border: 1px solid var(--linea);
   overflow: hidden;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 /* Teal → oro, y el degradado se mide sobre el CARRIL entero, no sobre lo
@@ -2179,15 +2167,13 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 .titulo-elogio {
   font-family: var(--display);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--oro-claro);
   margin: 4px 2px 8px;
 }
 
-.elogios { display: flex; flex-direction: column; gap: 7px; }
+.elogios { display: flex; flex-direction: column; gap: 8px; }
 
 /* Cada sugerencia ES el botón de validar: un toque, y además dice algo. */
 .elogio {
@@ -2196,7 +2182,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   background: linear-gradient(180deg, rgba(110, 231, 160, 0.14), rgba(110, 231, 160, 0.06));
   color: var(--tinta);
   border-radius: 14px;
-  padding: 11px 13px;
+  padding: 12px 12px;
   min-height: 44px;
   font-family: var(--cuerpo);
   font-size: 0.94rem;
@@ -2212,7 +2198,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 .elogio-propio {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   border-style: dashed;
   border-color: var(--linea);
   background: transparent;
@@ -2223,7 +2209,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 .elogio-recibido {
   margin: 8px 0 0;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-left: 3px solid var(--exito);
   background: rgba(110, 231, 160, 0.08);
   border-radius: 0 10px 10px 0;
@@ -2424,7 +2410,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .kid-tienda-titulo { font-family: var(--display); font-size: 1.35rem; font-weight: 700; flex: none; }
@@ -2541,13 +2527,13 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 /* Las estrellas dibujadas, no escritas: «te faltan 2» no significa nada
    a esta edad, y dos huecos apagados sí. */
-.kid-meta-estrellas { display: flex; gap: 3px; font-size: 1.15rem; color: rgba(0, 0, 0, 0.18); }
+.kid-meta-estrellas { display: flex; gap: 4px; font-size: 1.15rem; color: rgba(0, 0, 0, 0.18); }
 .kid-meta-estrellas .llena { color: #f6b93b; }
 
 .kid-meta-listo {
   font-family: var(--display);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #2f7d4f;
 }
 
@@ -2575,7 +2561,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 /* Un punto por misión que hace falta. Se rellenan al avanzar, así que la
    distancia al premio se ve sin contar ni leer. */
-.kid-globos-texto { display: flex; align-items: center; gap: 7px; }
+.kid-globos-texto { display: flex; align-items: center; gap: 8px; }
 
 .kid-globos-punto {
   width: 15px;
@@ -2613,7 +2599,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   flex-direction: column;
   align-items: center;
   background: linear-gradient(180deg, #bfe3ff 0%, #eaf7ff 60%, #fff6e0 100%);
-  padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
 }
 
 .kid-juego-cerrar {
@@ -2635,7 +2621,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin: 6px 0 0;
   font-family: var(--display);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #3a2f2a;
 }
 
@@ -2794,7 +2780,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: grid;
   justify-items: center;
   gap: 6px;
-  padding: 30px 38px;
+  padding: 32px 40px;
   border-radius: 30px;
   background: var(--kid-papel, #fff6e5);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
@@ -2812,7 +2798,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin: 0;
   font-family: var(--display);
   font-size: 1.9rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #2f2440;
 }
 
@@ -2839,7 +2825,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
    porque nada está roto — la economía solo va más rápido de lo previsto. */
 .aviso-carga {
   margin: 0 4px 10px;
-  padding: 10px 13px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: rgba(246, 185, 59, 0.14);
   border: 1px solid rgba(246, 185, 59, 0.4);
@@ -2945,7 +2931,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: block;
   width: 100%;
   margin-bottom: 6px;
-  padding: 11px 13px;
+  padding: 12px 12px;
   border-radius: 12px;
   border: 1px solid rgba(255, 107, 107, 0.45);
   background: rgba(255, 107, 107, 0.09);
@@ -2980,7 +2966,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 .hist-emoji { font-size: 1.15rem; line-height: 1.3; }
 
 .hist-elogio {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--tinta-suave);
   font-size: 0.85rem;
   font-style: italic;
@@ -3090,7 +3076,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.05rem;
-  margin: 18px 0 8px;
+  margin: 16px 0 8px;
   color: var(--kid-tinta);
 }
 
@@ -3238,7 +3224,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   border: 2px solid var(--linea);
   z-index: 1;
 }
-.hito.logrado .hito-marca { background: var(--exito); border-color: var(--exito); color: #063a33; font-weight: 800; }
+.hito.logrado .hito-marca { background: var(--exito); border-color: var(--exito); color: #063a33; font-weight: 600; }
 .hito.siguiente .hito-marca { border-color: var(--oro); box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.18); }
 /* Los lejanos se atenúan pero NO se esconden: ver que después de los cien
    días no hay nada más también es información. */
@@ -3269,7 +3255,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
    es justo lo que hay que leer antes de contestar. */
 .setup { padding-bottom: 120px; }
 
-.setup-progreso { margin: 4px 0 18px; }
+.setup-progreso { margin: 4px 0 16px; }
 
 .setup-barra {
   height: 6px;
@@ -3293,9 +3279,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .setup-cuenta {
   margin-top: 8px;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--tinta-suave);
 }
 
@@ -3303,7 +3287,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .setup-ayuda { margin-bottom: 16px; }
 
 .setup-porque {
-  margin-top: 18px;
+  margin-top: 16px;
   padding: 12px 14px;
   border-radius: var(--radio-s);
   background: rgba(245, 184, 65, 0.08);
@@ -3347,15 +3331,13 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   margin-top: 2px;
 }
 .setup-emoji { font-size: 1.6rem; line-height: 1; }
-.setup-tic { color: var(--oro-claro); font-weight: 800; font-size: 1.1rem; }
+.setup-tic { color: var(--oro-claro); font-weight: 600; font-size: 1.1rem; }
 .setup-sello {
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.72rem;
   color: var(--oro-claro);
   border: 1px solid rgba(245, 184, 65, 0.4);
   border-radius: 999px;
-  padding: 3px 8px;
+  padding: 4px 8px;
 }
 
 .setup-cifras {
@@ -3431,9 +3413,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .selector-emoji-titulo {
   font-family: var(--display);
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
   color: var(--oro);
   margin-bottom: 6px;
 }
@@ -3505,7 +3485,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 18px 4px 4px;
+  margin: 16px 4px 4px;
   color: var(--tinta-suave);
   font-size: 0.86rem;
   line-height: 1.5;
@@ -3513,7 +3493,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 /* Las misiones en pausa, plegadas al final de la lista. El resumen es el
    objetivo táctil, así que va a 44 px como todo lo demás. */
-.pausadas-bloque { margin: 18px 0 4px; }
+.pausadas-bloque { margin: 16px 0 4px; }
 .pausadas-bloque > summary {
   display: flex;
   align-items: center;
@@ -3608,9 +3588,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   color: #2a1f05;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -3676,7 +3654,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
    de algo que alguien dijo. Sin números por ninguna parte: un contador
    al lado convertiría esto en un marcador.
    ------------------------------------------------------------------ */
-.muro-frase { padding: 13px 15px; }
+.muro-frase { padding: 12px 16px; }
 .muro-texto {
   margin: 0;
   font-size: 1rem;
@@ -3729,7 +3707,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
    pensado para el tablero oscuro: aquí sus muestras necesitan borde
    propio para no perderse sobre el pergamino, y las pastillas contraste
    de texto. Los mandos son los mismos; solo cambia el mundo. */
-.kid-retrato { margin-bottom: 18px; }
+.kid-retrato { margin-bottom: 16px; }
 /* Su espejo: la figura centrada y grande, que es lo que mira mientras
    toca. Sin ella los colores serían botones sueltos sin consecuencia. */
 .kid-retrato-espejo { display: grid; place-items: center; margin-bottom: 10px; }
@@ -4006,9 +3984,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .arco-rotulo {
   font-size: 0.66rem;
-  letter-spacing: 0.2em;
   color: var(--tinta-suave);
-  text-transform: uppercase;
 }
 
 .arco-cerrado .arco-cifra {
@@ -4045,7 +4021,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .relojes::before {
@@ -4070,7 +4046,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  padding: 8px 6px 7px;
+  padding: 8px 6px 8px;
   border-radius: 999px;
   border: 1px solid var(--cristal-filo);
   background: var(--cristal-fondo);
@@ -4103,8 +4079,6 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .reloj-nombre {
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--tinta-suave);
 }
 
@@ -4127,7 +4101,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .barra-carril {
@@ -4207,7 +4181,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   scroll-snap-align: start;
 }
 
@@ -4301,7 +4275,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   .tabbar {
     width: min(536px, calc(100vw - 16px - var(--sal) - var(--sar)));
     gap: 2px;
-    padding: 7px 4px;
+    padding: 8px 4px;
   }
   .tab { padding-left: 0; padding-right: 0; letter-spacing: -0.02em; }
 }
@@ -4327,10 +4301,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .talis-mano { text-align: center; }
 
 .talis-mano h3 {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
   color: var(--tinta-suave);
   margin: 0;
 }
@@ -4641,10 +4613,10 @@ button.cal-fila:active { transform: scale(0.985); }
 .cal-ficha {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
   min-width: 0;
-  padding: 5px 7px;
+  padding: 4px 8px;
   font: inherit;
   font-size: 0.82rem;
   text-align: left;
@@ -4729,12 +4701,10 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 
 .cal-hoy {
   font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--oro);
 }
 
-.cal-fichas { display: flex; flex-direction: column; gap: 5px; }
+.cal-fichas { display: flex; flex-direction: column; gap: 4px; }
 
 .cal-diarias {
   align-self: flex-start;
@@ -4766,10 +4736,10 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
   min-height: 64px;
-  padding: 4px 3px;
+  padding: 4px 4px;
   font: inherit;
   color: var(--tinta);
   text-align: center;
@@ -4821,7 +4791,7 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 
   .cal-dia { min-height: 180px; padding: 6px; }
   .cal-dia-cabecera { justify-content: center; padding: 0; font-size: 0.88rem; }
-  .cal-ficha { font-size: 0.74rem; padding: 4px 5px; }
+  .cal-ficha { font-size: 0.74rem; padding: 4px 4px; }
 
   /* Columnas de unos 90 px: la hora y el dibujo arriba, el texto debajo
      en hasta tres líneas. En una sola línea solo se leía la hora. */
@@ -4835,7 +4805,7 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
     overflow-wrap: anywhere;
   }
 
-  .cal-celda { min-height: 96px; text-align: left; padding: 5px; }
+  .cal-celda { min-height: 96px; text-align: left; padding: 4px; }
   .cal-celda .cal-ficha { justify-content: flex-start; background: var(--tablero-hondo); border-radius: 6px; font-size: 0.7rem; padding: 2px 4px; }
   .cal-celda .cal-ficha-texto { display: block; }
 }
@@ -4981,7 +4951,7 @@ button.nev-fila:active { transform: scale(0.98); }
   height: 34px;
   border-radius: 50%;
   border: 2px solid var(--filo-control);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .nev-marca.aprobada { border-color: var(--exito); background: var(--exito); color: var(--tablero-hondo); }
@@ -5002,10 +4972,8 @@ button.nev-fila:active { transform: scale(0.98); }
 
 .nev-bandeja {
   margin-top: 4px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--tinta-suave);
 }
 
