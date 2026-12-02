@@ -7472,7 +7472,7 @@ Hecho en la fase 2, la **2.43.0**, comiteada en `60b1e5b` y publicada el 2-dic
 
 Lo siguiente es la fase 3, el modo nevera, que sale como 2.44.0 (§7cl).
 
-## 7cl. La tablet de la nevera: fase 3 (2 de diciembre) · 2.44.0 SIN COMITEAR · sin migración
+## 7cl. La tablet de la nevera: fase 3 (2 de diciembre) · 2.44.0 EN PRODUCCIÓN · sin migración
 
 La fase 3 entera, más un cambio que pidió la familia al ver la 2.43.0: la
 semana y el mes enseñan **solo lo puntual** (citas, eventos que no son
@@ -7516,6 +7516,13 @@ Sin probar en el aparato de verdad: el wake lock en el iPad, y cinco
 columnas en la tablet de la casa (en la demo, a 1.024 caben cuatro y la
 quinta se desplaza).
 
+Comiteada en `e1b6326` y publicada el 2-dic: `npm run health` da la 2.44.0
+en la web, y gh-pages queda a la par con la etiqueta
+`deploy-2026-12-02-2015`.
+
+Lo siguiente es la fase 4: la lista para adultos de lo marcado en la
+nevera, con deshacer y elogio a posteriori.
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
@@ -7527,12 +7534,12 @@ quinta se desplaza).
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.43.0** · `npm run health` en verde · `60b1e5b`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.43.0 (`deploy-2026-12-02-1405`) |
-| Sin publicar | **la 2.44.0**, la tablet de la nevera y la semana y el mes para lo puntual (§7cl). Sin migración; volver a la 2.43.0 es seguro |
+| Versión desplegada | **2.44.0** · `npm run health` en verde · `e1b6326`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.44.0 (`deploy-2026-12-02-2015`) |
+| Sin publicar | nada. Lo siguiente es la fase 4 del calendario: lo marcado en la nevera, para adultos (§7cl y `docs/CALENDARIO.md`) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0 sin comitear). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
+| Tests | 1854 en 99 ficheros (2-dic, con la 2.44.0). Uno de los dos `verify` de ese día cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de
