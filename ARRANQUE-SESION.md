@@ -7675,15 +7675,16 @@ Vite: un fichero de menos de 4 KB acabaría en línea como `data:`, que la CSP
 bloquea. Comprobado en elgremioapp.com: la entrada solo habla con el propio
 sitio y con Cloudflare, por el captcha.
 
-## 7cq. Los apuntes de la nevera (13 de diciembre) · 2.48.0 SIN PUBLICAR · migración 064 SIN APLICAR
+## 7cq. Los apuntes de la nevera (13 de diciembre) · 2.48.0 EN PRODUCCIÓN · migración 064 APLICADA
 
 La familia pidió apuntar cosas en un día desde la tablet y ver las notas como
 post-its en el centro del tablero, con los botones de la gente más pequeños.
 Diseño y decisiones en `docs/CALENDARIO.md`, "Los apuntes".
 
 - **`migracion-064-los-apuntes.sql`** y su espejo en `schema.sql`:
-  `agenda.clase` y `agenda.hecho_at`, con dos checks. Aditiva. **Va antes que
-  la app**: sin ella, guardar un apunte falla porque la columna no existe.
+  `agenda.clase` y `agenda.hecho_at`, con dos checks. Aditiva. **Aplicada en
+  producción el 13-dic** como `migracion_064_los_apuntes`, antes que la app.
+  Los dos checks se probaron allí con doce casos, sobre una copia temporal.
 - `src/lib/apuntes.js`, `src/lib/usarApuntes.js`, `src/screens/Apuntes.jsx`, y
   los cambios en el tablero, la semana y el mes. Tests en
   `tests/apuntes.test.js`.
@@ -7693,6 +7694,10 @@ Diseño y decisiones en `docs/CALENDARIO.md`, "Los apuntes".
 - La política de privacidad no nombra el calendario ni las notas en su tabla de
   datos. Viene de la 063. Cambiarla obliga a volver a pedir el consentimiento,
   así que lo decide la familia.
+
+`npm run verify` en verde, 1978 tests en 105 ficheros. Comiteada en `a7a757d` y
+publicada el 13-dic: `npm run health` da la 2.48.0 en la web, y gh-pages queda a
+la par con la etiqueta `deploy-2026-12-13-1923`.
 
 ---
 
@@ -7705,12 +7710,12 @@ Diseño y decisiones en `docs/CALENDARIO.md`, "Los apuntes".
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.47.1** · `npm run health` en verde · `ef77781`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.47.1 (`deploy-2026-12-13-1859`) |
-| Sin publicar | **2.48.0**, los apuntes de la nevera (§7cq). Primero la migración 064 |
-| Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la **064** está escrita y sin aplicar (§7cq); la siguiente libre es la **065** |
+| Versión desplegada | **2.48.0** · `npm run health` en verde · `a7a757d`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.48.0 (`deploy-2026-12-13-1923`) |
+| Sin publicar | nada. Lo siguiente del calendario es la cena de hoy (`docs/CALENDARIO.md`, fase 7) |
+| Migraciones aplicadas | hasta la **064** (13-dic, §7cq); la siguiente libre es la **065** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1940 en 104 ficheros (13-dic, con la 2.47.1). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
+| Tests | 1978 en 105 ficheros (13-dic, con la 2.48.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de
