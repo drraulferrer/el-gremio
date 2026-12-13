@@ -7699,7 +7699,7 @@ Diseño y decisiones en `docs/CALENDARIO.md`, "Los apuntes".
 publicada el 13-dic: `npm run health` da la 2.48.0 en la web, y gh-pages queda a
 la par con la etiqueta `deploy-2026-12-13-1923`.
 
-**2.48.1, el teclado y las ventanas (SIN PUBLICAR).** En el iPad de casa el
+**2.48.1, el teclado y las ventanas (EN PRODUCCIÓN, `19ab1ff`).** En el iPad de casa el
 teclado tapaba la ventana del PIN la primera vez. `.modal-fondo` sube las
 ventanas con algún campo de texto, y `src/lib/teclado.js` mide con
 `visualViewport` lo que tapa el teclado y lo deja en `--teclado`, que la ventana
@@ -7717,12 +7717,12 @@ Xcode; **falta** verlo en el iPad.
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.48.0** · `npm run health` en verde · `a7a757d`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.48.0 (`deploy-2026-12-13-1923`) |
-| Sin publicar | **2.48.1**, el teclado y las ventanas (§7cq), sin migración. Lo siguiente del calendario es la cena de hoy (`docs/CALENDARIO.md`, fase 7) |
+| Versión desplegada | **2.48.1** · `npm run health` en verde · `19ab1ff`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.48.1 (`deploy-2026-12-13-1945`) |
+| Sin publicar | nada. Lo siguiente del calendario es la cena de hoy (`docs/CALENDARIO.md`, fase 7) |
 | Migraciones aplicadas | hasta la **064** (13-dic, §7cq); la siguiente libre es la **065** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1978 en 105 ficheros (13-dic, con la 2.48.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
+| Tests | 1987 en 106 ficheros (13-dic, con la 2.48.1). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de
