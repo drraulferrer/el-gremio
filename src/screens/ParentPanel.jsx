@@ -28,7 +28,7 @@ import { horaDeFormulario } from '../lib/accionesAgenda'
 import { habilidad, HABILIDADES } from '../lib/habilidades'
 import { sugerenciasDeElogio, rachaDeMision, sugerenciasDeCorreccion, correccionValida } from '../lib/elogio'
 import { flex, generoDe } from '../lib/genero'
-import { Modal, Celebracion, Pestana, Talis } from '../components/ui'
+import { BarraSecciones, Modal, Celebracion, Pestana, Talis } from '../components/ui'
 import Personaje from '../components/Personaje'
 import Retrato from '../components/Retrato'
 import Icono from '../components/Icono'
@@ -149,7 +149,7 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
   }
 
   return (
-    <div className="app">
+    <div className="app con-barra">
       {celeb && <Celebracion emoji={celeb.emoji} texto={celeb.texto} onDone={() => setCeleb(null)} />}
 
       <div className="fila-separada" style={{ marginBottom: 12 }}>
@@ -203,7 +203,7 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
           {/* El ritual de fin de día: registrar lo de hoy y dejar
               programado lo de mañana. Vive aquí y no en pestaña propia
               porque es lo que se hace al cerrar el día. */}
-          <button className="btn btn-bloque" style={{ marginBottom: 14 }} onClick={() => setProgramar(true)}>
+          <button className="btn btn-fantasma btn-bloque" style={{ marginBottom: 14 }} onClick={() => setProgramar(true)}>
             Programar mañana
           </button>
           <div className="titulo-seccion">Misiones por validar</div>
@@ -383,7 +383,7 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
         />
       )}
 
-      <nav className="tabbar" aria-label="Secciones del panel">
+      <BarraSecciones etiqueta="Secciones del panel">
         <Pestana
           icono="validar"
           etiqueta="Validar"
@@ -406,7 +406,7 @@ export default function ParentPanel({ family, data, refresh, refreshFamily, onVe
         <Pestana icono="misiones" etiqueta="Misiones" activa={tab === 'misiones'} onClick={() => setTab('misiones')} />
         <Pestana icono="premio" etiqueta="Premios" activa={tab === 'premios'} onClick={() => setTab('premios')} />
         <Pestana icono="meta" etiqueta="Meta" activa={tab === 'meta'} onClick={() => setTab('meta')} />
-      </nav>
+      </BarraSecciones>
     </div>
   )
 }
@@ -483,6 +483,7 @@ function TarjetaValidacion({ completion, perfil, reto, completions, onResolver }
         {sugerencias.map((frase) => (
           <button key={frase} className="elogio" disabled={ocupado} onClick={() => validar(frase)}>
             {frase}
+            <span className="elogio-accion"><Icono nombre="validar" tamano={18} /> Tocar para validar</span>
           </button>
         ))}
         <button className="elogio elogio-propio" disabled={ocupado} onClick={() => setEscribiendo(!escribiendo)}>
@@ -512,7 +513,7 @@ function TarjetaValidacion({ completion, perfil, reto, completions, onResolver }
           Validar sin elogio
         </button>
         <button
-          className="btn btn-peligro btn-mini"
+          className="btn btn-fantasma btn-mini"
           disabled={ocupado}
           onClick={() => setRechazando(!rechazando)}
           aria-expanded={rechazando}
@@ -877,7 +878,7 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
           en Validar: es un acto de campaña, no una misión más. La pastilla
           dice si hay una operación en marcha sin tener que abrirlo. */}
       {flag('modoLimpieza') && (
-        <button className="btn btn-bloque" style={{ marginBottom: 10 }} onClick={() => setLimpieza(true)}>
+        <button className="btn btn-fantasma btn-bloque" style={{ marginBottom: 10 }} onClick={() => setLimpieza(true)}>
           🧹 Modo limpieza{operacion ? ` · ${operacion.emoji} en marcha` : ''}
         </button>
       )}
@@ -917,7 +918,7 @@ function GestionMisiones({ family, data, refresh, onIrACasa }) {
               {b.misiones.map((ch) => (
         <div className={'carta' + (esDeOperacion(ch) ? ' carta-operacion' : '')} key={ch.id}>
           <div className="fila">
-            <div className="avatar">{ch.emoji}</div>
+            <div className="avatar" style={{ '--tinte': habilidad(ch.skill)?.fondo }}>{ch.emoji}</div>
             <div className="crece">
               <strong>{flex(ch.title, generoDe(data.profiles.find((p) => p.id === ch.profile_id)))}</strong>
               <div className="suave">
@@ -1436,7 +1437,7 @@ function ToggleMision({ reto, marcado, pausada, onToggle }) {
       onClick={onToggle}
     >
       <span className="plan-check" aria-hidden="true">{marcado ? '✓' : '+'}</span>
-      <span className="avatar">{reto.emoji}</span>
+      <span className="avatar" style={{ '--tinte': habilidad(reto.skill)?.fondo }}>{reto.emoji}</span>
       <span className="crece">{reto.title}</span>
     </button>
   )
@@ -2034,13 +2035,12 @@ function GestionMeta({ family, data, refresh }) {
 
       {goal && (
         <div className="estandarte">
-          <div className="fila-separada">
-            <strong>{goal.emoji} {goal.title}</strong>
-            <span className="suave">{Math.min(progreso, goal.target_xp)} / {goal.target_xp} XP</span>
+          <div className="estandarte-meta">
+            <h3>{goal.emoji} {goal.title}</h3>
+            <span className="cifra-xp">{Math.min(progreso, goal.target_xp)} / {goal.target_xp} XP</span>
           </div>
-          <div className="xpbar" style={{ marginTop: 8 }}>
+          <div className="xpbar">
             <div className="xpbar-fill" style={{ width: Math.min(100, Math.round((100 * progreso) / goal.target_xp)) + '%' }} />
-            <div className="xpbar-pips"><span /><span /><span /><span /><span /></div>
           </div>
           <button
             className={'btn btn-bloque ' + (lograda ? 'btn-exito' : 'btn-fantasma')}
@@ -2160,7 +2160,7 @@ function PremioAMano({ data, onHecho, onCerrar }) {
         </div>
       </div>
 
-      {aviso && <p className="suave" style={{ margin: '0 0 8px', color: '#d99a2b' }}>{aviso}</p>}
+      {aviso && <p className="suave" style={{ margin: '0 0 8px', color: 'var(--talis)' }}>{aviso}</p>}
 
       <div className="campo">
         <label>Motivo</label>

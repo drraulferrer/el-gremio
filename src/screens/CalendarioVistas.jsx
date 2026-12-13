@@ -250,7 +250,7 @@ export function DiaElegido({ dia, titulo, perfilesPorId, onTocarItem, tocable = 
         {onApuntar && (
           <>
             <button type="button" className="btn btn-mini" onClick={() => onApuntar('evento', dia.fecha)}>+ Evento</button>
-            <button type="button" className="btn btn-mini" onClick={() => onApuntar('colocar', dia.fecha)}>+ Misión</button>
+            <button type="button" className="btn btn-fantasma btn-mini" onClick={() => onApuntar('colocar', dia.fecha)}>+ Misión</button>
           </>
         )}
         <button type="button" className="btn btn-fantasma btn-mini" onClick={() => onAbrirDia(dia.fecha)}>

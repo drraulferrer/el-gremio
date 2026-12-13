@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { levelProgress, hashPin } from '../lib/supabase'
 import { estaAbierto, recordarAbierto } from '../lib/plegado'
 import Icono from './Icono'
+import Escudo from './Escudo'
+import Retrato from './Retrato'
 import { BOLSA, TALIS, talis } from '../lib/talis'
 import { useContador, quiereMenosMovimiento } from '../lib/contador'
 import { duracionCelebracion, escalonDe, estrellasDe } from '../lib/celebracion'
@@ -34,17 +36,39 @@ export function Pestana({ icono, etiqueta, activa = false, onClick, aviso, punto
   )
 }
 
-export function Gema({ xp, color, mini = false }) {
-  const { level } = levelProgress(xp)
-  // El color del miembro va al halo, no a la piedra: la gema es la misma
-  // pieza para todos —cristal teal con aro dorado— y lo que distingue a
-  // cada cual es la luz que proyecta por detrás.
-  const halo = { '--gema-halo': color, ...(mini ? { width: 44, height: 44 } : {}) }
+/**
+ * La barra de secciones. Abajo en el móvil; arriba desde 960 px, y solo
+ * ahí se ven el escudo y lo de la derecha (`lado`). Es UN `<nav>` que la
+ * hoja coloca en un sitio o en otro: dos barras, una por ancho, serían
+ * dos listas de secciones que mantener iguales a mano.
+ */
+export function BarraSecciones({ etiqueta, lado = null, children }) {
   return (
-    <div className="gema-wrap" style={halo}>
-      <div className={'gema' + (mini ? ' gema-mini' : '')}>
-        {level}
-      </div>
+    <nav className="tabbar" aria-label={etiqueta}>
+      <span className="tabbar-marca"><Escudo tamano={36} /> <span className="tabbar-nombre">El Gremio</span></span>
+      {children}
+      <span className="tabbar-lado">{lado}</span>
+    </nav>
+  )
+}
+
+/** Quién está dentro, en la cabecera ancha. Toca lo mismo que su retrato. */
+export function QuienSoy({ perfil, onClick }) {
+  return (
+    <button type="button" className="quien-soy" onClick={onClick} aria-label={`${perfil.name}: tu retrato`}>
+      <Retrato perfil={perfil} tamano={30} />
+      <span>{perfil.name}</span>
+    </button>
+  )
+}
+
+/** El nivel, en su sello de cobalto. */
+export function Gema({ xp, mini = false }) {
+  const { level } = levelProgress(xp)
+  return (
+    <div className={'gema' + (mini ? ' gema-mini' : '')}>
+      <span className="gema-nv">Nv.</span>
+      {level}
     </div>
   )
 }
@@ -65,13 +89,10 @@ export function XPBar({ xp, tone }) {
     <div>
       <div className="xpbar" aria-label={`Nivel ${p.level}, ${p.current} de ${p.needed} XP`}>
         <div className={'xpbar-fill' + (tone ? ' ' + tone : '')} style={{ width: p.pct + '%' }} />
-        <div className="xpbar-pips">
-          <span /><span /><span /><span /><span />
-        </div>
       </div>
       <div className="fila-separada suave" style={{ marginTop: 4 }}>
         <span>Nivel {p.level}</span>
-        <span>{actual} / {p.needed} XP</span>
+        <span className="cifra-xp">{actual} / {p.needed} XP</span>
       </div>
     </div>
   )
@@ -80,14 +101,14 @@ export function XPBar({ xp, tone }) {
 // La Bolsa de Talis. Desde la 2.5.0 la ficha es la pieza grabada de la
 // guía en vez del emoji 🪙: un Talis no es una moneda cualquiera, y con
 // el emoji del sistema cada plataforma dibujaba una distinta.
-export function Bolsa({ n }) {
+export function Bolsa({ n, className = '' }) {
   // Sube contando al ganar; al gastar en la tienda se planta en el
   // número nuevo. El `aria-label` lleva SIEMPRE la cifra de verdad: un
   // lector de pantalla leyendo una cuenta atrás de siete números
   // intermedios no está celebrando nada, está estorbando.
   const mostrado = useContador(n)
   return (
-    <span className="bolsa" aria-label={`${BOLSA}: ${talis(n)}`}>
+    <span className={'bolsa' + (className ? ' ' + className : '')} aria-label={`${BOLSA}: ${talis(n)}`}>
       <img src="/assets/talis.png" alt="" className="ficha-talis" />
       <span aria-hidden="true">{mostrado}</span>
     </span>

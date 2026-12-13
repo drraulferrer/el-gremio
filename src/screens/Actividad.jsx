@@ -115,13 +115,13 @@ export default function Actividad() {
 
       {cronologico.length > 1 && (
         <>
-          <Tendencia titulo="Gremios activos" valores={cronologico.map((f) => f.gremios_activos)} color="var(--oro)" />
+          <Tendencia titulo="Gremios activos" valores={cronologico.map((f) => f.gremios_activos)} color="var(--azul)" />
           <Tendencia
             titulo="Misiones validadas"
             valores={cronologico.map((f) => f.misiones_validadas)}
-            color="var(--teal)"
+            color="var(--xp)"
           />
-          <Tendencia titulo="Altas nuevas" valores={cronologico.map((f) => f.altas_del_dia)} color="var(--menta)" />
+          <Tendencia titulo="Altas nuevas" valores={cronologico.map((f) => f.altas_del_dia)} color="var(--exito)" />
           <Tendencia titulo="Errores" valores={cronologico.map((f) => f.errores)} color="var(--peligro)" />
         </>
       )}

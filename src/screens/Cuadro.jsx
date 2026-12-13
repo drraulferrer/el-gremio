@@ -159,7 +159,7 @@ function FichaPersona({ r, challenges }) {
         </p>
       )}
       {carga && (
-        <p className="suave" style={{ margin: '8px 0 0', color: '#d99a2b' }}>{carga.texto}</p>
+        <p className="suave" style={{ margin: '8px 0 0', color: 'var(--talis)' }}>{carga.texto}</p>
       )}
     </div>
   )

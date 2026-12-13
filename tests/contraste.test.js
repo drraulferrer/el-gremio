@@ -1,15 +1,20 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { HABILIDADES } from '../src/lib/habilidades'
+import { NIVELES } from '../src/lib/premios'
 
 // ------------------------------------------------------------------
 // El contraste de la paleta, calculado y no supuesto.
 //
 // Sale de la revisión de usabilidad del 31-ago. Los colores de TEXTO ya
-// estaban bien —los siete pasan AA sobre las tres superficies— pero el
-// contorno de los controles no: `--linea` da 1,2-1,6:1, y el relleno de
-// un campo tampoco salvaba la papeleta (1,05-1,33:1 contra la superficie
-// donde se posa). O sea que un campo de texto era casi invisible hasta
-// enfocarlo. El anillo de foco, en cambio, siempre estuvo bien.
+// estaban bien pero el contorno de los controles no: `--linea` se queda
+// por debajo de 2:1, así que un campo de texto era casi invisible hasta
+// enfocarlo.
+//
+// Con la vitela de la 2.47.0 la regla es la misma y el riesgo es otro: en
+// claro, los colores vivos (latón, verdín, rojo) son los que se quedan
+// cortos como texto. Por eso se vigilan también los pares de pastilla y
+// los colores que salen de los datos (habilidades y niveles de premio).
 //
 // Lo que este fichero defiende no es un color: es la SEPARACIÓN. Hay dos
 // tokens porque hacen dos cosas distintas, y fundirlos en uno rompe algo
@@ -37,10 +42,10 @@ function contraste(a, b) {
   return (x + 0.05) / (y + 0.05)
 }
 
-const SUPERFICIES = ['tablero', 'carta', 'carta-alta']
-const TEXTOS = ['tinta', 'tinta-suave', 'oro', 'teal', 'coral', 'exito']
+const SUPERFICIES = ['tablero', 'tablero-hondo', 'carta', 'carta-alta', 'azul-suave']
+const TEXTOS = ['tinta', 'tinta-suave', 'azul', 'azul-vivo', 'talis', 'xp', 'exito', 'peligro']
 
-describe('el texto pasa AA sobre las tres superficies', () => {
+describe('el texto pasa AA sobre todas las superficies', () => {
   for (const t of TEXTOS) {
     it(`--${t}`, () => {
       const color = token(t)
@@ -53,6 +58,50 @@ describe('el texto pasa AA sobre las tres superficies', () => {
   }
 })
 
+describe('cada pastilla lleva su tinta, y se lee', () => {
+  const PARES = [
+    ['azul-tinta', 'azul-suave'], ['talis-tinta', 'talis-fondo'], ['xp-tinta', 'xp-fondo'],
+    ['exito-tinta', 'exito-fondo'], ['peligro-tinta', 'peligro-fondo'], ['tinta', 'peligro-fondo'],
+    ['tinta', 'talis-fondo'], ['tinta', 'exito-fondo'], ['laton-tinta', 'laton'], ['laton-tinta', 'laton-claro']
+  ]
+  for (const [texto, fondo] of PARES) {
+    it(`--${texto} sobre --${fondo}`, () => {
+      const r = contraste(token(texto), token(fondo))
+      expect(r, `da ${r.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+
+  it('y el blanco se lee en los botones que lo llevan', () => {
+    for (const fondo of ['azul', 'azul-vivo', 'exito', 'peligro', 'peligro-tinta', 'talis']) {
+      expect(contraste('#ffffff', token(fondo)), fondo).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('el latón es un relleno: como texto se queda en 3:1', () => {
+    expect(contraste(token('laton'), token('carta'))).toBeLessThan(4.5)
+    expect(css, 'hay texto en latón').not.toMatch(/[^-]color:\s*var\(--laton\)/)
+  })
+})
+
+describe('los colores que vienen de los datos', () => {
+  it('cada habilidad se lee en blanco y en su propio baldosín', () => {
+    for (const h of HABILIDADES) {
+      expect(contraste(h.color, token('carta')), h.id).toBeGreaterThanOrEqual(4.5)
+      expect(contraste(h.color, h.fondo), `${h.id} sobre su fondo`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it('y no hay dos habilidades del mismo color', () => {
+    expect(new Set(HABILIDADES.map((h) => h.color)).size).toBe(HABILIDADES.length)
+  })
+
+  it('cada nivel de premio se lee en su tarjeta', () => {
+    for (const [n, nivel] of Object.entries(NIVELES)) {
+      expect(contraste(nivel.color, token('carta')), n).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+})
+
 describe('el contorno de un control pasa 1.4.11', () => {
   it('--filo-control llega a 3:1 en la peor superficie', () => {
     // 3:1 es lo que WCAG pide para «la información visual necesaria para
@@ -60,15 +109,15 @@ describe('el contorno de un control pasa 1.4.11', () => {
     // es un campo que hay que adivinar.
     const filo = token('filo-control')
     expect(filo, 'falta el token --filo-control').toBeTruthy()
-    for (const s of [...SUPERFICIES, 'tablero-hondo']) {
+    for (const s of SUPERFICIES) {
       const r = contraste(filo, token(s))
       expect(r, `--filo-control sobre --${s} da ${r.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
     }
   })
 
   it('y el anillo de foco también, que es la otra mitad de la regla', () => {
-    for (const s of [...SUPERFICIES, 'tablero-hondo']) {
-      expect(contraste(token('teal'), token(s))).toBeGreaterThanOrEqual(3)
+    for (const s of SUPERFICIES) {
+      expect(contraste(token('azul'), token(s))).toBeGreaterThanOrEqual(3)
     }
   })
 })

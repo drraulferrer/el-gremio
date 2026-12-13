@@ -1,27 +1,55 @@
 # El Gremio — Guía de assets del dashboard
 
-Set completo de imágenes independientes para construir el dashboard «Tablero nocturno»,
-con las especificaciones exactas para regenerarlos o crear nuevos con el mismo estilo.
+La paleta, las reglas de uso y las imágenes de la app, con lo necesario para
+regenerarlas o añadir otras del mismo estilo.
+
+Desde la 2.47.0 el tema es **vitela y cobalto**. Viene del sistema de diseño
+"Crisp Vellum & Cobalt Heraldry" que eligió la familia. Las imágenes son
+anteriores, del tablero nocturno: oro dibujado para ir sobre fondo oscuro. Lo
+que se hace para que sigan sirviendo está en las reglas 4 y 5.
 
 ## Inventario
 
 | Archivo | Uso | Fondo | Tamaño origen | Tamaño en pantalla |
 |---|---|---|---|---|
-| `emblema-gremio.png` | Logo de cabecera (laurel + estrella) | Transparente | 1024×1024 | 40–48 px (header), 96 px (login) |
+| `emblema-gremio.png` | Escudo del gremio (laurel + estrella), siempre con `Escudo.jsx`, que le pone el campo de cobalto | Transparente | 1024×1024 | 40–48 px (cabecera), 96 px (login) |
 | `talis.png` | Contador de Talis (chip dorado) | Transparente | 1024×1024 | 20–24 px en chip, 48 px en tienda |
-| `gema-nivel.png` | Indicador de nivel (cristal teal con aro dorado) | Transparente | 1024×1024 | 56–64 px |
-| `icono-hogar.png` … `icono-autonomia.png` | Las 8 barras de habilidad | Transparente | 1024×1024 | 24–32 px por barra |
+| `icono-hogar.png` … `icono-autonomia.png` | Las 8 habilidades, siempre con `IconoHabilidad.jsx`, que las tiñe | Transparente | 1024×1024 | 24–32 px |
 | `banner-meta.png` | Adorno sobre la barra de meta compartida | Transparente | 1536×1024 | ancho de la tarjeta, 60–80 px alto |
 | `estrella-llena.png` / `estrella-vacia.png` | Tarro de estrellas de la peque | Transparente | 1024×1024 | 32–40 px |
-| `fondo-nocturno.png` | Fondo del tablero (índigo con viñeta cálida) | Opaco | 2048×1152 | `background-size: cover`, fijo |
-| `textura-pergamino.png` | Tarjetas de misión (sutil, al 8–12 % de opacidad sobre #1D1D36) | Opaco | 1024×1024 | repetición tile |
+
+`banner-meta.png` no está en `public/assets`. `gema-nivel`, `fondo-nocturno` y
+`textura-pergamino` se borraron en la 2.47.0: el nivel se dibuja con CSS y el
+fondo es un color plano.
 
 ## Paleta obligatoria
 
-- Fondo: `#141428` · Superficies/tarjetas: `#1D1D36`
-- Oro Talis (gradiente): `#F2B33D → #FFD77A` — solo para reconocimiento (XP, Talis, insignias, meta)
-- Teal habilidad: `#4FC4B5` — progreso (las barras degradan teal→oro)
-- Pergamino: `#F5EFE0` · Estrella: `#FFC24B → #FF9F43` · Coral: `#FF7A6E` · Menta: `#9FE3D8`
+Cada color dice una sola cosa. Los valores viven en `:root`, en
+`src/styles.css`; esta tabla dice para qué son.
+
+| Papel | Token | Color | Su fondo de pastilla |
+|---|---|---|---|
+| Fondo de la app | `--tablero` / `--tablero-hondo` | `#f8f9ff` / `#eff4ff` | |
+| Tarjetas | `--carta` / `--carta-alta` | `#ffffff` / `#e5eeff` | |
+| Texto | `--tinta` / `--tinta-suave` | `#0b1c30` / `#444653` | |
+| Raya que separa / filo de un control | `--linea` / `--filo-control` | `#c4c5d5` / `#757684` | |
+| Dónde estás y qué puedes hacer | `--azul` / `--azul-vivo` | `#00288e` / `#1e40af` | `#efefff` |
+| Lo cumplido: botón "Hecho" y meta | `--laton` | `#d97707` | `#ffdcc3` |
+| Talis | `--talis` | `#904d00` | `#ffede3` |
+| XP y barras que crecen | `--xp` | `#006a63` | `#b2fff5` |
+| Visto bueno | `--exito` | `#1a6e36` | `#c5ffca` |
+| Corrección | `--peligro` | `#bf0715` | `#ffdad6` |
+| Mundo de la peque | `--pergamino` / `--estrella` | `#f5efe0` / `#ffc24b` | |
+
+Dos colores se apartan del sistema original, y los dos por contraste:
+
+- **El verde** era `#228844`, que da 3,85:1 sobre el azul pálido. AA pide 4,5.
+- **El latón** se queda en un relleno con la letra oscura encima. Como texto
+  sobre blanco da 3,2:1.
+
+Las ocho habilidades llevan su propio color y su baldosín en
+`src/lib/habilidades.js`. Todo lo anterior lo comprueba
+`tests/contraste.test.js`.
 
 ## Prompts maestros (estilo consistente)
 
@@ -48,11 +76,15 @@ Otros prompts base:
 
 ## Reglas de uso
 
-1. El dorado nunca decora: solo acompaña a XP, Talis, insignias y meta.
+1. El latón nunca decora: dice que algo se ha cumplido. El botón de siempre es cobalto.
 2. La meta compartida es UNA barra con segmentos por miembro, nunca barras enfrentadas.
 3. Las estrellas de la peque sustituyen a las cifras: sin números en su pantalla.
-4. Los iconos siempre sobre fondo oscuro del tablero; nunca sobre pergamino claro.
-5. Tipografía: Fraunces (títulos y rangos) · Inter (UI y cifras) · Baloo 2 (mundo peque).
+4. El emblema va siempre sobre su campo de cobalto (`Escudo.jsx`): el oro sobre la vitela se pierde.
+5. Los iconos de habilidad se pintan como silueta teñida (`IconoHabilidad.jsx`), nunca con su oro original.
+6. Tipografía: Newsreader (títulos y rangos) · Source Sans 3 (interfaz) · Space Mono (cifras) · Baloo 2 (mundo peque).
+   Las páginas sueltas de `public/` usan las del sistema, para no pedir nada a terceros.
+7. Nada de desenfoques, degradados de fondo ni capas animadas. La profundidad la dan el tono y un filo de 1 px.
+8. Ningún rótulo por debajo de 12 px.
 
 ## Sellos de oficio (insignias v1, 73 piezas)
 
@@ -150,7 +182,7 @@ ganó.
    redibuja un icono de habilidad, sus 4 sellos de oficio deben rehacerse a la vez.
 4. `silhouette` (Obra maestra antes de Maestría, Regreso antes de aplicar) no es una
    imagen aparte: es este mismo WebP con tratamiento CSS, nunca una segunda generación.
-5. Fondo siempre transparente sobre el tablero oscuro; igual que el resto de assets.
+5. Fondo siempre transparente. Los sellos tienen relieve y borde propios, así que se leen igual sobre la tarjeta blanca.
 6. **Dos insignias visibles a la vez no comparten metal.** Cuando una serie presta un
    peldaño a una regla vieja, se salta al siguiente material en vez de coger el
    contiguo: `x10`/`x25`/`x50` usan Trayectoria 01/03/06 —bronce, plata, oro— porque

@@ -231,18 +231,20 @@ botones.
 
 ## Diseño
 
-Tema "tablero nocturno" con **cristal líquido** traducido a la web:
-translucidez con desenfoque del fondo, luz especular en el borde superior
-y color ambiental por detrás para que el material tenga algo que
-refractar. El desenfoque real se reserva a las piezas que flotan (barra,
-hojas, cabeceras); las listas usan el mismo aspecto sin `backdrop-filter`
-para no gastar cuadros de animación en el móvil.
+Tema "vitela y cobalto", desde la 2.47.0: fondo casi blanco, tarjetas
+blancas con filo de 1 px y el cobalto de los escudos. Cada color dice una
+sola cosa: cobalto para moverse y elegir, latón para lo cumplido, cobre para
+los Talis y verdín para la XP. La paleta y sus reglas están en
+**[docs/GUIA-ASSETS.md](docs/GUIA-ASSETS.md)**, y los contrastes los vigila
+`tests/contraste.test.js`.
 
-La pantalla de la peque no lleva cristal en sus baldosas a propósito: ahí
-hace falta color plano y máximo contraste, no transparencia.
+No hay cristal ni fondo animado: los desenfoques costaban cuadros en el
+móvil y el fondo llegó a parpadear.
 
-Respeta `prefers-reduced-transparency` (superficies opacas) y
-`prefers-reduced-motion` (sin deriva de la luz ambiental).
+La pantalla de la peque es otro mundo, con papel crema, piezas gruesas y su
+propia letra.
+
+Respeta `prefers-reduced-motion`.
 
 ## Capa de producción
 

@@ -348,7 +348,7 @@ export default function Onboarding({ onDone }) {
                     adulto, y un desplegable de una sola opción es ruido. */}
                 {tipoGremio === 'familia' && (
                   <select
-                    style={{ width: 120 }}
+                    style={{ width: 152 }}
                     value={m.role}
                     onChange={(e) => setMiembro(i, { role: e.target.value })}
                   >

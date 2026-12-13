@@ -180,7 +180,7 @@ export default function Miembros({ family, data, refresh }) {
                 {flex(ROLE_LABEL[p.role], generoDe(p))} · {p.xp} XP · <Talis n={p.coins} />
               </div>
             </div>
-            <Gema xp={p.xp} color={p.color} mini />
+            <Gema xp={p.xp} mini />
             <button className="btn-icono" onClick={() => { setFallo(''); setEditando(p) }} aria-label={`Editar a ${p.name}`}>
               <Icono nombre="editar" />
             </button>

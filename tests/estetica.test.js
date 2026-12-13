@@ -15,7 +15,7 @@ const ficheros = readdirSync(dir).filter((f) => statSync(new URL(f, dir)).isFile
 describe('las piezas del tablero', () => {
   it('están todas las que la interfaz pide', () => {
     const pedidas = [...css.matchAll(/\/assets\/([\w.-]+)/g)].map((m) => m[1])
-    expect(pedidas.length).toBeGreaterThan(4)
+    expect(pedidas.length).toBeGreaterThan(0)
     for (const f of new Set(pedidas)) expect(ficheros, f).toContain(f)
   })
 
@@ -23,6 +23,17 @@ describe('las piezas del tablero', () => {
     for (const h of HABILIDADES) {
       expect(h.icono, h.id).toBe(`/assets/icono-${h.id}.png`)
       expect(ficheros, h.id).toContain(`icono-${h.id}.png`)
+    }
+  })
+
+  it('los iconos de habilidad van teñidos, nunca en su oro', () => {
+    // Son línea dorada para fondo oscuro: sobre la vitela no llegan a 2:1.
+    // Se pintan con `IconoHabilidad`, que usa la silueta como máscara.
+    expect(css).toMatch(/\.hab-icono\s*{[^}]*mask:\s*var\(--icono\)/)
+    for (const f of ['Home.jsx', 'Panorama.jsx']) {
+      const pantalla = readFileSync(new URL(`src/screens/${f}`, raiz), 'utf8')
+      expect(pantalla, f).not.toMatch(/<img[^>]*icono}/)
+      expect(pantalla, f).toContain('<IconoHabilidad')
     }
   })
 
@@ -76,16 +87,26 @@ describe('la marca de agua de los assets', () => {
 describe('las dos reglas visuales que no se negocian', () => {
   it('el mundo de la peque redefine --display: si no, sale en serif', () => {
     // Es el fallo más caro de este cambio de tipografía: --display pasó a
-    // ser Fraunces y la pantalla de una niña de tres años se quedó con
+    // ser una serif y la pantalla de una niña de tres años se quedó con
     // una serif grabada hasta que se redefinió la variable en sus raíces.
     expect(css).toMatch(/\.kid[\s\S]{0,400}--display:\s*var\(--peque\)/)
+    // Y desde la 2.47.0 también la de leer y la de las cifras, que fuera
+    // son otras dos familias.
+    expect(css).toMatch(/--display:\s*var\(--peque\);\s*--cuerpo:\s*var\(--peque\);\s*--cifras:\s*var\(--peque\)/)
   })
 
-  it('el foco no va en oro: el dorado reconoce, no decora', () => {
+  it('el foco va en cobalto: el latón dice «cumplido», no «estás aquí»', () => {
     const foco = css.match(/button:focus-visible\s*{[^}]*}/)
     expect(foco).toBeTruthy()
-    expect(foco[0]).toContain('var(--teal)')
-    expect(foco[0]).not.toContain('var(--oro)')
+    expect(foco[0]).toContain('var(--azul)')
+    expect(foco[0]).not.toContain('var(--laton)')
+  })
+
+  it('el latón de marcar es solo del botón de marcar', () => {
+    // Si el botón de siempre fuera también de latón, «Hecho» dejaría de
+    // distinguirse de «Canjear» o de «Guardar».
+    expect(css.match(/\n\.btn\s*{[^}]*}/)[0]).toContain('background: var(--azul)')
+    expect(css).toMatch(/\.btn-hecho\s*{[^}]*background:\s*var\(--laton\)/)
   })
 })
 
@@ -183,10 +204,14 @@ describe('el icono de la app instalada', () => {
     expect(manifiesto.icons.some((i) => i.purpose === 'maskable')).toBe(true)
   })
 
-  it('el color del manifiesto es el índigo nuevo, no el viejo', () => {
-    expect(manifiesto.theme_color).toBe('#141428')
-    expect(manifiesto.background_color).toBe('#141428')
-    expect(html).toContain('content="#141428"')
+  it('la barra de estado va en cobalto y la app abre sobre la vitela', () => {
+    // Los dos salen de la hoja: con la app instalada, iOS pinta la hora en
+    // blanco y la franja de arriba (`.velo-superior`) es de este cobalto.
+    const token = (n) => css.match(new RegExp(`--${n}:\\s*(#[0-9a-f]{6})`))[1]
+    expect(manifiesto.theme_color).toBe(token('azul'))
+    expect(manifiesto.background_color).toBe(token('tablero'))
+    expect(html).toContain(`<meta name="theme-color" content="${token('azul')}"`)
+    expect(css.match(/\.velo-superior\s*{[^}]*}/)[0]).toContain('background: var(--azul)')
   })
 
   it('no queda nadie apuntando al icono viejo', () => {

@@ -522,7 +522,6 @@ function CampanaEnMarcha({ campana, data, refresh, onCerrada }) {
           className="xpbar-fill"
           style={{ width: progreso.total ? Math.round((100 * progreso.aprobadas) / progreso.total) + '%' : '0%' }}
         />
-        <div className="xpbar-pips"><span /><span /><span /><span /><span /></div>
       </div>
       <div className="fila-separada suave" style={{ marginTop: 4, marginBottom: 10 }}>
         <span>{progreso.aprobadas} de {progreso.total} validadas</span>

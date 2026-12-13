@@ -36,19 +36,19 @@ export const NIVELES = {
     nombre: 'Decidir',
     lema: 'Elegir algo por ti. Lo que más aguanta con el tiempo.',
     coste: [324, 540],
-    color: '#6ee7a0'
+    color: '#1a6e36'
   },
   2: {
     nombre: 'Vivir',
     lema: 'Planes que se hacen juntos y se recuerdan.',
     coste: [648, 1080],
-    color: '#ffd166'
+    color: '#904d00'
   },
   3: {
     nombre: 'Celebrar',
     lema: 'Los grandes. Para metas largas, no para el martes.',
     coste: [1110, 1620],
-    color: '#c9a0ff'
+    color: '#6a3fa0'
   }
 }
 

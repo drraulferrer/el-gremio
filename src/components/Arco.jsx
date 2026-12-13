@@ -8,11 +8,9 @@
 // como un medidor —tiene principio y final visibles— mientras que un
 // anillo cerrado no dice dónde empieza.
 //
-// EL COLOR NO ES DECORACIÓN. El trazo va en teal mientras el día está
-// en marcha, porque teal es «vas por aquí»; al cerrarse pasa a oro,
-// porque el oro de esta casa solo aparece cuando alguien ha cumplido.
-// Esa es toda la regla de la hoja de estilo aplicada a un componente:
-// si brilla en dorado, es que está hecho.
+// EL COLOR NO ES DECORACIÓN. El trazo va en verdín mientras el día está
+// en marcha, porque es el color de lo que crece; al cerrarse pasa a
+// latón, que es el de lo cumplido.
 //
 // El SVG se dibuja con `pathLength="100"` para que el guion del trazo se
 // pueda escribir directamente en por ciento, sin calcular la longitud
@@ -27,13 +25,6 @@ export default function Arco({ pct = 0, cifra, rotulo, cerrado = false, etiqueta
   return (
     <div className={'arco' + (cerrado ? ' arco-cerrado' : '')} role="img" aria-label={etiqueta}>
       <svg viewBox="0 0 200 116" className="arco-svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="arco-trazo" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor={cerrado ? 'var(--oro-hondo)' : 'var(--teal)'} />
-            <stop offset="100%" stopColor={cerrado ? 'var(--oro-claro)' : 'var(--menta)'} />
-          </linearGradient>
-        </defs>
-
         {/* El carril entero, siempre visible: sin él no se ve cuánto
             falta, solo cuánto hay, y eso convierte el medidor en una
             barra de adorno. */}
@@ -42,12 +33,12 @@ export default function Arco({ pct = 0, cifra, rotulo, cerrado = false, etiqueta
           className="arco-trazo"
           d="M18 104 A 82 82 0 0 1 182 104"
           pathLength="100"
-          stroke="url(#arco-trazo)"
+          stroke={cerrado ? 'var(--laton)' : 'var(--xp)'}
           style={{
             strokeDasharray: `${valor} 100`,
             // A cero se apaga del todo. Con `stroke-linecap: round`, un
             // guion de longitud cero deja pintado el redondeo del cabo
-            // en algunos navegadores: un puntito teal al principio del
+            // en algunos navegadores: un puntito de color al principio del
             // carril que parece suciedad, no un medidor vacío.
             strokeOpacity: valor === 0 ? 0 : 1
           }}

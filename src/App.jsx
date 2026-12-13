@@ -23,6 +23,7 @@ import { desdeCargaAgenda, unirAgenda } from './lib/calendarioVistas'
 import { registrarServiceWorker, apuntarPerfil } from './lib/push'
 import { PinModal, Celebracion, Talis } from './components/ui'
 import Retrato from './components/Retrato'
+import Escudo from './components/Escudo'
 import LoteDeSellos from './components/LoteDeSellos'
 import TalisAMano from './components/TalisAMano'
 import { manualesDe, pendientesDeAviso, leerAvisados, marcarAvisados } from './lib/premioManual'
@@ -48,7 +49,6 @@ import ReconsentimientoLegal from './screens/ReconsentimientoLegal'
 import { VERSION_LEGAL } from './lib/legal'
 import Tutorial, { tutorialPendiente } from './screens/Tutorial'
 
-const iconoUrl = import.meta.env.BASE_URL + 'assets/emblema-gremio.png'
 
 export default function App() {
   const [session, setSession] = useState(undefined) // undefined = comprobando
@@ -990,31 +990,7 @@ export default function App() {
     )
   }
 
-  return (
-    <>
-      <Ambiente />
-      {contenido()}
-    </>
-  )
-}
-
-/**
- * Luz ambiental de fondo. Sin color detrás, un cristal solo enseña gris:
- * no hay nada que refractar. Tres manchas muy desenfocadas y muy lentas
- * bastan para que el material cambie de tono al desplazarse por encima.
- * Se para sola con `prefers-reduced-motion` y desaparece con
- * `prefers-reduced-transparency`.
- */
-function Ambiente() {
-  if (!flag('luzAmbiental')) return null
-  const quieta = !flag('luzEnMovimiento')
-  return (
-    <div className={'ambiente' + (quieta ? ' quieta' : '')} aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </div>
-  )
+  return contenido()
 }
 
 function Cargando({ error, onReintentar, mensaje }) {
@@ -1033,7 +1009,7 @@ function Cargando({ error, onReintentar, mensaje }) {
   }
   return (
     <div className="pantalla-centrada">
-      <img src={iconoUrl} alt="" width="72" height="72" style={{ borderRadius: 18 }} />
+      <Escudo tamano={72} />
       <p className="suave">{mensaje || 'Abriendo el gremio…'}</p>
     </div>
   )

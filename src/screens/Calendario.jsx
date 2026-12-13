@@ -187,7 +187,7 @@ export default function Calendario({
       {editable && (
         <div className="fila-botones cal-acciones">
           <button type="button" className="btn btn-mini" onClick={() => setEditando({ tipo: 'evento', fila: null })}>+ Evento</button>
-          <button type="button" className="btn btn-mini" onClick={() => setEditando({ tipo: 'colocar', fila: null })}>+ Misión en un día</button>
+          <button type="button" className="btn btn-fantasma btn-mini" onClick={() => setEditando({ tipo: 'colocar', fila: null })}>+ Misión en un día</button>
         </div>
       )}
 

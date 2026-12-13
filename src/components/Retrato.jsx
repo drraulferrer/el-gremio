@@ -16,9 +16,9 @@ import {
 //     se pierde nada, porque abajo lo único que hace falta saber es quién
 //     es; el equipo se mira en la ficha.
 //
-// 2 · EN EL TABLERO, DISCO DE FONDO. Un miembro de pelo y piel oscuros se
-//     disolvía en el índigo a 30 px y quedaba el aro flotando sin cara
-//     dentro. Un disco claro muy tenue devuelve la silueta.
+// 2 · EN EL TABLERO, DISCO DE FONDO. Sobre la tarjeta blanca, un miembro
+//     de pelo cano o rubio claro perdía el contorno a 30 px. Un disco
+//     azul pálido se lo devuelve, y al moreno no le quita nada.
 //
 // La fase se dibuja acumulando equipo, nunca cambiando el tamaño: dos
 // miembros de fases distintas ocupan lo mismo. Eso es lo que hace que la
@@ -396,7 +396,7 @@ export default function Retrato({ perfil, tamano = 64, vista = 'auto', disco = t
         role={titulo ? 'img' : undefined} aria-hidden={titulo ? undefined : 'true'} focusable="false"
       >
         {titulo && <title>{titulo}</title>}
-        <circle cx="50" cy="34" r="27" fill="#1d1d36" stroke={color} strokeWidth="3" />
+        <circle cx="50" cy="34" r="27" fill="var(--carta-alta)" stroke={color} strokeWidth="3" />
         <text x="50" y="34" textAnchor="middle" dominantBaseline="central" fontSize="30">
           {perfil?.emoji || '🐾'}
         </text>
@@ -425,7 +425,7 @@ export default function Retrato({ perfil, tamano = 64, vista = 'auto', disco = t
       focusable="false"
     >
       {titulo && <title>{titulo}</title>}
-      {!entero && disco && <circle cx="50" cy="34" r="25.5" fill="#eaeaf4" opacity="0.14" />}
+      {!entero && disco && <circle cx="50" cy="34" r="25.5" fill="var(--carta-alta)" />}
       {!entero && <Aro color={color} fase={fase.n} />}
       {entero && (
         <>

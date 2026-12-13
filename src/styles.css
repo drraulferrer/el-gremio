@@ -1,73 +1,87 @@
 /* ==================================================================
-   EL GREMIO · el taller nocturno
-   Índigo profundo de taller a la luz de la vela, con el oro del Talis
-   como único acento dominante.
+   EL GREMIO · vitela y cobalto
+   Un taller a la luz del día: fondo de vitela casi blanco, tarjetas
+   blancas con filo fino y el cobalto de los escudos. Sustituye en la
+   2.47.0 al taller nocturno. El sistema entero, en docs/GUIA-ASSETS.md.
 
    LA REGLA QUE GOBIERNA ESTA HOJA, y que conviene leer antes de añadir
-   un color: **el dorado no decora, reconoce**. Solo aparece en XP,
-   Talis, insignias, la meta del gremio y el elogio que valida. Todo lo
-   demás que necesite destacar —un foco, una pastilla elegida, un punto
-   de carrusel— usa el teal. Así el color enseña la mecánica sin una
-   sola palabra: si algo brilla en dorado, alguien ha cumplido.
+   un color: **cada color dice una sola cosa**.
 
-   Y el otro eje: son DOS mundos. El tablero nocturno para el gremio y
-   el papel crema para la peque. El contraste no se disimula, se celebra:
-   ella reconoce su espacio nada más encender la pantalla.
+     · cobalto (`--azul`): dónde estás y qué puedes hacer. Navegación,
+       lo elegido, el foco y los botones.
+     · latón (`--laton`): lo que se ha cumplido. El botón «Hecho» y la
+       meta del gremio. Es un RELLENO: como texto no llega a AA.
+     · cobre (`--talis`): los Talis, siempre y solo los Talis.
+     · verdín (`--xp`): la XP y cualquier barra que crece.
+     · verde (`--exito`): visto bueno. Rojo (`--peligro`): corrección.
+
+   Y el otro eje: son DOS mundos. La vitela para el gremio y el papel
+   crema con piezas de juguete para la peque, que reconoce su espacio
+   nada más encender la pantalla.
    ================================================================== */
 
 :root {
-  /* Los dos índigos de la guía. El resto son escalones intermedios que
-     hacían falta para bordes e incrustados. */
-  --tablero: #141428;
-  --tablero-hondo: #0e0e1e;
-  --carta: #1d1d36;
-  --carta-alta: #26264a;
-  --linea: #33335c;
+  /* Las superficies, de la más hundida a la más alta. La jerarquía la
+     hacen el tono y un filo de 1 px, no las sombras. */
+  --tablero: #f8f9ff;
+  --tablero-hondo: #eff4ff;
+  --carta: #ffffff;
+  --carta-alta: #e5eeff;
+  --linea: #c4c5d5;
   /* El filo de un CONTROL, que no es lo mismo que una raya decorativa.
-     `--linea` da 1,2-1,6:1 sobre las superficies: bien para separar dos
+     `--linea` da 1,5-1,7:1 sobre las superficies: bien para separar dos
      bloques, y muy por debajo del 3:1 que WCAG 1.4.11 pide para el
-     contorno de algo con lo que se interactúa. Y aquí no lo salvaba el
-     relleno: el fondo de un campo (#0e0e1e) da 1,05-1,33:1 contra la
-     superficie donde se posa, así que un campo de texto era casi
-     invisible hasta enfocarlo. (El anillo de foco sí estaba bien: 6,8:1.)
-     Este llega a 3,3:1 sobre `--carta-alta`, que es la peor de las tres,
-     y mantiene el índigo de la casa. Se usa SOLO en controles: subir
-     `--linea` habría encendido las 57 rayas de la app. */
-  --filo-control: #7373b6;
-  --tinta: #eaeaf4;
-  --tinta-suave: #9a9ac0;
+     contorno de algo con lo que se interactúa. Este da 3,85:1 en la peor
+     de las cuatro. Se usa SOLO en controles: subir `--linea` encendería
+     todas las rayas de la app. */
+  --filo-control: #757684;
+  --tinta: #0b1c30;
+  --tinta-suave: #444653;
 
-  /* Oro Talis. SOLO reconocimiento: XP, Talis, insignias, meta, elogio. */
-  --oro: #f2b33d;
-  --oro-claro: #ffd77a;
-  --oro-hondo: #c9821f;
-  --oro-grad: linear-gradient(135deg, #ffd77a 0%, #f2b33d 45%, #c9821f 100%);
+  --azul: #00288e;
+  --azul-vivo: #1e40af;
+  --azul-suave: #efefff;
+  --azul-tinta: #001453;
 
-  /* Teal habilidad: progreso. Es el color de «vas por aquí», y el que
-     usa todo lo que necesita destacar sin ser un logro. */
-  --teal: #4fc4b5;
-  --menta: #9fe3d8;
+  --laton: #d97707;
+  --laton-claro: #ffdcc3;
+  --laton-tinta: #2a2a2a;
+
+  --talis: #904d00;
+  --talis-fondo: #ffede3;
+  --talis-tinta: #2f1500;
+
+  --xp: #006a63;
+  --xp-fondo: #b2fff5;
+  --xp-tinta: #00201d;
+
+  /* El verde del diseño (#228844) se queda en 3,85:1 sobre el azul
+     pálido; este es el mismo tono, oscurecido hasta pasar AA. */
+  --exito: #1a6e36;
+  --exito-fondo: #c5ffca;
+  --exito-tinta: #00210a;
+
+  --peligro: #bf0715;
+  --peligro-fondo: #ffdad6;
+  --peligro-tinta: #93000b;
 
   /* Mundo de la peque. Vive aquí y no en su hoja aparte para que se vea
      de un golpe que son dos paletas hermanas, no dos apps. */
   --pergamino: #f5efe0;
-  --pergamino-linea: #e8dcc2;
   --estrella: #ffc24b;
   --estrella-honda: #ff9f43;
-  --coral: #ff7a6e;
 
-  --exito: #9fe3d8;
-  --peligro: #ff7a6e;
-  --radio: 18px;
+  --radio: 20px;
   --radio-s: 12px;
 
-  /* Tres voces. Fraunces para lo que suena a sello grabado —títulos,
-     niveles, rangos, cifras de reconocimiento—; Inter para todo lo que
-     hay que leer a las diez de la noche con sueño; Baloo 2 solo en el
-     mundo de la peque. */
-  --display: 'Fraunces', Georgia, serif;
-  --cuerpo: 'Inter', system-ui, sans-serif;
-  --peque: 'Baloo 2', 'Inter', system-ui, sans-serif;
+  /* Cuatro voces. Newsreader para los títulos, que es donde suena el
+     gremio; Source Sans 3 para todo lo que se lee y se toca; Space Mono
+     para las cifras que se comparan —XP, Talis, niveles, horas—; y
+     Baloo 2 solo en el mundo de la peque. */
+  --display: 'Newsreader', Georgia, serif;
+  --cuerpo: 'Source Sans 3', system-ui, sans-serif;
+  --cifras: 'Space Mono', ui-monospace, monospace;
+  --peque: 'Baloo 2', 'Source Sans 3', system-ui, sans-serif;
 
   /* Zonas seguras. Con viewport-fit=cover el contenido se dibuja debajo
      de la barra de estado, de la isla dinámica y del indicador de inicio;
@@ -78,38 +92,16 @@
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
 
-  /* Curvas de movimiento, unificadas. Entrada exponencial: arranca rápido
-     y frena suave, que es como se mueven las cosas de verdad. */
-  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-entrada: cubic-bezier(0.7, 0, 0.84, 0);
-  --t-rapido: 160ms;
-  --t-medio: 240ms;
+  /* El movimiento: 120 ms para responder a un toque, 250 para lo que
+     entra o se llena. */
+  --ease-salida: cubic-bezier(0.2, 0, 0, 1);
+  --t-rapido: 120ms;
+  --t-medio: 250ms;
 
-  /* ------------------------------------------------------------------
-     Cristal líquido, traducido a la web.
-     El material de iOS 26 no existe en un navegador: no hay refracción
-     real ni lente que deforme lo de detrás. Lo que sí se puede reproducir
-     es lo que de verdad lo hace reconocible:
-       1. dejar ver el fondo, desenfocado y con más saturación;
-       2. una luz especular fina en el borde de arriba;
-       3. un filo claro alrededor;
-       4. color ambiental por detrás para que haya algo que refractar.
-     ------------------------------------------------------------------ */
-  --cristal-fondo: rgba(38, 38, 70, 0.58);
-  /* Un punto más oscuro que el cristal normal, no más claro: es la
-     superficie con más texto encima, y con el tono anterior el texto
-     secundario se quedaba en 4,33:1 al caer sobre una zona clara del
-     fondo. Con este, 4,69 en el peor caso. */
-  --cristal-fondo-alto: rgba(46, 46, 84, 0.78);
-  --cristal-filo: rgba(255, 255, 255, 0.14);
-  --cristal-brillo: rgba(255, 255, 255, 0.26);
-  --cristal-desenfoque: 20px;
-  --cristal-saturacion: 165%;
-
-  /* Escala de elevación, para no inventar sombras por el camino. */
-  --sombra-1: 0 1px 2px rgba(5, 5, 16, 0.34);
-  --sombra-2: 0 6px 18px rgba(5, 5, 16, 0.42);
-  --sombra-3: 0 14px 38px rgba(5, 5, 16, 0.55);
+  /* Dos alturas. Casi todo va a ras con su filo; la segunda es para lo
+     que flota de verdad: hojas, avisos y menús. */
+  --sombra-1: 0 4px 20px -2px rgba(11, 28, 48, 0.06);
+  --sombra-2: 0 12px 40px -8px rgba(11, 28, 48, 0.22);
 }
 
 * { box-sizing: border-box; }
@@ -117,10 +109,8 @@
 html, body { margin: 0; padding: 0; }
 
 body {
-  /* Fondo plano a propósito. Antes había un degradado con
-     `background-attachment: fixed`, que en Safari de iOS repinta mal al
-     hacer scroll y es una fuente clásica de parpadeo. Ahora el color y la
-     profundidad los pone la capa .ambiente, que sí sabe componerse. */
+  /* Fondo plano a propósito: un degradado con `background-attachment:
+     fixed` repinta mal al hacer scroll en Safari de iOS, y parpadeaba. */
   background: var(--tablero);
   color: var(--tinta);
   font-family: var(--cuerpo);
@@ -132,7 +122,7 @@ body {
 
 #root { min-height: 100dvh; }
 
-h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; letter-spacing: 0.2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
 
 /* En 375 px "Panel parental" a tamaño de h2 parte en dos líneas y empuja
    los botones de la derecha. */
@@ -156,9 +146,13 @@ button { font-family: inherit; }
 }
 
 /* En horizontal el ancho útil se dispara y la columna de 560 px se queda
-   flotando; en tablet se aprovecha para poner las misiones en dos filas. */
+   flotando; en tablet se aprovecha para poner las misiones en dos filas,
+   y desde 1000 px la columna llega a los 960 del diseño. */
 @media (min-width: 760px) {
   .app { max-width: 720px; }
+}
+@media (min-width: 1000px) {
+  .app { max-width: calc(960px + 48px); padding-left: 24px; padding-right: 24px; }
 }
 
 .pantalla-centrada {
@@ -172,190 +166,31 @@ button { font-family: inherit; }
   text-align: center;
 }
 
-/* Franja bajo la barra de estado: el contenido pasa por debajo al hacer
-   scroll y, sin esto, la hora y la batería se leen sobre las tarjetas. */
+/* Franja bajo la barra de estado, en cobalto y opaca. Con la app
+   instalada iOS escribe la hora y la batería EN BLANCO, y sobre la vitela
+   no se leerían. Va por encima de todo menos de la pantalla de noche de
+   la nevera, que es negra y no la necesita. */
 .velo-superior {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: calc(var(--sat) + 10px);
-  background: linear-gradient(180deg, rgba(30, 33, 64, 0.82), rgba(30, 33, 64, 0));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
-  mask-image: linear-gradient(180deg, #000 55%, transparent);
+  height: var(--sat);
+  background: var(--azul);
   pointer-events: none;
-  z-index: 50;
+  z-index: 95;
 }
-
-/* ------------------------------------------------------------------
-   Luz ambiental.
-   Sin nada de color detrás, un cristal solo enseña gris: no hay nada que
-   refractar. Estas manchas lentas son las que hacen que el material
-   cambie de tono al desplazarse por encima.
-   ------------------------------------------------------------------ */
-
-.ambiente {
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  /* Capa propia: sin esto el navegador puede recomponerla junto al
-     contenido en cada cuadro, que es justo lo que se quiere evitar. */
-  transform: translateZ(0);
-  /* La foto del taller, con el halo cálido por encima. El orden importa:
-     el degradado va primero en la lista, o sea, delante.
-
-     Y va aquí en vez de en el body con `background-attachment: fixed`
-     —que es lo que pide la guía de assets— porque esta capa YA es
-     position:fixed y consigue lo mismo. El atajo de la guía reabriría el
-     bug del fondo que parpadeaba al hacer scroll en Safari de iOS. */
-  background:
-    radial-gradient(1100px 500px at 50% 12%, rgba(52, 44, 96, 0.85) 0%, rgba(20, 20, 40, 0.92) 60%),
-    url('/assets/fondo-nocturno.jpg') center / cover no-repeat,
-    var(--tablero);
-}
-
-.ambiente span {
-  position: absolute;
-  display: block;
-  opacity: 0.5;
-  will-change: transform;
-  /* Sin filter: blur(). Un degradado radial que se desvanece a
-     transparente da la misma mancha suave y no cuesta nada, mientras que
-     animar un blur de 80 px sobre una capa de 400 px obliga a rehacer el
-     desenfoque cada cuadro. Con 19 reglas de backdrop-filter encima
-     muestreando ese fondo, el móvil pierde cuadros y se ve como un
-     tintineo. Esta era la causa. */
-}
-
-.ambiente span:nth-child(1) {
-  width: 90vmax; height: 90vmax; left: -30vmax; top: -30vmax;
-  background: radial-gradient(circle closest-side, #4a3f9e 0%, rgba(74, 63, 158, 0) 100%);
-  animation: derivar-a 44s ease-in-out infinite alternate;
-}
-.ambiente span:nth-child(2) {
-  width: 80vmax; height: 80vmax; right: -30vmax; top: 5vmax;
-  background: radial-gradient(circle closest-side, #2f6f8f 0%, rgba(47, 111, 143, 0) 100%);
-  animation: derivar-b 53s ease-in-out infinite alternate;
-}
-.ambiente span:nth-child(3) {
-  width: 70vmax; height: 70vmax; left: 5vmax; bottom: -30vmax;
-  background: radial-gradient(circle closest-side, #8a5a2b 0%, rgba(138, 90, 43, 0) 100%);
-  opacity: 0.3;
-  animation: derivar-c 61s ease-in-out infinite alternate;
-}
-
-/* Grano finísimo encima de todo el fondo.
-   Un degradado amplio sobre un color oscuro produce bandas visibles, y
-   al desplazarse muy despacio esas bandas se arrastran: se percibe como
-   un titileo aunque no se pierda ni un cuadro. Un poco de ruido las
-   rompe. Es estático, no cuesta nada. */
-.ambiente::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23r)'/%3E%3C/svg%3E");
-}
-
-@keyframes derivar-a { to { transform: translate3d(6vmax, 4vmax, 0); } }
-@keyframes derivar-b { to { transform: translate3d(-5vmax, 6vmax, 0); } }
-@keyframes derivar-c { to { transform: translate3d(4vmax, -5vmax, 0); } }
-
-/* ------------------------------------------------------------------
-   El material.
-   `.cristal` lleva desenfoque de fondo de verdad y se reserva para las
-   piezas que flotan por encima del contenido: barra, hojas, cabeceras.
-   `.cristal-ligero` es el mismo aspecto sin desenfoque, para las listas:
-   veinte tarjetas con backdrop-filter cuestan cuadros de animación en un
-   móvil, y el efecto apenas se aprecia sobre contenido que no se mueve.
-   ------------------------------------------------------------------ */
-
-.cristal,
-.cristal-ligero {
-  position: relative;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
-  /* La línea clara de arriba es la luz especular; sin ella el material
-     parece plástico traslúcido en vez de cristal. */
-  box-shadow: var(--sombra-2), inset 0 1px 0 var(--cristal-brillo);
-}
-
-.cristal {
-  backdrop-filter: blur(var(--cristal-desenfoque)) saturate(var(--cristal-saturacion));
-  -webkit-backdrop-filter: blur(var(--cristal-desenfoque)) saturate(var(--cristal-saturacion));
-}
-
-/* Reflejo suave en la mitad superior, como el que deja una fuente de luz. */
-.cristal::after,
-.cristal-ligero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 55%);
-}
-
-/* Quien pide menos transparencia recibe superficies sólidas: el material
-   deja de ser cristal y pasa a ser una carta opaca, sin perder jerarquía. */
-@media (prefers-reduced-transparency: reduce) {
-  .cristal,
-  .cristal-ligero {
-    background: var(--carta);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .cristal::after,
-  .cristal-ligero::after { display: none; }
-  .ambiente { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ambiente span { animation: none; }
-}
-
-/* Luz encendida pero quieta: conserva el color que el cristal necesita
-   para refractar y elimina cualquier movimiento del fondo. */
-.ambiente.quieta span { animation: none; }
 
 /* ---------------- tarjetas y listas ---------------- */
 
 .carta {
   position: relative;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
-  padding: 14px;
+  padding: 16px;
   margin-bottom: 12px;
-  box-shadow: var(--sombra-1), inset 0 1px 0 var(--cristal-brillo);
-}
-
-.carta::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 55%);
-}
-
-/* El grano de pergamino de la guía, al 9 % —dentro del 8-12 % que pide—.
-   Por encima de eso el texto secundario empieza a pelearse con la trama.
-   Va en ::before para no tocar el brillo especular del ::after. */
-.carta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0.09;
-  mix-blend-mode: overlay;
-  background: url('/assets/textura-pergamino.jpg') center / 320px repeat;
+  box-shadow: var(--sombra-1);
 }
 
 /* Las misiones entran escalonadas: el desfase de 40 ms hace que la lista
@@ -410,49 +245,49 @@ button { font-family: inherit; }
   background: none;
   border: 0;
   cursor: pointer;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid var(--linea);
   padding: 12px 4px;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 .enlace-suave:hover,
-.enlace-suave:focus-visible { color: var(--tinta); border-bottom-color: var(--teal); }
+.enlace-suave:focus-visible { color: var(--azul); border-bottom-color: var(--azul); }
 
 .titulo-seccion {
   font-family: var(--display);
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: var(--tinta-suave);
-  margin: 16px 4px 8px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+  margin: 24px 4px 10px;
 }
 
 /* Encabezado de cada bloque de frecuencia en el tablero. Va un escalón por
-   debajo de .titulo-seccion: separa dentro de una sección, no abre otra.
-   La línea de la izquierda ata visualmente el rótulo con las tarjetas que
-   cuelgan de él, para que no se lea como un título suelto. */
+   debajo de .titulo-seccion, y por eso cambia de letra: separa dentro de
+   una sección, no abre otra. */
 .titulo-frecuencia {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--display);
-  font-size: 0.78rem;
+  font-family: var(--cuerpo);
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--tinta-suave);
-  margin: 14px 4px 6px;
-  padding-left: 8px;
-  border-left: 2px solid var(--linea);
+  margin: 16px 4px 8px;
 }
 
 /* El número de misiones del bloque. Responde «¿cuánto me queda?» sin
    contar tarjetas. */
 .cuenta-frecuencia {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-family: var(--cifras);
+  font-size: 0.75rem;
+  font-weight: 400;
   line-height: 1;
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--linea);
-  color: var(--tinta-suave);
+  background: var(--carta-alta);
+  color: var(--tinta);
 }
 
 .vacio {
@@ -466,36 +301,42 @@ button { font-family: inherit; }
 /* ---------------- botones ---------------- */
 
 .btn {
-  border: none;
-  border-radius: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-s);
   padding: 12px 20px;
-  font-family: var(--display);
+  font-family: var(--cuerpo);
   font-weight: 600;
   font-size: 1rem;
+  line-height: 1.25;
   cursor: pointer;
-  color: #221a04;
-  background: linear-gradient(180deg, var(--oro-claro), var(--oro));
-  box-shadow: 0 3px 0 #b57e1f;
-  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  color: #fff;
+  background: var(--azul);
+  transition: background var(--t-rapido) ease-out, transform var(--t-rapido) ease-out;
   touch-action: manipulation;
   min-height: 48px;
 }
 
-.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b57e1f; }
-.btn:disabled { filter: grayscale(0.7) brightness(0.75); cursor: default; box-shadow: none; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { background: var(--carta-alta); color: var(--tinta-suave); cursor: default; transform: none; }
 
-.btn-fantasma {
-  background: transparent;
-  color: var(--tinta);
-  border: 1.5px solid var(--filo-control);
-  box-shadow: none;
+/* El botón de marcar una misión. Es el único en latón, para que
+   «esto ya lo he hecho» no se confunda con ningún otro botón. */
+.btn-hecho { background: var(--laton); color: var(--laton-tinta); }
+
+.btn-fantasma { background: var(--carta); color: var(--azul); border: 1px solid var(--filo-control); }
+.btn-fantasma:disabled { background: transparent; border-color: var(--linea); }
+
+.btn-exito { background: var(--exito); }
+.btn-peligro { background: var(--peligro); }
+
+/* Solo con ratón: en un móvil el `:hover` se queda pegado tras el toque. */
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { background: var(--azul-vivo); }
+  .btn-hecho:hover:not(:disabled) { background: var(--laton-claro); }
+  .btn-fantasma:hover:not(:disabled) { background: var(--azul-suave); }
+  .btn-exito:hover:not(:disabled) { background: var(--exito); }
+  .btn-peligro:hover:not(:disabled) { background: var(--peligro-tinta); }
 }
-.btn-fantasma:active { transform: translateY(1px); }
-
-.btn-exito { background: linear-gradient(180deg, #bdeee6, var(--exito)); box-shadow: 0 3px 0 #37985f; color: #06371d; }
-.btn-exito:active { box-shadow: 0 1px 0 #37985f; }
-.btn-peligro { background: linear-gradient(180deg, #ff9d9d, var(--peligro)); box-shadow: 0 3px 0 #b23f3f; color: #3d0808; }
-.btn-peligro:active { box-shadow: 0 1px 0 #b23f3f; }
 
 /* 44 pt de alto: el mínimo de Apple. Antes eran 40 y los botones de
    validar y rechazar se quedaban justo por debajo. */
@@ -503,13 +344,10 @@ button { font-family: inherit; }
 .btn-bloque { width: 100%; }
 
 .btn-icono {
-  background: var(--cristal-fondo-alto);
-  backdrop-filter: blur(12px) saturate(var(--cristal-saturacion));
-  -webkit-backdrop-filter: blur(12px) saturate(var(--cristal-saturacion));
-  border: 1px solid var(--cristal-filo);
-  box-shadow: inset 0 1px 0 var(--cristal-brillo);
-  color: var(--tinta);
-  border-radius: 12px;
+  background: var(--carta);
+  border: 1px solid var(--linea);
+  color: var(--tinta-suave);
+  border-radius: 999px;
   /* 44 pt es el mínimo de Apple para un objetivo táctil. */
   min-height: 44px;
   min-width: 44px;
@@ -518,50 +356,42 @@ button { font-family: inherit; }
   padding: 6px;
   cursor: pointer;
   flex: none;
-  transition: transform var(--t-rapido) var(--ease-salida), background var(--t-rapido) var(--ease-salida);
+  transition: transform var(--t-rapido) ease-out, background var(--t-rapido) ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 
 .btn-icono:active { transform: scale(0.94); }
-.btn-icono.activo { background: var(--teal); color: #052b26; border-color: var(--teal); }
+.btn-icono.activo { background: var(--azul); color: #fff; border-color: var(--azul); }
 
 /* Los botones con icono y texto necesitan alinear las dos cosas. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-bloque { display: flex; }
 
-/* ---------------- gema de nivel (firma) ---------------- */
+/* ---------------- el nivel ---------------- */
 
-.gema-wrap { position: relative; width: 64px; height: 64px; flex: none; display: grid; place-items: center; }
-
-/* La gema de la guía: cristal teal con aro dorado.
-   El color del miembro NO desaparece, pasa al halo de detrás. Si la
-   gema fuera solo la imagen, los cuatro perfiles serían idénticos en la
-   pantalla donde más falta hace distinguirlos. */
+/* Un sello de cobalto con la cifra dentro, igual para todo el mundo: de
+   quién es lo dice el retrato de al lado. */
 .gema {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: #f7fdfc;
-  text-shadow: 0 1px 4px rgba(4, 20, 18, 0.85);
-  position: relative;
-  background: url('/assets/gema-nivel.png') center / contain no-repeat;
-}
-
-.gema-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  background: var(--gema-halo, transparent);
-  filter: blur(9px);
-  opacity: 0.55;
+  background: var(--azul);
+  color: #fff;
+  font-family: var(--cifras);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 
-.gema-mini { width: 40px; height: 40px; font-size: 0.9rem; }
+.gema-nv { font-family: var(--cuerpo); font-size: 0.75rem; font-weight: 600; }
+
+.gema-mini { width: 42px; height: 42px; font-size: 0.85rem; }
 
 /* ------------------------------------------------------------------
    El retrato sustituye a la caja, no vive dentro de ella.
@@ -600,7 +430,7 @@ button { font-family: inherit; }
   display: grid;
   place-items: center;
   height: 34px;
-  color: var(--teal);
+  color: var(--azul);
   border-top: 1px solid var(--linea);
   background: var(--carta);
 }
@@ -626,7 +456,7 @@ button { font-family: inherit; }
   line-height: 1.45;
 }
 .paso-instalar:last-child { margin-bottom: 0; }
-.paso-instalar svg { vertical-align: -6px; color: var(--teal); }
+.paso-instalar svg { vertical-align: -6px; color: var(--azul); }
 .paso-numero {
   flex: none;
   width: 22px;
@@ -634,11 +464,10 @@ button { font-family: inherit; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--carta-alta);
-  border: 1px solid var(--linea);
-  font-family: var(--display);
+  background: var(--azul-suave);
+  font-family: var(--cifras);
   font-size: 0.78rem;
-  color: var(--tinta-suave);
+  color: var(--azul-tinta);
 }
 
 /* El enlace del pie del acceso: discreto pero presente. Un cartel que
@@ -673,7 +502,7 @@ button.btn-retrato {
   transition: transform var(--t-rapido) var(--ease-salida);
 }
 button.btn-retrato:active { transform: scale(0.94); }
-button.btn-retrato:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+button.btn-retrato:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 
 /* La cabecera de la peque conserva el botón —su animación de latido y su
    respuesta al toque— pero suelta el fondo y el borde cuando lleva
@@ -681,35 +510,39 @@ button.btn-retrato:focus-visible { outline: 2px solid var(--teal); outline-offse
 button.kid-avatar.con-retrato { background: none; border: none; width: auto; height: auto; }
 
 .avatar {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex: none;
-  border-radius: 14px;
+  border-radius: var(--radio-s);
   display: grid;
   place-items: center;
   font-size: 1.45rem;
-  background: var(--carta-alta);
-  border: 2px solid var(--linea);
+  /* `--tinte` lo pone la misión con el fondo de su habilidad. */
+  background: var(--tinte, var(--azul-suave));
+  /* Transparente y no ausente: el alta pinta aquí el color del miembro. */
+  border: 2px solid transparent;
 }
 
-/* ---------------- barra de XP con pips de rombo ---------------- */
+/* ---------------- barra de XP ---------------- */
 
-.xpbar { position: relative; height: 14px; border-radius: 999px; background: var(--tablero-hondo); border: 1px solid var(--linea); overflow: hidden; }
-.xpbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--oro), var(--oro-claro)); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.xpbar-pips { position: absolute; inset: 0; display: flex; justify-content: space-evenly; align-items: center; pointer-events: none; }
-.xpbar-pips span { width: 5px; height: 5px; background: rgba(10, 10, 26, 0.6); transform: rotate(45deg); border-radius: 1px; }
+.xpbar { height: 12px; border-radius: 999px; background: var(--carta-alta); overflow: hidden; }
+.xpbar-fill { height: 100%; border-radius: 999px; background: var(--xp); transition: width var(--t-medio) var(--ease-salida); }
+
+/* Las cifras que se comparan van en monoespaciada: XP, niveles, días. */
+.cifra-xp { font-family: var(--cifras); font-weight: 700; font-size: 0.85rem; color: var(--xp); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .bolsa {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--tablero-hondo);
+  background: var(--talis-fondo);
   border: 1px solid var(--linea);
   border-radius: 999px;
   padding: 4px 12px;
-  font-family: var(--display);
-  font-weight: 600;
-  color: var(--oro-claro);
+  font-family: var(--cifras);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--talis-tinta);
   white-space: nowrap;
 }
 
@@ -719,99 +552,96 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   gap: 4px;
   border-radius: 999px;
   padding: 4px 10px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: var(--tablero-hondo);
-  border: 1px solid var(--linea);
-  color: var(--tinta-suave);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--carta-alta);
+  color: var(--tinta);
   white-space: nowrap;
 }
 
-.chip-pendiente { color: var(--oro-claro); border-color: #6b5a24; }
-.chip-hecho { color: var(--exito); border-color: #2f6a49; }
+.chip-pendiente { background: var(--talis-fondo); color: var(--talis-tinta); }
+.chip-hecho { background: var(--exito-fondo); color: var(--exito-tinta); }
 
 /* ---------------- meta del gremio ---------------- */
 
 .estandarte {
-  position: relative;
-  background: linear-gradient(180deg, var(--cristal-fondo-alto), var(--cristal-fondo));
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
-  padding: 12px 14px;
+  padding: 16px;
   margin-bottom: 12px;
-  box-shadow: var(--sombra-1), inset 0 1px 0 var(--cristal-brillo);
+  box-shadow: var(--sombra-1);
 }
 
-/* La filigrana que separa el rango de la meta.
-
-   Aquí NO va el estandarte de la guía, y no por falta de ganas: su dibujo
-   mide 1361x716, o sea 183 px de alto al ancho de esta tarjeta —más que
-   todo su contenido junto—. Y recortado se ve recortado: da igual por
-   dónde se corte un cortinaje con caídas y borlas, siempre parece roto.
-
-   Así que el ornamento se dibuja. Un filete dorado que se desvanece por
-   los lados y un rombo en el centro: es el mismo motivo que remata la
-   filigrana del estandarte, pesa cero y **no puede salir cortado**,
-   porque no hay nada que recortar. El degradado a `transparent` hace
-   además que funcione a cualquier ancho sin tocar nada. */
-.filigrana {
-  position: relative;
-  height: 1px;
-  margin: 12px 2px;
-  background: linear-gradient(90deg, transparent, rgba(242, 179, 61, 0.55), transparent);
+/* El rango del gremio en su pastilla verde y, al lado, lo de por vida. */
+.estandarte-rango {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 12px;
 }
 
-.filigrana::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: var(--oro);
-  box-shadow: 0 0 0 3px var(--carta);
+.pastilla-rango {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--exito-fondo);
+  color: var(--exito-tinta);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-/* La meta es reconocimiento, así que va en oro. Y es UNA sola barra:
-   nunca barras enfrentadas por miembro (regla 2 de la guía). */
-.estandarte .xpbar-fill { background: var(--oro-grad); }
+.estandarte-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.estandarte-meta h3 { font-size: 1.25rem; line-height: 1.25; }
+.estandarte-meta .cifra-xp { color: var(--tinta); }
 
-/* ---------------- pestañas inferiores ---------------- */
+/* La meta es de todos y va en latón. Y es UNA sola barra: nunca barras
+   enfrentadas por miembro (regla 2 de la guía). */
+.estandarte .xpbar { height: 14px; margin-top: 10px; }
+.estandarte .xpbar-fill { background: var(--laton); }
+.estandarte-lograda { margin: 10px 0 0; color: var(--exito); font-weight: 600; }
 
+/* ---------------- la barra de secciones ---------------- */
+
+/* Dos sitios según el ancho. En el móvil va abajo, donde llega el pulgar,
+   pegada al borde. Desde 960 px es la cabecera del diseño: escudo a la
+   izquierda, secciones en el centro y los Talis a la derecha. El mismo
+   `<nav>` en los dos casos, para que no haya dos navegaciones que
+   mantener. */
 .tabbar {
   position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  /* El indicador de inicio del iPhone mide 34 pt: sin var(--sab) la barra
-     queda justo encima y el gesto de subir se come los toques. */
-  bottom: calc(10px + var(--sab));
-  width: min(536px, calc(100vw - 24px - var(--sal) - var(--sar)));
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
+  justify-content: center;
   gap: 4px;
-  background: var(--cristal-fondo);
-  backdrop-filter: blur(var(--cristal-desenfoque)) saturate(var(--cristal-saturacion));
-  -webkit-backdrop-filter: blur(var(--cristal-desenfoque)) saturate(var(--cristal-saturacion));
-  border: 1px solid var(--cristal-filo);
-  border-radius: 22px;
-  padding: 8px;
-  box-shadow: var(--sombra-3), inset 0 1px 0 var(--cristal-brillo);
+  background: var(--carta);
+  border-top: 1px solid var(--linea);
+  /* El indicador de inicio del iPhone mide 34 pt: sin var(--sab) el gesto
+     de subir se come los toques. */
+  padding: 8px max(8px, var(--sar)) calc(8px + var(--sab)) max(8px, var(--sal));
   z-index: 40;
 }
 
 .tab {
   position: relative;
   flex: 1;
+  max-width: 120px;
   border: none;
   background: transparent;
   color: var(--tinta-suave);
   border-radius: 16px;
   padding: 8px 2px 6px;
-  font-family: var(--display);
+  font-family: var(--cuerpo);
   font-weight: 600;
   /* 12 px es el suelo para texto de interfaz; por debajo deja de leerse
      con el móvil en la mano y a un brazo de distancia. */
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   letter-spacing: 0;
   display: flex;
   flex-direction: column;
@@ -820,46 +650,116 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   cursor: pointer;
   /* 48 dp de alto útil: el mínimo de Material, por encima del de Apple. */
   min-height: 48px;
-  transition: color var(--t-rapido) var(--ease-salida), background var(--t-rapido) var(--ease-salida);
+  transition: color var(--t-rapido) ease-out, background var(--t-rapido) ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 
 .tab-icono { display: block; width: 22px; height: 22px; }
-.tab-etiqueta { line-height: 1; }
+.tab-etiqueta { line-height: 1.1; }
 
-.tab.activa {
-  background: var(--cristal-fondo-alto);
-  color: var(--tinta);
-  box-shadow: inset 0 1px 0 var(--cristal-brillo);
-}
-
-/* La pestaña activa se marca por color, fondo y una pastilla: nunca solo
-   por color, que es lo que deja fuera a quien no lo distingue. */
-.tab.activa::after {
-  content: '';
-  position: absolute;
-  bottom: 3px;
-  width: 16px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--oro);
-}
+/* La pestaña activa se marca por fondo, color y trazo: nunca solo por
+   color, que es lo que deja fuera a quien no lo distingue. */
+.tab.activa { background: var(--azul-suave); color: var(--azul-tinta); }
+.tab.activa .tab-icono { stroke-width: 2.4; }
 
 .tab-aviso {
   position: absolute;
   top: 3px;
   right: calc(50% - 20px);
-  min-width: 17px;
-  height: 17px;
+  min-width: 18px;
+  height: 18px;
   padding: 0 4px;
   border-radius: 999px;
-  background: var(--oro);
-  color: #221a04;
-  font-size: 0.66rem;
-  font-weight: 600;
+  background: var(--talis);
+  color: #fff;
+  font-family: var(--cifras);
+  font-size: 0.75rem;
+  font-weight: 700;
   display: grid;
   place-items: center;
-  box-shadow: var(--sombra-1);
+}
+
+.tabbar-marca,
+.tabbar-lado { display: none; }
+
+/* Quién está dentro, al lado de sus Talis. */
+.quien-soy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px 14px 4px 6px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--carta);
+  color: var(--tinta);
+  font-family: var(--cuerpo);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.quien-soy > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 12ch; }
+
+/* El escudo del gremio: el laurel dorado sobre cobalto. El oro de la
+   pieza no se ve sobre blanco, y sobre cobalto es el emblema entero. */
+.escudo {
+  flex: none;
+  border-radius: 22%;
+  background: var(--azul);
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .tab:hover:not(.activa) { background: var(--tablero-hondo); }
+  .quien-soy:hover { background: var(--azul-suave); }
+}
+
+@media (min-width: 960px) {
+  .tabbar {
+    top: 0;
+    bottom: auto;
+    align-items: center;
+    padding: calc(12px + var(--sat)) max(24px, var(--sar)) 12px max(24px, var(--sal));
+    border-top: 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .tab {
+    flex: 0 1 auto;
+    flex-direction: row;
+    gap: 6px;
+    max-width: none;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+  .tab-icono { width: 19px; height: 19px; }
+  .tab-aviso { position: static; }
+
+  .tabbar-marca,
+  .tabbar-lado { display: flex; align-items: center; gap: 10px; flex: 1 1 0; min-width: 0; }
+  .tabbar-marca { font-family: var(--display); font-size: 1.3rem; font-weight: 600; white-space: nowrap; }
+  .tabbar-lado { justify-content: flex-end; }
+
+  .con-barra {
+    padding-top: calc(69px + 24px + var(--sat));
+    padding-bottom: calc(40px + var(--sab));
+  }
+
+  /* Los Talis ya están arriba: dentro de la página serían la misma cifra
+     dos veces en la misma pantalla. */
+  .con-barra .bolsa-en-pagina { display: none; }
+}
+
+/* Entre medias —una tableta tumbada— seis secciones con su nombre no
+   dejan sitio a los lados: se quedan el escudo y el retrato, sin texto. */
+@media (min-width: 960px) and (max-width: 1119px) {
+  .tab { padding-left: 10px; padding-right: 10px; }
+  .tabbar-nombre,
+  .quien-soy > span:last-child { display: none; }
+  .quien-soy { padding: 4px 6px; }
 }
 
 /* ---------------- control segmentado ---------------- */
@@ -869,39 +769,34 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
 .segmentos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-  background: var(--cristal-fondo);
-  backdrop-filter: blur(14px) saturate(var(--cristal-saturacion));
-  -webkit-backdrop-filter: blur(14px) saturate(var(--cristal-saturacion));
-  border: 1px solid var(--cristal-filo);
-  border-radius: 16px;
+  gap: 4px;
+  background: var(--tablero-hondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-s);
   padding: 4px;
   margin-bottom: 14px;
-  box-shadow: inset 0 1px 0 var(--cristal-brillo);
 }
 
 @media (min-width: 540px) {
   .segmentos { grid-template-columns: repeat(4, 1fr); }
+  .segmentos-dos { grid-template-columns: repeat(2, 1fr); }
 }
 
 .segmentos button {
   border: none;
   background: transparent;
   color: var(--tinta-suave);
-  font-family: var(--display);
+  font-family: var(--cuerpo);
   font-weight: 600;
-  font-size: 0.92rem;
-  border-radius: 12px;
+  font-size: 0.95rem;
+  border-radius: 8px;
   padding: 10px 8px;
   min-height: 44px;
   cursor: pointer;
+  transition: background var(--t-rapido) ease-out, color var(--t-rapido) ease-out;
 }
 
-.segmentos button.activo {
-  background: var(--cristal-fondo-alto);
-  color: var(--tinta);
-  box-shadow: inset 0 1px 0 var(--cristal-brillo);
-}
+.segmentos button.activo { background: var(--carta); color: var(--azul); box-shadow: var(--sombra-1); }
 
 /* ---------------- QR y alta de dispositivos ---------------- */
 
@@ -926,17 +821,17 @@ button.kid-avatar.con-retrato { background: none; border: none; width: auto; hei
   font-size: 0.82rem;
   text-align: center;
   word-break: break-all;
-  color: var(--oro-claro);
+  color: var(--azul);
 }
 
 /* ---------------- formularios ---------------- */
 
 .campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; }
-.campo label { font-size: 0.82rem; font-weight: 700; color: var(--tinta-suave); }
+.campo label { font-size: 0.88rem; font-weight: 600; color: var(--tinta); }
 
 input, select, textarea {
-  background: var(--tablero-hondo);
-  border: 1.5px solid var(--filo-control);
+  background: var(--carta);
+  border: 1px solid var(--filo-control);
   border-radius: var(--radio-s);
   color: var(--tinta);
   padding: 12px 12px;
@@ -954,10 +849,10 @@ textarea {
   line-height: 1.45;
 }
 
-/* El foco va en teal, no en oro: es cromo, no un logro. Sobre el índigo
-   nuevo (#141428) el teal da 6,9:1, de sobra para el anillo de foco. */
+/* El foco va en cobalto, como todo lo que es mando: 10,6:1 en la peor
+   superficie. Nunca en latón, que dice «cumplido» y no llega a 3:1. */
 input:focus, select:focus, textarea:focus, button:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--azul);
   outline-offset: 2px;
 }
 
@@ -966,13 +861,16 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  border: 2px solid var(--filo-control);
-  background: var(--tablero-hondo);
+  border: 1px solid var(--filo-control);
+  background: var(--carta);
   font-size: 1.2rem;
   cursor: pointer;
 }
 .grid-colores { display: flex; flex-wrap: wrap; gap: 6px; }
-.grid-emojis button.sel, .grid-colores button.sel { border-color: var(--teal); }
+/* Filo doble además del color: en las muestras de color, un borde solo
+   se confunde con la propia muestra. */
+.grid-emojis button.sel, .grid-colores button.sel { border-color: var(--azul); box-shadow: 0 0 0 2px var(--carta), 0 0 0 4px var(--azul); }
+.grid-emojis button.sel { background: var(--azul-suave); }
 
 .error-texto { color: var(--peligro); font-weight: 700; font-size: 0.9rem; }
 
@@ -999,8 +897,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
    a un lector de pantalla y no se lo contaba a quien mira. «El PIN no es
    correcto» tenía el mismo color, tamaño y peso que el párrafo de encima.
 
-   La forma es la de `.aviso-carga`: fondo teñido al 12 %, filo al 45 % y
-   el texto en `--tinta`, que sobre ese fondo sigue muy por encima de AA.
+   Fondo teñido, filo del mismo tono y el texto en `--tinta`, que sobre
+   ese fondo sigue muy por encima de AA.
    El color NO es lo único que lo distingue —esa es la regla que se
    incumple sola cuando se tiñe y ya está—: lleva además filo izquierdo
    grueso, peso 600 y su propio bloque. Quien no distinga el rojo lo ve
@@ -1010,9 +908,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   margin: 12px 0 0;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 122, 110, 0.45);
+  border: 1px solid var(--peligro);
   border-left: 3px solid var(--peligro);
-  background: rgba(255, 122, 110, 0.12);
+  background: var(--peligro-fondo);
   color: var(--tinta);
   font-size: 0.92rem;
   font-weight: 600;
@@ -1023,9 +921,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
    Ya puedes pedirla otra vez» se leería como un fallo, que es peor que
    no decir nada. */
 .aviso-bien {
-  border-color: rgba(159, 227, 216, 0.45);
-  border-left-color: var(--exito);
-  background: rgba(159, 227, 216, 0.12);
+  border-color: var(--exito);
+  background: var(--exito-fondo);
 }
 
 /* La confirmación de que la identidad quedó creada (2.41.0). Va en verde
@@ -1035,9 +932,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   margin: 0 4px 12px;
   padding: 12px 14px;
   border-radius: var(--radio-s);
-  border: 1px solid rgba(159, 227, 216, 0.4);
+  border: 1px solid var(--exito);
   border-left: 3px solid var(--exito);
-  background: rgba(159, 227, 216, 0.12);
+  background: var(--exito-fondo);
   color: var(--tinta);
   font-size: 0.92rem;
   line-height: 1.5;
@@ -1047,7 +944,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 .aviso-identidad p { margin: 0; }
-.aviso-identidad strong { color: var(--exito); }
+.aviso-identidad strong { color: var(--exito-tinta); }
 
 /* La huella de un error no es prosa: son rutas, identificadores y
    llamadas encadenadas sin un solo espacio donde partir. Sin esto, una
@@ -1065,6 +962,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
    a quien ya había decidido registrarse. */
 .acepta-legal {
   display: flex;
+  text-align: left;
   gap: 10px;
   align-items: flex-start;
   margin: 14px 0 4px;
@@ -1078,19 +976,18 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   height: 22px;
   margin: 0;
   flex: 0 0 auto;
-  accent-color: var(--teal);
+  accent-color: var(--azul);
 }
-.acepta-legal a { color: var(--teal); }
+.acepta-legal a { color: var(--azul); }
 
 /* El camino bueno también tiene que hablar. «Te hemos mandado un correo»
    no es un error y no puede pintarse como tal, pero callarlo era peor:
    dejaba la pantalla idéntica a antes de pulsar. */
 .aviso-texto {
-  color: var(--exito);
+  color: var(--exito-tinta);
   font-size: 0.9rem;
   line-height: 1.4;
-  background: rgba(110, 231, 160, .08);
-  border: 1px solid rgba(110, 231, 160, .25);
+  background: var(--exito-fondo);
   border-radius: 8px;
   padding: 8px 10px;
 }
@@ -1100,11 +997,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .modal-fondo {
   position: fixed;
   inset: 0;
-  /* Velo opaco de verdad (60 %): por debajo, el fondo compite con el
-     contenido de la hoja y se lee peor. */
-  background: rgba(10, 12, 26, 0.58);
-  backdrop-filter: blur(6px) saturate(120%);
-  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  /* Velo denso: por debajo, el fondo compite con el contenido de la hoja
+     y se lee peor. */
+  background: rgba(11, 28, 48, 0.5);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1118,13 +1013,11 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   max-height: 86dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--cristal-fondo-alto);
-  backdrop-filter: blur(28px) saturate(var(--cristal-saturacion));
-  -webkit-backdrop-filter: blur(28px) saturate(var(--cristal-saturacion));
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: 24px;
   padding: 20px;
-  box-shadow: var(--sombra-3), inset 0 1px 0 var(--cristal-brillo);
+  box-shadow: var(--sombra-2);
   animation: subir var(--t-medio) var(--ease-salida);
 }
 
@@ -1149,13 +1042,15 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   z-index: 80;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 45%, rgba(245, 184, 65, 0.28), rgba(12, 14, 30, 0.85) 70%);
+  /* Un fogonazo de luz, no un telón: el centro es blanco y opaco, que es
+     donde va el texto, y se aclara hacia los bordes. */
+  background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(248, 249, 255, 0.97) 42%, rgba(220, 233, 255, 0.88) 100%);
   animation: aparecer 0.2s ease;
 }
 
 .celebracion-caja { text-align: center; animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .celebracion-emoji { font-size: 4.4rem; display: block; }
-.celebracion-texto { font-family: var(--display); font-size: 1.7rem; font-weight: 700; color: var(--oro-claro); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+.celebracion-texto { font-family: var(--display); font-size: 1.9rem; font-weight: 600; color: var(--azul); }
 
 .estrella-volandera {
   position: absolute;
@@ -1177,14 +1072,14 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 /* Chispa: confirmar algo. Emoji pequeño, sin fondo que tape la pantalla
    —lo que hay detrás es la tienda, y taparla entera para decir «pedido»
    es sacar a alguien de donde estaba para no contarle nada—. */
-.celebracion-chispa { background: radial-gradient(circle at 50% 45%, rgba(245, 184, 65, 0.16), rgba(12, 14, 30, 0.45) 70%); }
+.celebracion-chispa { background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(248, 249, 255, 0.94) 26%, rgba(248, 249, 255, 0.35) 62%); }
 .celebracion-chispa .celebracion-emoji { font-size: 2.8rem; }
 .celebracion-chispa .celebracion-texto { font-size: 1.2rem; }
 .celebracion-chispa .estrella-volandera { font-size: 1.1rem; animation-duration: 0.8s; }
 
 /* Hito: subir de nivel. Más grande, más lento al entrar y con un rebote
    más marcado, que es lo que separa «bien» de «por fin». */
-.celebracion-hito { background: radial-gradient(circle at 50% 45%, rgba(245, 184, 65, 0.4), rgba(12, 14, 30, 0.92) 70%); }
+.celebracion-hito { background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(248, 249, 255, 0.98) 45%, rgba(255, 220, 195, 0.95) 100%); }
 .celebracion-hito .celebracion-caja { animation: pop 0.7s cubic-bezier(0.34, 1.8, 0.5, 1); }
 .celebracion-hito .celebracion-emoji { font-size: 6rem; }
 .celebracion-hito .celebracion-texto { font-size: 2.2rem; }
@@ -1219,13 +1114,14 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   .picker-perfil { padding: 32px 16px 24px; border-radius: 26px; }
   .picker-perfil .picker-emoji { font-size: 4rem; }
   .picker-peque .picker-emoji { font-size: 4.6rem; }
-  .picker-perfil .picker-nombre { font-size: 1.35rem; }
+  .picker-perfil .picker-nombre { font-size: 1.5rem; }
 }
 
 .picker-perfil {
   background: var(--carta);
   border: 2px solid var(--filo-control);
   border-radius: 20px;
+  box-shadow: var(--sombra-1);
   padding: 16px 10px 14px;
   display: flex;
   flex-direction: column;
@@ -1236,11 +1132,11 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 /* La peque reconoce su casilla por el color cálido, no por el nombre. */
-.picker-peque { background: linear-gradient(180deg, #3a3357, #2f2b4d); }
+.picker-peque { background: var(--pergamino); }
 .picker-peque .picker-emoji { font-size: 3.1rem; }
 
 .picker-perfil .picker-emoji { font-size: 2.6rem; }
-.picker-perfil .picker-nombre { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.picker-perfil .picker-nombre { font-family: var(--display); font-weight: 600; font-size: 1.25rem; }
 
 .insignia {
   background: var(--carta);
@@ -1250,7 +1146,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   text-align: center;
 }
 .insignia .ins-emoji { font-size: 1.9rem; display: block; }
-.insignia .ins-nombre { font-family: var(--display); font-weight: 600; font-size: 0.82rem; margin-top: 4px; }
+.insignia .ins-nombre { display: block; font-weight: 600; font-size: 0.9rem; line-height: 1.2; margin-top: 6px; }
 .grid-insignias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
 /* ------------------------------------------------------------------
@@ -1274,15 +1170,13 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .sello-pendiente {
   /* Ni gris del todo ni a color: se ve QUÉ es y se ve que aún no está. */
-  filter: grayscale(0.75) brightness(0.7) contrast(0.9);
-  opacity: 0.75;
+  filter: grayscale(0.85) contrast(0.8);
+  opacity: 0.5;
 }
 
-/* El TEXTO de una insignia pendiente no se apaga. `--tinta-suave` sobre
-   `--carta` da 6,05:1, pero bajarlo al 72 % lo dejaba en 3,8:1 y AA pide
-   4,5:1 para texto normal. Y apagarlo no aportaba nada: quién la tiene y
-   quién no ya lo dicen el sello y la palabra «Aún no». Se atenúa la
-   imagen, no lo que hay que leer. */
+/* El TEXTO de una insignia pendiente no se apaga: quién la tiene y quién
+   no ya lo dicen el sello y la palabra «Aún no». Se atenúa la imagen, no
+   lo que hay que leer. */
 
 /* El fallback cuando la imagen no llega: marco de sello con la inicial.
    Un icono que no carga es un fallo de red, y no debe parecer una
@@ -1300,12 +1194,12 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .ins-estado {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   margin-top: 4px;
   color: var(--tinta-suave);
 }
-.ins-estado-si { color: var(--teal); }
+.ins-estado-si { color: var(--exito); }
 
 /* En la fila de poderes el sello va al lado del texto, no centrado. */
 .fila-poder .sello { margin: 0; flex: none; }
@@ -1329,9 +1223,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 .sello-ficha-nombre {
   display: block;
-  font-family: var(--display);
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   margin-top: 4px;
   /* Dos líneas caben; a la tercera se corta. Los nombres largos
      («Responsabilidad») no pueden estirar toda la fila. */
@@ -1341,23 +1234,22 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 /* ------------------------------------------------------------------
    El catálogo de sellos, plegable.
    ------------------------------------------------------------------ */
-.ver-catalogo { margin: 4px 0 16px; }
+.ver-catalogo { margin: 12px 0 16px; }
 .ver-catalogo > summary {
   cursor: pointer;
   padding: 12px 14px;
   background: var(--carta);
   border: 1px solid var(--filo-control);
   border-radius: var(--radio-s);
-  font-family: var(--display);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1rem;
   /* 44 px de alto mínimo: es un control, y en un móvil los controles se
      tocan con el pulgar. */
   min-height: 44px;
   display: flex;
   align-items: center;
 }
-.ver-catalogo > summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.ver-catalogo > summary:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 
 .colecciones-intro { margin: 12px 2px; font-size: 0.84rem; }
 
@@ -1375,10 +1267,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   min-height: 52px;
   color: inherit;
 }
-.bloque-nombre { display: block; font-family: var(--display); font-size: 0.95rem; }
-.bloque-significado { display: block; font-size: 0.74rem; margin-top: 2px; }
+.bloque-nombre { display: block; font-weight: 600; font-size: 1rem; }
+.bloque-significado { display: block; font-size: 0.75rem; margin-top: 2px; }
 .bloque-cuenta {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--tinta-suave);
   font-variant-numeric: tabular-nums;
   flex: none;
@@ -1394,8 +1286,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   margin-bottom: 8px;
 }
 .serie-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.serie-nombre { font-family: var(--display); font-size: 0.9rem; }
-.serie-cuenta { font-size: 0.74rem; font-variant-numeric: tabular-nums; flex: none; }
+.serie-nombre { font-weight: 600; font-size: 0.95rem; }
+.serie-cuenta { font-size: 0.75rem; font-variant-numeric: tabular-nums; flex: none; }
 .serie-significado { font-size: 0.75rem; margin: 2px 0 10px; }
 
 /* Las piezas de una serie. Se envuelven en vez de hacer scroll lateral:
@@ -1412,39 +1304,39 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .pieza { width: 74px; text-align: center; }
 .pieza-nombre {
   display: block;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   margin-top: 4px;
 }
 .pieza-cifra {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--tinta-suave);
   font-variant-numeric: tabular-nums;
 }
 .pieza-estado {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--tinta-suave);
   margin-top: 2px;
 }
 /* El siguiente escalón se distingue por un anillo, no solo por el brillo
    del sello: el estado no puede vivir únicamente en el color. */
 .pieza-siguiente .sello {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--azul);
   outline-offset: 2px;
   border-radius: 50%;
 }
 .pieza-siguiente .pieza-cifra {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--tinta-suave);
   font-variant-numeric: tabular-nums;
 }
-.pieza-estado { color: var(--teal); }
+.pieza-estado { color: var(--azul); }
 .pieza-conseguido .pieza-cifra {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--tinta-suave);
   font-variant-numeric: tabular-nums;
 }
@@ -1491,10 +1383,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   width: 100%;
   text-align: center;
 }
-.pieza-boton:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: var(--radio-s); }
+.pieza-boton:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: var(--radio-s); }
 
 /* Un secreto sin conseguir: se ve que ESTÁ, no cuál es. */
-.pieza-oculta .sello { filter: grayscale(1) brightness(0.35) contrast(0.6); opacity: 0.55; }
+.pieza-oculta .sello { filter: grayscale(1) brightness(0.45) contrast(0.5); opacity: 0.3; }
 .pieza-oculta .pieza-nombre { font-style: italic; color: var(--tinta-suave); }
 
 .detalle-fondo {
@@ -1545,7 +1437,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   line-height: 1;
   cursor: pointer;
 }
-.detalle-cerrar:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.detalle-cerrar:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 
 /* El sello crece desde pequeño: es la pieza que se acaba de tocar,
    llegando a su tamaño de verdad. Solo transform y opacity. */
@@ -1566,14 +1458,14 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .detalle-fecha { margin: 0 0 8px; font-size: 0.9rem; }
 .detalle-condicion { margin: 0; padding-left: 16px; font-size: 0.88rem; }
 .detalle-condicion li { margin-bottom: 4px; }
-.detalle-nota { font-size: 0.86rem; color: var(--oro-claro); margin-top: 8px; }
+.detalle-nota { font-size: 0.9rem; color: var(--talis); margin-top: 8px; }
 
-/* El lore va en otra voz: cursiva, filete dorado y aire alrededor. Se
+/* El lore va en otra voz: cursiva, filete de latón y aire alrededor. Se
    distingue de lo que es información sin necesidad de un rótulo. */
 .detalle-lore {
   margin: 24px 0 0;
   padding: 14px 16px;
-  border-left: 2px solid var(--oro-hondo);
+  border-left: 2px solid var(--laton);
   background: var(--carta);
   border-radius: 0 var(--radio-s) var(--radio-s) 0;
   font-family: var(--display);
@@ -1584,7 +1476,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 .detalle-implica { margin-bottom: 24px; }
-.detalle-poder { color: var(--oro-claro); font-weight: 700; margin-top: 8px; }
+.detalle-poder { color: var(--talis); font-weight: 600; margin-top: 8px; }
 .detalle-sin-economia { font-size: 0.84rem; margin-top: 8px; }
 
 @keyframes detalle-entra {
@@ -1614,21 +1506,20 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .lote-pieza { max-width: 96px; }
 .lote-nombre {
   display: block;
-  font-family: var(--display);
   font-weight: 600;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   margin-top: 6px;
 }
 .lote-resto { font-size: 0.82rem; margin-bottom: 4px; }
 
 .boton-peque {
   width: 100%;
-  border: 2px solid var(--filo-control);
+  border: 1px solid var(--filo-control);
   background: var(--carta);
   color: var(--tinta);
   border-radius: 20px;
   padding: 16px 12px;
-  font-family: var(--display);
+  font-family: var(--cuerpo);
   font-weight: 600;
   font-size: 1.05rem;
   display: flex;
@@ -1643,15 +1534,15 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 /* ==================================================================
    MODO PEQUE · 3 años
-   Rompe a propósito con el tablero nocturno: papel crema, colores
+   Rompe a propósito con la vitela del gremio: papel crema, colores
    saturados y piezas gordas de juguete. El objetivo no es que combine
    con el resto de la app, es que ella reconozca su sitio al encenderlo.
    ================================================================== */
 
 .kid {
   --kid-papel: #f9f4e7;
-  --kid-tinta: #2f2440;
-  --kid-borde: #2f2440;
+  --kid-tinta: var(--tinta);
+  --kid-borde: var(--tinta);
   --kid-sombra: #d9c4a1;
 
   /* El margen lateral es una variable porque la cabecera va a sangre y
@@ -1670,7 +1561,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   color: var(--kid-tinta);
   /* Orden del atajo: arriba · derecha · abajo · izquierda. */
   padding: 0 var(--kid-margen-der) calc(100px + var(--sab)) var(--kid-margen-izq);
-  /* Baloo 2, NO la serif del gremio. Al pasar --display a Fraunces esta
+  /* Baloo 2, NO la serif del gremio. Al pasar --display a una serif esta
      pantalla se habría quedado con una serif grabada, que es lo contrario
      de lo que necesita alguien de tres años. */
   font-family: var(--peque);
@@ -1698,6 +1589,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .kid-salida,
 .kid-celebracion {
   --display: var(--peque);
+  --cuerpo: var(--peque);
+  --cifras: var(--peque);
   font-family: var(--peque);
 }
 
@@ -1725,13 +1618,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  /* Cristal, pero muy poco translúcido a propósito: encima se dibuja el
-     reloj del iPhone en blanco, y aquí no se puede negociar el contraste
-     por un efecto. Se queda el brillo del borde y un desenfoque suave. */
-  background: linear-gradient(180deg, rgba(59, 47, 85, 0.94), rgba(47, 36, 64, 0.96));
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: var(--sombra-2), inset 0 1px 0 rgba(255, 246, 229, 0.22);
+  /* El mismo cobalto que el resto de la app, y opaco: encima se dibuja
+     el reloj del iPhone en blanco. */
+  background: var(--azul);
+  box-shadow: var(--sombra-2);
   color: #fff6e5;
   border-radius: 0 0 30px 30px;
   padding: calc(12px + var(--sat)) max(16px, var(--sal)) 16px max(16px, var(--sar));
@@ -1794,9 +1684,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 
-/* Las baldosas NO llevan cristal, y es deliberado. El material vive de
-   dejar ver lo de detrás, y aquí lo que hace falta es justo lo contrario:
-   una figura de color plano, con borde grueso y máximo contraste, que una
+/* Figuras de color plano, con borde grueso y máximo contraste, que una
    criatura de tres años reconozca de un vistazo desde medio metro. */
 .kid-boton {
   position: relative;
@@ -1921,7 +1809,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   font-family: var(--display);
   font-size: 2.4rem;
   font-weight: 700;
-  color: #2f2440;
+  color: var(--tinta);
   display: block;
 }
 
@@ -1972,18 +1860,18 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   padding: 8px 12px;
   min-height: 40px;
   border-radius: 999px;
-  border: 1.5px solid var(--linea);
-  background: var(--tablero-hondo);
+  border: 1px solid var(--linea);
+  background: var(--carta);
   color: var(--tinta-suave);
-  font-family: var(--display);
+  font-family: var(--cuerpo);
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: transform var(--t-rapido) var(--ease-salida), border-color var(--t-rapido) var(--ease-salida);
+  transition: transform var(--t-rapido) ease-out, border-color var(--t-rapido) ease-out;
 }
 
 .pastilla-habilidad:active { transform: scale(0.96); }
-.pastilla-habilidad.sel { background: var(--carta-alta); }
+.pastilla-habilidad.sel { border-color: var(--azul); background: var(--azul-suave); color: var(--azul-tinta); }
 
 /* Los siete días, como una tira de casillas.
    En una fila y no en siete filas: la condición de partida era que
@@ -1999,23 +1887,23 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  border-radius: 12px;
-  border: 1.5px solid var(--filo-control);
-  background: var(--tablero-hondo);
+  border-radius: var(--radio-s);
+  border: 1px solid var(--filo-control);
+  background: var(--carta);
   color: var(--tinta-suave);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-family: var(--cuerpo);
+  font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: transform var(--t-rapido) var(--ease-salida), border-color var(--t-rapido) var(--ease-salida);
+  transition: transform var(--t-rapido) ease-out, background var(--t-rapido) ease-out;
 }
 
 .dia-casilla:active { transform: scale(0.94); }
 
 .dia-casilla.sel {
-  background: var(--carta-alta);
-  border-color: var(--oro);
-  color: var(--tinta);
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
 }
 
 /* La misma tira, en tamaño de lectura dentro de la lista de misiones.
@@ -2024,23 +1912,19 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 .dia-punto {
   flex: none;
-  width: 18px;
-  line-height: 18px;
+  width: 20px;
+  line-height: 20px;
   text-align: center;
   border-radius: 6px;
-  border: 1px solid var(--linea);
+  background: var(--tablero-hondo);
   color: var(--tinta-suave);
-  font-family: var(--display);
-  font-size: 0.62rem;
-  font-weight: 700;
-  opacity: 0.55;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .dia-punto.sel {
-  background: var(--carta-alta);
-  border-color: var(--oro);
-  color: var(--tinta);
-  opacity: 1;
+  background: var(--azul);
+  color: #fff;
 }
 
 /* Programar mañana: cada diaria como una fila que se marca. La caja de
@@ -2055,19 +1939,19 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   padding: 8px 12px;
   margin-bottom: 6px;
   border-radius: var(--radio-s);
-  border: 1.5px solid var(--filo-control);
-  background: var(--tablero-hondo);
+  border: 1px solid var(--filo-control);
+  background: var(--carta);
   color: var(--tinta-suave);
   font-family: var(--cuerpo);
-  font-size: 0.95rem;
+  font-size: 1rem;
   text-align: left;
   cursor: pointer;
   transition: border-color var(--t-rapido) var(--ease-salida);
 }
 
 .plan-toggle.sel {
-  background: var(--carta-alta);
-  border-color: var(--oro);
+  background: var(--azul-suave);
+  border-color: var(--azul);
   color: var(--tinta);
 }
 
@@ -2086,7 +1970,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   color: var(--tinta-suave);
 }
 
-.plan-toggle.sel .plan-check { background: var(--teal); color: #052b26; }
+.plan-toggle.sel .plan-check { background: var(--azul); color: #fff; }
 
 .plan-pausadas { margin: 4px 0 8px; }
 .plan-pausadas summary {
@@ -2103,107 +1987,145 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 1.5px solid var(--linea);
-  background: var(--tablero-hondo);
-  font-size: 0.74rem;
-  font-weight: 700;
+  border: 1px solid var(--linea);
+  background: var(--carta);
+  font-size: 0.8rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 /* ---------------- barras de progreso por habilidad ---------------- */
 
-.fila-habilidad {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
+/* La tienda: una recompensa por fila en el móvil, dos desde 760 px. */
+.lista-premios { display: grid; gap: 12px; }
+.lista-premios .carta { margin-bottom: 0; }
+@media (min-width: 760px) {
+  .lista-premios { grid-template-columns: 1fr 1fr; }
 }
-.fila-habilidad + .fila-habilidad { border-top: 1px solid rgba(61, 66, 117, 0.5); }
 
-.hab-emoji { font-size: 1.5rem; width: 30px; text-align: center; flex: none; }
+/* Las ocho, en una tarjeta por filas en el móvil y cada una en la suya
+   cuando hay sitio para dos columnas. */
+.habilidades {
+  background: var(--carta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
+  padding: 4px 16px;
+  margin-bottom: 12px;
+}
 
-/* Los iconos grabados de la guía. Siempre sobre el índigo del tablero:
-   son line art dorado y sobre el papel crema de la peque desaparecen
-   (regla 4). Por eso esta clase no existe en el mundo .kid. */
+.fila-habilidad { padding: 12px 0; }
+.fila-habilidad + .fila-habilidad { border-top: 1px solid var(--linea); }
+
+.fila-habilidad-arriba { display: flex; align-items: center; gap: 10px; }
+.fila-habilidad-arriba strong { flex: 1; min-width: 0; font-weight: 600; font-size: 1.05rem; }
+.fila-habilidad .suave { margin: 2px 0 0; }
+
+@media (min-width: 760px) {
+  .habilidades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .fila-habilidad,
+  .fila-habilidad + .fila-habilidad {
+    padding: 16px;
+    background: var(--carta);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-1);
+  }
+}
+
+/* El icono de una habilidad, teñido de su color. Las piezas de la guía
+   son línea dorada y sobre blanco no se leen: aquí solo se usa su
+   SILUETA, como máscara, y el color lo pone `currentColor`. La máscara va
+   al 170 % porque el dibujo ocupa poco más de la mitad de su lienzo. */
 .hab-icono {
-  width: 30px;
-  height: 30px;
+  display: block;
   flex: none;
-  object-fit: contain;
+  width: 26px;
+  height: 26px;
+  background: currentColor;
+  -webkit-mask: var(--icono) center / 170% no-repeat;
+  mask: var(--icono) center / 170% no-repeat;
 }
 
 .barra-habilidad {
-  height: 9px;
+  height: 10px;
   border-radius: 999px;
-  background: var(--tablero-hondo);
-  border: 1px solid var(--linea);
+  background: var(--carta-alta);
   overflow: hidden;
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
-/* Teal → oro, y el degradado se mide sobre el CARRIL entero, no sobre lo
-   que llevas recorrido. La diferencia no es estética: con el degradado
-   ajustado al relleno, una habilidad al 4 % saldría dorada de punta a
-   punta y el color estaría diciendo «maestría» donde hay cuatro por
-   ciento. Con `cqw` el oro vive siempre al final del recorrido, así que
-   solo asoma cuando de verdad te acercas.
-
-   `container-type: inline-size` en el carril es lo que da sentido a
-   `100cqw`: el ancho del carril, no el del relleno ni el de la ventana. */
-.barra-habilidad { container-type: inline-size; }
-
+/* Las ocho en verdín, sin color por habilidad: que compartan escala es
+   lo que deja compararlas de un vistazo. */
 .barra-habilidad-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--teal), var(--oro));
-  background-size: 100cqw 100%;
-  background-repeat: no-repeat;
-  transition: width 0.7s var(--ease-salida);
+  background: var(--xp);
+  transition: width var(--t-medio) var(--ease-salida);
 }
 
 /* ---------------- elogio específico ---------------- */
 
 .titulo-elogio {
-  font-family: var(--display);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--oro-claro);
+  color: var(--tinta);
   margin: 4px 2px 8px;
 }
 
-.elogios { display: flex; flex-direction: column; gap: 8px; }
+.elogios { display: grid; gap: 8px; }
+@media (min-width: 760px) {
+  .elogios { grid-template-columns: 1fr 1fr; }
+}
 
 /* Cada sugerencia ES el botón de validar: un toque, y además dice algo. */
 .elogio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
   text-align: left;
-  border: 1.5px solid #3f6f52;
-  background: linear-gradient(180deg, rgba(110, 231, 160, 0.14), rgba(110, 231, 160, 0.06));
+  border: 1px solid var(--linea);
+  background: var(--tablero-hondo);
   color: var(--tinta);
-  border-radius: 14px;
-  padding: 12px 12px;
+  border-radius: var(--radio-s);
+  padding: 12px 14px;
   min-height: 44px;
   font-family: var(--cuerpo);
-  font-size: 0.94rem;
-  line-height: 1.35;
+  font-size: 1rem;
+  line-height: 1.4;
   cursor: pointer;
-  transition: transform var(--t-rapido) var(--ease-salida), background var(--t-rapido) var(--ease-salida);
+  transition: transform var(--t-rapido) ease-out, background var(--t-rapido) ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 
-.elogio:active { transform: scale(0.985); background: rgba(110, 231, 160, 0.22); }
+.elogio:active { transform: scale(0.985); background: var(--exito-fondo); }
+@media (hover: hover) {
+  .elogio:hover:not(:disabled) { background: var(--azul-suave); }
+}
+
+.elogio-accion { display: inline-flex; align-items: center; gap: 6px; color: var(--azul); font-size: 0.9rem; font-weight: 600; }
 .elogio:disabled { opacity: 0.5; cursor: default; }
 
 .elogio-propio {
-  display: inline-flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   gap: 8px;
   border-style: dashed;
-  border-color: var(--linea);
-  background: transparent;
+  border-color: var(--filo-control);
+  background: var(--carta);
   color: var(--tinta-suave);
-  font-family: var(--display);
   font-weight: 600;
 }
 
@@ -2211,7 +2133,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin: 8px 0 0;
   padding: 8px 12px;
   border-left: 3px solid var(--exito);
-  background: rgba(110, 231, 160, 0.08);
+  background: var(--tablero-hondo);
   border-radius: 0 10px 10px 0;
   font-size: 0.92rem;
   font-style: italic;
@@ -2224,10 +2146,8 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: block;
   margin: 6px auto 0;
   font-family: var(--cuerpo);
-  font-size: 0.9rem;
-  color: var(--oro-claro);
-  letter-spacing: 0.01em;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  font-size: 1rem;
+  color: var(--tinta-suave);
 }
 
 .celebracion-elogio {
@@ -2239,7 +2159,6 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   font-style: italic;
   line-height: 1.35;
   color: var(--tinta);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 /* ---------------- referencias ---------------- */
@@ -2250,9 +2169,9 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: var(--carta-alta);
-  border: 1px solid var(--linea);
-  font-family: var(--display);
+  background: var(--azul-suave);
+  color: var(--azul-tinta);
+  font-family: var(--cifras);
   font-weight: 700;
   font-size: 0.82rem;
   flex: none;
@@ -2265,7 +2184,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin: 8px 0 0;
 }
 
-.referencia a.chip { text-decoration: none; color: var(--oro-claro); border-color: #6b5a24; }
+.referencia a.chip { text-decoration: none; color: var(--azul); }
 
 /* ---------------- tutorial ---------------- */
 
@@ -2281,7 +2200,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   transition: width var(--t-medio) var(--ease-salida), background var(--t-medio) var(--ease-salida);
 }
 .punto.hecho { background: var(--tinta-suave); }
-.punto.activo { width: 22px; background: var(--teal); }
+.punto.activo { width: 22px; background: var(--azul); }
 
 .tutorial-cuerpo {
   flex: 1;
@@ -2307,7 +2226,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   position: sticky;
   bottom: calc(12px + var(--sab));
   padding-top: 14px;
-  background: linear-gradient(180deg, rgba(30, 33, 64, 0), var(--tablero) 40%);
+  background: linear-gradient(180deg, rgba(248, 249, 255, 0), var(--tablero) 40%);
 }
 
 @media (min-width: 760px) {
@@ -2509,7 +2428,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 .kid-meta.lograda {
   border-color: var(--exito);
-  background: rgba(159, 227, 216, 0.18);
+  background: rgba(197, 255, 202, 0.55);
 }
 
 .kid-meta-emoji { font-size: 2.4rem; line-height: 1; }
@@ -2748,7 +2667,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: rgba(47, 36, 64, 0.82);
+  background: rgba(0, 20, 83, 0.82);
   animation: kid-fiesta-entra 0.35s ease-out;
 }
 
@@ -2799,7 +2718,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   font-family: var(--display);
   font-size: 1.9rem;
   font-weight: 600;
-  color: #2f2440;
+  color: var(--tinta);
 }
 
 .kid-fiesta-estrellas { display: flex; gap: 8px; font-size: 1.9rem; color: #f6b93b; }
@@ -2827,8 +2746,8 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin: 0 4px 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(246, 185, 59, 0.14);
-  border: 1px solid rgba(246, 185, 59, 0.4);
+  background: var(--talis-fondo);
+  border: 1px solid var(--laton);
   color: var(--tinta);
   font-size: 0.9rem;
   line-height: 1.45;
@@ -2837,24 +2756,23 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 /* No validar, con motivo. Rojo pero contenido: es una corrección, no una
    alarma del sistema, y la misión sigue disponible ahí abajo. */
 .carta-correccion {
-  border-color: rgba(255, 107, 107, 0.55);
-  background: rgba(255, 107, 107, 0.07);
+  border-color: var(--peligro);
+  background: #fff6f5;
 }
 
 .texto-correccion {
   margin: 4px 0 0;
-  color: #e06060;
+  color: var(--peligro-tinta);
   font-size: 0.94rem;
   line-height: 1.4;
 }
 
-/* Modo limpieza. La operación se distingue con el teal de «destacar»,
-   nunca con oro: el oro es de lo ya reconocido (XP, Talis, insignias),
-   y una tarea por hacer todavía no ha ganado nada. Tinte sutil, sin
-   borde grueso de un solo lado. */
+/* Modo limpieza. La operación se distingue con un tinte de cobalto,
+   nunca con latón: ese es el de lo cumplido, y una tarea por hacer
+   todavía no lo está. Tinte sutil, sin borde grueso de un solo lado. */
 .carta-operacion {
-  border-color: rgba(79, 196, 181, 0.35);
-  background: rgba(79, 196, 181, 0.05);
+  border-color: var(--azul-vivo);
+  background: var(--azul-suave);
 }
 
 /* Elegir formato o campaña en el modal: la carta entera es el botón,
@@ -2871,37 +2789,39 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
 
 .carta-eleccion:active { transform: scale(0.99); }
 
-/* El reloj de una tarea de la operación. Teal mientras corre —es
-   progreso, no reconocimiento— y sin animación ninguna: el número que
+/* El reloj de una tarea de la operación. En verdín mientras corre —es
+   progreso— y sin animación ninguna: el número que
    cambia cada segundo ya es todo el movimiento que hace falta. */
 .chip-reloj {
   justify-content: center;
-  color: var(--teal);
-  border-color: rgba(79, 196, 181, 0.4);
+  background: var(--carta);
+  color: var(--xp);
+  font-family: var(--cifras);
   font-variant-numeric: tabular-nums;
 }
 
 .chip-reloj.agotado {
-  color: var(--oro-claro);
-  border-color: #6b5a24;
+  background: var(--talis-fondo);
+  color: var(--talis-tinta);
+  font-family: var(--cuerpo);
 }
 
 /* Una fila del reparto: tarea + quién la hace. El select no crece para
    que el título sea quien manda en el ancho. */
 .fila-reparto {
   padding: 8px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--linea);
 }
 
 /* El editor de una tarea, desplegado bajo su fila. Un panel hundido en
-   teal suave: es la misma familia visual que la operación, y hundido
+   azul pálido: es la misma familia visual que la operación, y hundido
    —no una carta encima— para que se lea como «esta fila, abierta». */
 .editor-tarea {
   margin: 0 0 10px;
   padding: 12px;
   border-radius: 14px;
-  border: 1px solid rgba(79, 196, 181, 0.25);
-  background: rgba(79, 196, 181, 0.05);
+  border: 1px solid var(--linea);
+  background: var(--tablero-hondo);
 }
 
 .fila-reparto select {
@@ -2915,8 +2835,8 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin-top: 10px;
   padding: 12px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 107, 107, 0.35);
-  background: rgba(255, 107, 107, 0.06);
+  border: 1px solid var(--peligro);
+  background: #fff6f5;
 }
 
 .titulo-correccion {
@@ -2933,8 +2853,8 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   margin-bottom: 6px;
   padding: 12px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 107, 107, 0.45);
-  background: rgba(255, 107, 107, 0.09);
+  border: 1px solid var(--linea);
+  background: var(--carta);
   color: var(--tinta);
   font-size: 0.94rem;
   line-height: 1.4;
@@ -2981,7 +2901,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   padding: 14px;
   border-radius: 16px;
   border: 1px solid var(--linea);
-  background: rgba(246, 185, 59, 0.07);
+  background: var(--talis-fondo);
 }
 
 /* Poderes de insignia. Misma fila que las habilidades —mismo ritmo
@@ -2993,27 +2913,17 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   gap: 12px;
   padding: 10px 0;
 }
-.fila-poder + .fila-poder { border-top: 1px solid rgba(61, 66, 117, 0.5); }
-
-/* El sello del gremio: rango y XP de por vida, encima de la meta. */
-.sello-gremio {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.sello-gremio .sello-emoji { font-size: 1.4rem; flex: none; }
-.sello-gremio .sello-nombre { font-family: var(--display); font-weight: 700; font-size: 0.95rem; }
+.fila-poder + .fila-poder { border-top: 1px solid var(--linea); }
 
 /* Una insignia con poder se distingue de una decorativa sin gritar: un
    punto, no un marco. Con marco, la parrilla se convierte en dos
    parrillas y deja de leerse de un vistazo. */
 .insignia .ins-poder {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   margin-top: 4px;
-  color: var(--oro-claro);
+  color: var(--talis);
 }
 
 /* Cuadro de mando (panel parental).
@@ -3025,8 +2935,7 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   height: 12px;
   border-radius: 999px;
   overflow: hidden;
-  background: var(--tablero-hondo);
-  border: 1px solid var(--linea);
+  background: var(--carta-alta);
 }
 .barra-reparto span { display: block; min-width: 3px; }
 
@@ -3060,15 +2969,14 @@ code { background: var(--tablero-hondo); padding: 2px 6px; border-radius: 6px; f
   padding: 8px 4px;
   border-radius: var(--radio-s);
   background: var(--tablero-hondo);
-  border: 1px solid var(--linea);
   text-align: center;
 }
-.cifra strong { font-family: var(--display); font-size: 1.2rem; line-height: 1.1; }
-.cifra-pie { font-size: 0.72rem; color: var(--tinta-suave); }
-.cifra-detalle { font-size: 0.68rem; color: var(--tinta-suave); opacity: 0.75; }
+.cifra strong { font-family: var(--cifras); font-size: 1.15rem; line-height: 1.2; }
+.cifra-pie { font-size: 0.75rem; color: var(--tinta-suave); }
+.cifra-detalle { font-size: 0.75rem; color: var(--tinta-suave); }
 
 /* «Mi ficha» de la peque. Vive en la hoja de papel crema del modo peque,
-   no en el tablero nocturno: es su pantalla, no una versión reducida de
+   no en la vitela del gremio: es su pantalla, no una versión reducida de
    la del panel. */
 .kid-ficha-cuerpo { max-width: 560px; margin: 0 auto; }
 
@@ -3182,14 +3090,14 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 /* Camino de la racha. Vertical y no horizontal: en 360 px el horizontal
    obliga a desplazar de lado para ver el final, o a encoger los hitos
    hasta que dejan de leerse. */
-.racha-numero { font-family: var(--display); font-size: 1.6rem; font-weight: 700; }
-.racha-numero em { font-style: normal; font-size: 0.95rem; font-weight: 600; opacity: 0.7; }
+.racha-numero { font-family: var(--cifras); font-size: 1.5rem; font-weight: 700; }
+.racha-numero em { font-family: var(--cuerpo); font-style: normal; font-size: 1rem; font-weight: 600; color: var(--tinta-suave); }
 
 .racha-aviso {
   margin: 0;
   font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--oro-claro);
+  font-size: 0.95rem;
+  color: var(--talis);
 }
 
 .camino { list-style: none; margin: 14px 0 0; padding: 0; position: relative; }
@@ -3224,23 +3132,22 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   border: 2px solid var(--linea);
   z-index: 1;
 }
-.hito.logrado .hito-marca { background: var(--exito); border-color: var(--exito); color: #063a33; font-weight: 600; }
-.hito.siguiente .hito-marca { border-color: var(--oro); box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.18); }
+.hito.logrado .hito-marca { background: var(--exito); border-color: var(--exito); color: #fff; font-weight: 600; }
+.hito.siguiente .hito-marca { border-color: var(--azul); box-shadow: 0 0 0 4px var(--azul-suave); }
 /* Los lejanos se atenúan pero NO se esconden: ver que después de los cien
    días no hay nada más también es información. */
-.hito.lejos { opacity: 0.45; }
+.hito.lejos { opacity: 0.75; }
 
 .barra-hito {
   height: 7px;
   border-radius: 999px;
-  background: var(--tablero-hondo);
-  border: 1px solid var(--linea);
+  background: var(--carta-alta);
   overflow: hidden;
   margin-top: 6px;
 }
-.barra-hito div { height: 100%; background: linear-gradient(90deg, var(--oro), var(--oro-claro)); }
+.barra-hito div { height: 100%; border-radius: 999px; background: var(--xp); }
 
-.carta-hito { display: flex; align-items: center; gap: 14px; border-color: var(--oro); }
+.carta-hito { display: flex; align-items: center; gap: 14px; border-color: var(--laton); background: var(--talis-fondo); }
 .hito-emoji-grande { font-size: 2.4rem; }
 
 /* ==================================================================
@@ -3253,21 +3160,23 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 /* El hueco del pie fijo. 120 px = el alto del botón (48) más su relleno
    (24) más aire: con 96 el pie tapaba la última línea del «Por qué», que
    es justo lo que hay que leer antes de contestar. */
-.setup { padding-bottom: 120px; }
+/* Los pasos son formularios cortos: a 960 px, un campo de una palabra
+   ocuparía toda la pantalla. */
+.app.setup { max-width: 672px; padding-bottom: 120px; }
 
 .setup-progreso { margin: 4px 0 16px; }
 
 .setup-barra {
   height: 6px;
   border-radius: 999px;
-  background: var(--carta);
+  background: var(--carta-alta);
   overflow: hidden;
 }
 .setup-barra span {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--oro), var(--oro-claro));
+  background: var(--azul);
   /* Se anima el ancho y no una transformación a propósito: la barra mide
      6 px de alto, no hay reflujo que pagar y un `scaleX` deformaría el
      redondeo de la punta. */
@@ -3290,13 +3199,13 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: var(--radio-s);
-  background: rgba(245, 184, 65, 0.08);
-  border: 1px solid rgba(245, 184, 65, 0.24);
+  background: var(--tablero-hondo);
+  border: 1px solid var(--linea);
   color: var(--tinta-suave);
   font-size: 0.87rem;
   line-height: 1.5;
 }
-.setup-porque strong { color: var(--oro-claro); }
+.setup-porque strong { color: var(--tinta); }
 
 .setup-opciones { display: grid; gap: 10px; }
 
@@ -3309,7 +3218,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   padding: 12px 14px;
   text-align: left;
   border-radius: var(--radio);
-  border: 1.5px solid var(--filo-control);
+  border: 1px solid var(--filo-control);
   background: var(--carta);
   color: var(--tinta);
   font-family: var(--cuerpo);
@@ -3319,8 +3228,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 }
 .setup-opcion:disabled { opacity: 0.45; cursor: default; }
 .setup-opcion.sel {
-  border-color: var(--oro);
-  background: linear-gradient(180deg, rgba(245, 184, 65, 0.16), rgba(245, 184, 65, 0.06));
+  border-color: var(--azul);
+  background: var(--azul-suave);
 }
 .setup-opcion strong { display: block; font-size: 1rem; }
 .setup-opcion em {
@@ -3331,13 +3240,14 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   margin-top: 2px;
 }
 .setup-emoji { font-size: 1.6rem; line-height: 1; }
-.setup-tic { color: var(--oro-claro); font-weight: 600; font-size: 1.1rem; }
+.setup-tic { color: var(--azul); font-weight: 600; font-size: 1.1rem; }
 .setup-sello {
-  font-size: 0.72rem;
-  color: var(--oro-claro);
-  border: 1px solid rgba(245, 184, 65, 0.4);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--talis-tinta);
+  background: var(--talis-fondo);
   border-radius: 999px;
-  padding: 4px 8px;
+  padding: 4px 10px;
 }
 
 .setup-cifras {
@@ -3349,19 +3259,19 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .setup-cifras .carta { padding: 12px 6px; text-align: center; }
 .setup-cifras strong {
   display: block;
-  font-family: var(--display);
-  font-size: 1.5rem;
-  color: var(--oro-claro);
+  font-family: var(--cifras);
+  font-size: 1.4rem;
+  color: var(--azul);
 }
-.setup-cifras span { font-size: 0.73rem; color: var(--tinta-suave); }
+.setup-cifras span { font-size: 0.75rem; color: var(--tinta-suave); }
 
-.setup-lista { list-style: none; margin-top: 8px; }
+.setup-lista { list-style: none; margin: 8px 0 0; padding: 0; }
 .setup-lista li {
   display: flex;
   justify-content: space-between;
   gap: 10px;
   padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--linea);
   font-size: 0.9rem;
 }
 .setup-lista li:last-child { border-bottom: 0; }
@@ -3381,8 +3291,9 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   left: 0; right: 0; bottom: 0;
   display: flex;
   gap: 10px;
-  padding: 12px 16px calc(12px + var(--sab));
-  background: linear-gradient(180deg, rgba(30, 33, 64, 0), var(--tablero) 38%);
+  /* El botón, al ancho de la columna y no al de la pantalla. */
+  padding: 12px max(16px, calc(50% - 320px)) calc(12px + var(--sab));
+  background: linear-gradient(180deg, rgba(248, 249, 255, 0), var(--tablero) 38%);
 }
 .setup-pie .btn { min-height: 48px; }
 
@@ -3412,9 +3323,9 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .selector-emoji-grupo + .selector-emoji-grupo { margin-top: 14px; }
 
 .selector-emoji-titulo {
-  font-family: var(--display);
-  font-size: 0.9rem;
-  color: var(--oro);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tinta);
   margin-bottom: 6px;
 }
 .selector-emoji-titulo em {
@@ -3456,8 +3367,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   border: 1px solid var(--linea);
   border-radius: 14px;
   color: var(--tinta);
-  font-family: var(--display);
-  font-size: 1rem;
+  font-family: var(--cuerpo);
+  font-size: 1.05rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -3466,14 +3377,16 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   transition: border-color 0.18s ease, background 0.18s ease;
 }
 .grupo-cabecera:hover,
-.grupo-cabecera:focus-visible { border-color: var(--teal); }
+.grupo-cabecera:focus-visible { border-color: var(--azul); }
 .grupo-titulo { flex: 1; }
 .grupo-cuenta {
   min-width: 26px;
   padding: 2px 8px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--tinta-suave);
+  background: var(--carta-alta);
+  color: var(--tinta);
+  font-family: var(--cifras);
+  font-weight: 400;
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -3511,14 +3424,13 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 /* ---------------- recordatorio de avisos sin activar ----------------
    Arriba del panel parental. Llama la atención sin gritar: no es un
-   error, es algo que falta por hacer. Por eso la franja es de oro —el
-   color con el que esta app llama la atención— y no de peligro, que aquí
-   ya significa «esto se ha roto» y saldría alarmista. */
+   error, es algo que falta por hacer. Por eso va en cobalto y no en rojo,
+   que aquí ya significa «esto se ha roto» y saldría alarmista. */
 
 .aviso-panel {
   background: var(--carta);
   border: 1px solid var(--linea);
-  border-left: 4px solid var(--oro);
+  border-left: 4px solid var(--azul);
   border-radius: var(--radio);
   padding: 14px 16px;
   margin: 0 4px 14px;
@@ -3544,8 +3456,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   align-items: flex-start;
   padding: 12px 14px;
   margin-bottom: 8px;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-s);
 }
 
@@ -3556,9 +3468,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--tablero-hondo);
-  border: 1px solid var(--oro);
-  color: var(--oro-claro);
+  background: var(--talis-fondo);
+  color: var(--talis-tinta);
   font-family: var(--display);
   font-weight: 600;
   font-size: 0.95rem;
@@ -3567,9 +3478,9 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 /* Cerrado: apagado, pero legible. Bajar más el contraste dejaría el
    «te faltan 450 Talis» ilegible, y ese texto es justo el que hace que
    la pieza se busque. */
-.fragmento.cerrado { opacity: 0.55; }
+.fragmento.cerrado { opacity: 0.75; }
 .fragmento.cerrado .frag-romano {
-  border-color: var(--linea);
+  background: var(--carta-alta);
   color: var(--tinta-suave);
   font-size: 0.85rem;
 }
@@ -3584,11 +3495,10 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .frag-nuevo {
   flex: none;
-  background: var(--oro);
-  color: #2a1f05;
-  font-family: var(--display);
+  background: var(--talis);
+  color: #fff;
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -3696,17 +3606,15 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 /* La fila de «dar las gracias» de la peque. Caras grandes y redondas, del
    mismo tamaño táctil que sus baldosas, con una estrella de otro color
    que la suya encima: la suya se gana, esta se regala. */
-.kid-gracias { margin: 4px 14px 10px; }
+.kid-gracias { margin: 18px 14px 10px; }
 .kid-gracias-rotulo {
   margin: 0 0 8px;
   font-size: 0.9rem;
   font-weight: 700;
   color: #6b5943;
 }
-/* El editor del retrato dentro de la ficha de la peque. El editor está
-   pensado para el tablero oscuro: aquí sus muestras necesitan borde
-   propio para no perderse sobre el pergamino, y las pastillas contraste
-   de texto. Los mandos son los mismos; solo cambia el mundo. */
+/* El editor del retrato dentro de la ficha de la peque. Los mandos son
+   los mismos que los del gremio; solo cambia el mundo. */
 .kid-retrato { margin-bottom: 16px; }
 /* Su espejo: la figura centrada y grande, que es lo que mira mientras
    toca. Sin ella los colores serían botones sueltos sin consecuencia. */
@@ -3752,8 +3660,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   font-size: 1.05rem;
 }
 
-/* El retrato de la semana. Va en el cuerpo grande y en oro suave: es una
-   frase sobre ti, no un dato más de la pantalla. */
+/* El retrato de la semana: una frase sobre ti, no un dato más. */
 .retrato {
   margin: 0 4px 10px;
   font-size: 0.95rem;
@@ -3766,8 +3673,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .chip-espontaneo {
   margin-top: 8px;
   display: inline-block;
-  background: rgba(110, 231, 160, 0.16);
-  border-color: rgba(110, 231, 160, 0.4);
+  background: var(--exito-fondo);
+  color: var(--exito-tinta);
 }
 
 /* Secciones plegables de Progreso. Misma cabecera que «Ver el catálogo de
@@ -3780,9 +3687,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   background: var(--carta);
   border: 1px solid var(--filo-control);
   border-radius: var(--radio-s);
-  font-family: var(--display);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1rem;
   /* 44 px de alto: es un control y se toca con el pulgar. */
   min-height: 44px;
   display: flex;
@@ -3791,7 +3697,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 }
 .plegable > summary::-webkit-details-marker { display: none; }
 .plegable > summary::marker { content: ''; }
-.plegable > summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.plegable > summary:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 .plegable[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .plegable-pista {
   display: block;
@@ -3819,14 +3725,14 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
      · UNA cifra manda. Un arco grande arriba y todo lo demás a media
        voz: si tres bloques piden la misma atención, no la pide ninguno.
-     · La cifra va con palabra. El titular en Fraunces debajo del arco
+     · La cifra va con palabra. El titular en Newsreader debajo del arco
        es lo que convierte «3/5» en «Más de la mitad».
-     · Tres relojes colgando del arco, en pastillas con filo, como los
+     · Tres relojes debajo del arco, en pastillas con filo, como los
        sub-scores de Opal.
 
    Y la regla de la casa, que manda sobre la referencia: el arco va en
-   TEAL mientras el día corre y solo pasa a ORO cuando se cierra. El
-   dorado no decora, reconoce.
+   VERDÍN mientras el día corre y solo pasa a LATÓN cuando se cierra,
+   que es el color de lo cumplido.
    ================================================================== */
 
 /* Texto solo para lectores de pantalla. Las barras de la semana llevan
@@ -3886,20 +3792,20 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   padding-top: 4px;
 }
 
-/* La racha, en pastilla. Teal y no oro: una racha viva es progreso en
+/* La racha, en pastilla. En verdín: una racha viva es progreso en
    marcha, no un logro cobrado —los hitos, esos sí, pagan en Talis—. */
 .chip-racha {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: rgba(79, 196, 181, 0.14);
-  border: 1px solid rgba(79, 196, 181, 0.34);
-  color: var(--menta);
-  font-family: var(--display);
+  background: var(--xp-fondo);
+  color: var(--xp-tinta);
+  font-family: var(--cifras);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
 }
 
 /* En riesgo NO cambia de color, y menos a rojo o a gris: la racha sigue
@@ -3907,17 +3813,19 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
    castigar por adelantado —lo que el aviso de `rachas.js` evita decir
    con palabras—. Lo que hace es MOVERSE, con la misma llama inquieta del
    camino de la racha. La regla está en su bloque, más arriba. */
-.chip-racha.inquieta {
-  border-color: rgba(79, 196, 181, 0.5);
-}
+.chip-racha.inquieta { border-color: var(--xp); }
 
 /* ---------------- el bloque del día ---------------- */
 
 .panorama-dia {
   position: relative;
-  margin: 4px 0 14px;
-  padding: 6px 14px 16px;
+  margin: 12px 0;
+  padding: 20px 16px;
   text-align: center;
+  background: var(--carta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
 }
 
 .arco {
@@ -3940,7 +3848,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   stroke-linecap: round;
 }
 
-.arco-carril { stroke: rgba(154, 154, 192, 0.22); }
+.arco-carril { stroke: var(--carta-alta); }
 
 .arco-trazo {
   /* `pathLength="100"` en el SVG deja escribir el guion en por ciento
@@ -3951,9 +3859,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .arco-tope {
   fill: var(--tinta-suave);
-  font-family: var(--cuerpo);
+  font-family: var(--cifras);
   font-size: 9px;
-  opacity: 0.75;
 }
 
 .arco-tope-fin { text-anchor: end; }
@@ -3974,25 +3881,20 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 }
 
 .arco-cifra {
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-weight: 700;
-  font-size: 2.6rem;
+  font-size: 2.5rem;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
 .arco-rotulo {
-  font-size: 0.66rem;
+  font-size: 0.8rem;
   color: var(--tinta-suave);
 }
 
-.arco-cerrado .arco-cifra {
-  background: var(--oro-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.arco-cerrado .arco-cifra { color: var(--talis); }
 
 .panorama-titular {
   font-family: var(--display);
@@ -4013,29 +3915,12 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 /* ---------------- los tres relojes ---------------- */
 
-/* Cuelgan del arco con una horquilla, como los sub-scores de Opal. La
-   línea la dibuja el ::before del contenedor y las patas cada pastilla:
-   así la horquilla se adapta sola al ancho que haya. */
 .relojes {
   position: relative;
   display: flex;
   justify-content: center;
   gap: 8px;
   margin-top: 24px;
-}
-
-.relojes::before {
-  content: '';
-  position: absolute;
-  top: -11px;
-  left: 18%;
-  right: 18%;
-  height: 11px;
-  border-top: 1px solid var(--linea);
-  border-left: 1px solid var(--linea);
-  border-right: 1px solid var(--linea);
-  border-radius: 8px 8px 0 0;
-  pointer-events: none;
 }
 
 .reloj {
@@ -4048,29 +3933,20 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   gap: 1px;
   padding: 8px 6px 8px;
   border-radius: 999px;
-  border: 1px solid var(--cristal-filo);
-  background: var(--cristal-fondo);
+  border: 1px solid var(--linea);
+  background: var(--carta);
   color: var(--tinta);
   cursor: pointer;
   transition: transform var(--t-rapido) var(--ease-salida), border-color var(--t-rapido) linear;
 }
 
 .reloj:active { transform: scale(0.97); }
-.reloj:hover { border-color: rgba(79, 196, 181, 0.4); }
-
-/* La pata que une cada pastilla con la horquilla de arriba. */
-.reloj::before {
-  content: '';
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 1px;
-  height: 11px;
-  background: var(--linea);
+@media (hover: hover) {
+  .reloj:hover { background: var(--azul-suave); border-color: var(--azul); }
 }
 
 .reloj-cifra {
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.1;
@@ -4078,7 +3954,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 }
 
 .reloj-nombre {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   color: var(--tinta-suave);
 }
 
@@ -4108,7 +3984,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   width: 100%;
   height: 56px;
   border-radius: 7px;
-  background: rgba(154, 154, 192, 0.12);
+  background: var(--carta-alta);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -4117,24 +3993,24 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .barra-valor {
   width: 100%;
   border-radius: 7px;
-  background: linear-gradient(180deg, var(--menta), var(--teal));
+  background: var(--xp);
   transition: height 700ms var(--ease-salida);
 }
 
 .barra-letra {
-  font-family: var(--display);
-  font-size: 0.72rem;
+  font-weight: 600;
+  font-size: 0.8rem;
   color: var(--tinta-suave);
 }
 
 /* Hoy se marca con el filo, no con otro color: el color de la barra ya
    dice cuánto, y dos códigos de color en siete barras se leen mal. */
 .barra-dia.es-hoy .barra-carril {
-  box-shadow: inset 0 0 0 1px rgba(79, 196, 181, 0.55);
+  box-shadow: inset 0 0 0 2px var(--azul);
 }
 
 .barra-dia.es-hoy .barra-letra {
-  color: var(--menta);
+  color: var(--azul);
   font-weight: 700;
 }
 
@@ -4143,7 +4019,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 .barra-dia.es-futuro .barra-carril {
   background: repeating-linear-gradient(
     -45deg,
-    rgba(154, 154, 192, 0.1) 0 4px,
+    var(--carta-alta) 0 4px,
     transparent 4px 8px
   );
 }
@@ -4174,10 +4050,9 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
      sin esto la tira desbordaba el documento a 692 px de ancho. */
   position: relative;
   flex: 0 0 auto;
-  /* 76 px es el ancho de «Responsabilidad» a 0,6 rem, que es el rótulo
-     más largo de las ocho. Con 58 px se recortaba a «esponsabilidad»,
-     que además de feo se lee mal a la primera. */
-  width: 76px;
+  /* El ancho lo manda «Responsabilidad», el rótulo más largo de las
+     ocho: más estrecha, se recorta y se lee mal a la primera. */
+  width: 88px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4204,20 +4079,20 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(var(--teal) var(--hab-pct, 0%), rgba(154, 154, 192, 0.16) 0);
+  background: conic-gradient(var(--xp) var(--hab-pct, 0%), var(--carta-alta) 0);
   -webkit-mask: radial-gradient(circle, transparent 0 17px, #000 17.5px);
   mask: radial-gradient(circle, transparent 0 17px, #000 17.5px);
 }
 
 .ficha-hab-icono {
+  /* Encima del anillo, que es un pseudoelemento posicionado. */
   position: relative;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
+  width: 22px;
+  height: 22px;
 }
 
 .ficha-hab-xp {
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-weight: 700;
   font-size: 0.86rem;
   line-height: 1;
@@ -4225,7 +4100,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 }
 
 .ficha-hab-nombre {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--tinta-suave);
   text-align: center;
   line-height: 1.15;
@@ -4237,10 +4112,10 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .leyenda-aro {
   margin: 0 0 8px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
-.ficha-hab.apagada { opacity: 0.45; }
+.ficha-hab.apagada { opacity: 0.82; }
 
 .panorama-pie {
   margin: 10px 4px 0;
@@ -4265,19 +4140,18 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   text-overflow: ellipsis;
 }
 
-/* En el móvil se aprieta la geometría de la barra, nunca la letra: 12 px
-   es el suelo del texto de interfaz y por debajo deja de leerse con el
-   teléfono en la mano. El corte es a 480 px y no a 400: «Progreso» en
-   Fraunces mide 52 px en Chromium y algo más en Safari, y a 393 pt de
-   pantalla eso deja tres píxeles de margen. Se ensancha la barra y se
-   cierran los huecos hasta dejar unos ocho. */
+/* Cinco secciones en la barra de abajo de un teléfono en la mano: se
+   cierran los huecos para que «Progreso» quepa sin recortarse. El corte es
+   a 480 px y no a 400 porque Safari mide la letra algo más ancha. */
 @media (max-width: 480px) {
-  .tabbar {
-    width: min(536px, calc(100vw - 16px - var(--sal) - var(--sar)));
-    gap: 2px;
-    padding: 8px 4px;
-  }
-  .tab { padding-left: 0; padding-right: 0; letter-spacing: -0.02em; }
+  .tabbar { gap: 2px; padding-left: max(4px, var(--sal)); padding-right: max(4px, var(--sar)); }
+  .tab { padding-left: 0; padding-right: 0; }
+}
+
+/* Con mascota el panel tiene siete, y «Mascotas» es la palabra más larga. */
+@media (max-width: 400px) {
+  .tabbar { gap: 0; padding-left: max(2px, var(--sal)); padding-right: max(2px, var(--sar)); }
+  .tab { font-size: 0.75rem; }
 }
 
 /* Sin movimiento: el arco y las barras aparecen ya en su sitio. */
@@ -4289,10 +4163,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 /* ==================================================================
    TALIS A MANO · el aviso de lo que no vino de una misión
    ------------------------------------------------------------------
-   Aquí el oro SÍ manda, y es el único sitio de esta tanda donde lo
-   hace: unos Talis a mano son reconocimiento puro —alguien se salió
-   del catálogo porque la vida no cabía dentro— y el dorado es
-   exactamente eso en esta hoja.
+   Unos Talis a mano son reconocimiento puro: alguien se salió del
+   catálogo porque la vida no cabía dentro.
 
    El motivo va en grande y la cifra debajo. Al revés, esto sería una
    nómina; así es lo que alguien se paró a escribir.
@@ -4309,11 +4181,11 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
 
 .talis-mano-cifra {
   margin: 6px 0 16px;
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-weight: 700;
-  font-size: 2.2rem;
+  font-size: 2rem;
   line-height: 1.1;
-  color: var(--oro-claro);
+  color: var(--talis);
 }
 
 .talis-mano-lista {
@@ -4337,12 +4209,6 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   font-size: 0.8rem;
 }
 
-/* La ficha del importe grande lleva su propia sombra: sobre el cristal
-   del diálogo, el oro plano se quedaba corto de presencia. */
-.talis-mano-cifra .ficha-linea {
-  filter: drop-shadow(0 4px 12px rgba(242, 179, 61, 0.35));
-}
-
 /* ------------------------------------------------------------------
    Selector de gremio (6.2). Solo aparece con más de uno, así que la
    pantalla de una familia con un solo gremio es exactamente la de
@@ -4364,27 +4230,23 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   align-items: center;
   gap: 2px;
   padding: 6px 14px;
-  border: 1px solid var(--borde, #d8d2c4);
+  border: 1px solid var(--filo-control);
   border-radius: 999px;
-  background: transparent;
-  color: inherit;
+  background: var(--carta);
+  color: var(--tinta-suave);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
 .chip-gremio-activo {
-  border-color: currentColor;
+  border-color: var(--azul);
   font-weight: 600;
-  /* `color-mix` degrada solo: donde no exista, el chip activo se
-     distingue igual por el borde y la negrita. */
-  background: color-mix(in srgb, currentColor 8%, transparent);
+  background: var(--azul-suave);
+  color: var(--azul-tinta);
 }
 
-.chip-gremio-tipo {
-  font-size: 0.7rem;
-  opacity: 0.6;
-}
+.chip-gremio-tipo { font-size: 0.75rem; }
 
 /* ------------------------------------------------------------------
    Expandirse (6.3). Cada escalón dice cuánto falta; el que ya se puede
@@ -4404,7 +4266,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid var(--borde, #d8d2c4);
+  border: 1px solid var(--linea);
   border-radius: 12px;
   margin-bottom: 8px;
 }
@@ -4414,9 +4276,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   font-size: 0.85rem;
 }
 
-.escalon-listo {
-  border-color: currentColor;
-}
+.escalon-listo { border-color: var(--azul); background: var(--azul-suave); }
 
 .lista-llaves li {
   display: flex;
@@ -4457,7 +4317,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   gap: 12px;
   flex-wrap: wrap;
   padding: 10px 12px;
-  border: 1px solid var(--borde, #d8d2c4);
+  border: 1px solid var(--linea);
   border-radius: 12px;
   margin-bottom: 8px;
 }
@@ -4497,7 +4357,7 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   margin: 0;
   text-align: center;
   font-family: var(--display);
-  font-size: 1.02rem;
+  font-size: clamp(1.05rem, 4.4vw, 1.25rem);
 }
 
 /* «Miércoles, 2 de diciembre»: mayúscula solo en la inicial. Con
@@ -4527,23 +4387,23 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   min-height: 44px;
   padding: 6px 6px 4px;
   border-radius: var(--radio-s);
-  border: 1.5px solid var(--filo-control);
-  background: var(--tablero-hondo);
+  border: 1px solid var(--filo-control);
+  background: var(--carta);
   color: var(--tinta-suave);
   font: inherit;
 }
 
 .cal-cara.sel {
-  border-color: var(--oro);
-  background: var(--carta-alta);
-  color: var(--tinta);
+  border-color: var(--azul);
+  background: var(--azul-suave);
+  color: var(--azul-tinta);
 }
 
 .cal-cara-todos { font-size: 1.5rem; line-height: 34px; }
 
 .cal-cara-nombre {
   max-width: 72px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -4566,8 +4426,8 @@ button.kid-avatar.latiendo { animation: latido-aviso 2.6s var(--ease-salida) inf
   text-align: left;
   font: inherit;
   color: var(--tinta);
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-s);
   box-shadow: var(--sombra-1);
 }
@@ -4577,20 +4437,21 @@ button.cal-fila:active { transform: scale(0.985); }
 
 /* Un evento no se marca: se distingue con un filo de color, no con un
    fondo que compita con las misiones. */
-.cal-fila.evento { border-left: 4px solid var(--teal); }
+.cal-fila.evento { border-left: 4px solid var(--azul-vivo); }
 
 .cal-fila.hecha .cal-texto strong { color: var(--tinta-suave); }
 
 .cal-hora {
   flex: none;
   width: 52px;
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--oro-claro);
+  font-size: 0.95rem;
+  letter-spacing: -0.03em;
+  color: var(--azul);
 }
 
-.cal-hora.sin { font-size: 0.7rem; font-weight: 600; color: var(--tinta-suave); line-height: 1.2; }
+.cal-hora.sin { font-family: inherit; letter-spacing: 0; font-size: 0.75rem; font-weight: 600; color: var(--tinta-suave); line-height: 1.2; }
 
 .cal-emoji { flex: none; font-size: 1.5rem; }
 
@@ -4603,7 +4464,7 @@ button.cal-fila:active { transform: scale(0.985); }
 
 .cal-todos {
   flex: none;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--tinta-suave);
 }
@@ -4628,14 +4489,16 @@ button.cal-fila:active { transform: scale(0.985); }
 
 button.cal-ficha { min-height: 36px; cursor: pointer; }
 
-.cal-ficha.evento { border-left: 3px solid var(--teal); }
+.cal-ficha.evento { border-left: 3px solid var(--azul-vivo); }
 .cal-ficha.hecha { color: var(--tinta-suave); }
 
 .cal-ficha-hora {
   flex: none;
+  font-family: var(--cifras);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--oro-claro);
+  font-size: 0.92em;
+  letter-spacing: -0.03em;
+  color: var(--azul);
 }
 
 .cal-ficha-texto {
@@ -4657,12 +4520,12 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   flex-direction: column;
   gap: 6px;
   padding: 8px;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-s);
 }
 
-.cal-dia.hoy { border-color: var(--oro); }
+.cal-dia.hoy { border-color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); }
 
 /* El nombre del día lleva a su vista entera; el «+», a apuntar en él. */
 .cal-dia-arriba { display: flex; align-items: center; gap: 4px; }
@@ -4675,7 +4538,7 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   border: 1px solid var(--filo-control);
   border-radius: 50%;
   background: transparent;
-  color: var(--oro-claro);
+  color: var(--azul);
   font: inherit;
   font-size: 1.2rem;
   font-weight: 700;
@@ -4692,16 +4555,18 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   border: none;
   background: transparent;
   color: var(--tinta);
-  font-family: var(--display);
-  font-weight: 700;
+  font-family: var(--cuerpo);
+  font-weight: 600;
+  font-size: 1rem;
   text-align: left;
   text-transform: capitalize;
   cursor: pointer;
 }
 
 .cal-hoy {
-  font-size: 0.68rem;
-  color: var(--oro);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--azul);
 }
 
 .cal-fichas { display: flex; flex-direction: column; gap: 4px; }
@@ -4726,9 +4591,8 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 
 .cal-mes-letras span {
   text-align: center;
-  font-family: var(--display);
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--tinta-suave);
 }
 
@@ -4743,33 +4607,35 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   font: inherit;
   color: var(--tinta);
   text-align: center;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: 9px;
   cursor: pointer;
 }
 
-.cal-celda.fuera { opacity: 0.45; }
-.cal-celda.hoy { border-color: var(--oro); }
-.cal-celda.sel { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.cal-celda.fuera { opacity: 0.6; }
+/* Hoy lo dice el número, en un redondel; lo elegido, la celda entera. Así
+   se distinguen cuando son dos días distintos. */
+.cal-celda.hoy .cal-celda-num { align-self: center; min-width: 26px; border-radius: 999px; background: var(--azul); color: #fff; text-align: center; }
+.cal-celda.sel { border-color: var(--azul); background: var(--azul-suave); box-shadow: inset 0 0 0 1px var(--azul); }
 
 /* Lo puntual del día elegido, debajo de la rejilla. */
 .cal-elegido {
   margin-top: 12px;
   padding: 12px;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-s);
 }
 
-.cal-elegido-titulo { margin: 0 0 10px; font-family: var(--display); font-size: 1rem; }
+.cal-elegido-titulo { margin: 0 0 10px; font-family: var(--display); font-size: 1.2rem; }
 .cal-elegido-titulo::first-letter { text-transform: uppercase; }
 .cal-elegido-vacio { margin: 0 0 4px; }
 .cal-elegido-botones { margin-top: 10px; flex-wrap: wrap; }
 
 .cal-que-apuntar { display: flex; flex-direction: column; gap: 10px; }
 
-.cal-celda-num { font-family: var(--display); font-weight: 700; font-size: 0.85rem; }
+.cal-celda-num { font-family: var(--cifras); font-weight: 700; font-size: 0.82rem; line-height: 1.6; }
 
 /* En el móvil la celda mide unos 45 px: solo cabe el dibujo. */
 .cal-celda .cal-ficha {
@@ -4784,14 +4650,14 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 .cal-celda .cal-ficha-texto,
 .cal-celda .cal-ficha-marca { display: none; }
 
-.cal-mas { font-size: 0.7rem; font-weight: 700; color: var(--tinta-suave); }
+.cal-mas { font-size: 0.75rem; font-weight: 700; color: var(--tinta-suave); }
 
 @media (min-width: 760px) {
   .cal-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 
   .cal-dia { min-height: 180px; padding: 6px; }
   .cal-dia-cabecera { justify-content: center; padding: 0; font-size: 0.88rem; }
-  .cal-ficha { font-size: 0.74rem; padding: 4px 4px; }
+  .cal-ficha { font-size: 0.75rem; padding: 4px 4px; }
 
   /* Columnas de unos 90 px: la hora y el dibujo arriba, el texto debajo
      en hasta tres líneas. En una sola línea solo se leía la hora. */
@@ -4806,7 +4672,8 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   }
 
   .cal-celda { min-height: 96px; text-align: left; padding: 4px; }
-  .cal-celda .cal-ficha { justify-content: flex-start; background: var(--tablero-hondo); border-radius: 6px; font-size: 0.7rem; padding: 2px 4px; }
+  .cal-celda.hoy .cal-celda-num { align-self: flex-start; }
+  .cal-celda .cal-ficha { justify-content: flex-start; background: var(--tablero-hondo); border-radius: 6px; font-size: 0.75rem; padding: 2px 4px; }
   .cal-celda .cal-ficha-texto { display: block; }
 }
 
@@ -4851,24 +4718,25 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 .nev-cabecera .btn svg { flex: none; }
 .nev-volver { min-height: 48px; }
 
-/* Coral y con filo: no es un fallo de nadie, pero lo que se ve puede no
+/* En rojo y con filo: no es un fallo de nadie, pero lo que se ve puede no
    ser lo último, y eso tiene que leerse desde la puerta. */
 .nev-sin-red {
   flex: 0 1 auto;
   padding: 8px 12px;
-  border: 1px solid var(--coral);
+  border: 1px solid var(--peligro);
   border-radius: var(--radio-s);
-  color: var(--coral);
+  background: var(--peligro-fondo);
+  color: var(--peligro-tinta);
   font-weight: 600;
   line-height: 1.2;
 }
 
 .nev-reloj {
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-weight: 700;
   font-size: 2rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--oro-claro);
+  letter-spacing: -0.04em;
+  color: var(--azul);
 }
 
 /* `min-width: 0` en los hijos: sin él, las columnas imponen su ancho
@@ -4899,8 +4767,8 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   gap: 8px;
   min-width: 0;
   padding: 10px;
-  background: var(--cristal-fondo);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-s);
   scroll-snap-align: start;
 }
@@ -4912,7 +4780,7 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   padding-bottom: 8px;
   border-bottom: 1px solid var(--linea);
   font-family: var(--display);
-  font-size: 1.1rem;
+  font-size: 1.3rem;
 }
 
 .nev-cara strong { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4940,7 +4808,7 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 button.nev-fila { cursor: pointer; }
 button.nev-fila:active { transform: scale(0.98); }
 
-.nev-fila.evento { border-left: 4px solid var(--teal); }
+.nev-fila.evento { border-left: 4px solid var(--azul-vivo); }
 .nev-fila.hecha .nev-titulo { color: var(--tinta-suave); }
 
 .nev-emoji { flex: none; font-size: 1.5rem; }
@@ -4948,19 +4816,19 @@ button.nev-fila:active { transform: scale(0.98); }
 .nev-texto { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 
 .nev-hora {
-  font-family: var(--display);
+  font-family: var(--cifras);
   font-size: 0.9rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
   line-height: 1.1;
-  color: var(--oro-claro);
+  color: var(--azul);
 }
 
-.nev-hora.sin { font-family: inherit; font-size: 0.7rem; font-weight: 600; color: var(--tinta-suave); }
+.nev-hora.sin { font-family: inherit; letter-spacing: 0; font-size: 0.75rem; font-weight: 600; color: var(--tinta-suave); }
 
 /* Se parte por los espacios; una palabra solo se corta si no cabe entera.
    Sin `hyphens: auto`: en columnas estrechas partía «Com-pra». */
-.nev-titulo { font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+.nev-titulo { font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 
 /* La casilla: vacía, hecha o por validar. Hecha lleva el ✓ además del
    color, para quien no distinga el verde. */
@@ -4975,21 +4843,21 @@ button.nev-fila:active { transform: scale(0.98); }
   font-weight: 600;
 }
 
-.nev-marca.aprobada { border-color: var(--exito); background: var(--exito); color: var(--tablero-hondo); }
-.nev-marca.pendiente { border-style: dashed; font-size: 0.95rem; }
+.nev-marca.aprobada { border-color: var(--exito); background: var(--exito); color: #fff; }
+.nev-marca.pendiente { border-style: dashed; background: var(--carta); font-size: 0.95rem; }
 
 /* La hora de ahora, entre lo que ya ha empezado y lo que viene. */
 .nev-ahora {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--coral);
-  font-size: 0.72rem;
+  color: var(--peligro);
+  font-family: var(--cifras);
+  font-size: 0.75rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
-.nev-ahora::after { content: ''; flex: 1 1 auto; height: 2px; border-radius: 1px; background: var(--coral); }
+.nev-ahora::after { content: ''; flex: 1 1 auto; height: 2px; border-radius: 1px; background: var(--peligro); }
 
 .nev-bandeja {
   margin-top: 4px;
@@ -5000,7 +4868,7 @@ button.nev-fila:active { transform: scale(0.98); }
 
 .nev-confirmar { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 14px; }
 
-.nev-pregunta { margin: 0; font-family: var(--display); font-size: 1.25rem; text-align: center; }
+.nev-pregunta { margin: 0; font-family: var(--display); font-size: 1.4rem; text-align: center; }
 
 .nev-quienes {
   display: flex;
@@ -5022,10 +4890,10 @@ button.nev-fila:active { transform: scale(0.98); }
   padding: 12px 16px;
   transform: translateX(-50%);
   font-weight: 600;
-  background: var(--cristal-fondo-alto);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-s);
-  box-shadow: var(--sombra-3);
+  box-shadow: var(--sombra-2);
 }
 
 /* De noche, negro y la hora. Es un botón de lado a lado: el primer toque
@@ -5060,12 +4928,12 @@ button.nev-fila:active { transform: scale(0.98); }
 .tbl-carta {
   min-width: 0;
   padding: 16px;
-  background: var(--cristal-fondo-alto);
-  border: 1px solid var(--cristal-filo);
+  background: var(--carta);
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
 }
 
-.tbl-carta h2 { margin: 0; font-size: 1.15rem; }
+.tbl-carta h2 { margin: 0; font-size: 1.35rem; }
 .tbl-carta .suave { margin: 0; font-size: 1rem; }
 
 .tbl-hoy { display: flex; flex-direction: column; gap: 10px; }
@@ -5090,20 +4958,21 @@ button.nev-fila:active { transform: scale(0.98); }
   cursor: pointer;
 }
 
-.tbl-evento.destacado { min-height: 100px; border-top-color: transparent; background: rgba(79, 196, 181, 0.16); }
+.tbl-evento.destacado { min-height: 100px; border-top-color: transparent; background: var(--azul-suave); }
 .tbl-evento.destacado + .tbl-evento { border-top-color: transparent; }
-.tbl-evento.destacado b { font-family: var(--display); font-size: 1.3rem; }
+.tbl-evento.destacado b { font-family: var(--display); font-size: 1.45rem; }
 
 .tbl-hora {
-  font-family: var(--display);
-  font-size: 1.3rem;
+  font-family: var(--cifras);
+  font-size: 1.15rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--azul);
 }
 
 .tbl-texto { min-width: 0; }
 .tbl-texto b { display: block; font-weight: 600; line-height: 1.2; overflow-wrap: break-word; }
-.tbl-texto small { display: block; margin-bottom: 2px; color: var(--menta); font-size: 0.88rem; font-weight: 600; }
+.tbl-texto small { display: block; margin-bottom: 2px; color: var(--azul); font-size: 0.9rem; font-weight: 600; }
 
 .tbl-antes { margin: 0; color: var(--tinta-suave); font-size: 0.95rem; }
 
@@ -5135,7 +5004,7 @@ button.nev-fila:active { transform: scale(0.98); }
 .tbl-ficha strong {
   max-width: 100%;
   font-family: var(--display);
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   line-height: 1.15;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5157,22 +5026,22 @@ button.nev-fila:active { transform: scale(0.98); }
 .tbl-toca.nada { margin-top: 12px; color: var(--tinta-suave); }
 .tbl-emoji { font-size: 1.4rem; }
 .muchas .tbl-ficha { padding: 10px 4px 8px; }
-.muchas .tbl-ficha strong { font-size: 1.05rem; }
+.muchas .tbl-ficha strong { font-size: 1.2rem; }
 .muchas .tbl-toca { max-width: 100%; }
 .muchas .tbl-toca b { font-size: 0.85rem; }
 
 .tbl-lado { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 .tbl-cuenta { display: flex; align-items: center; gap: 12px; padding: 12px 16px; line-height: 1.2; }
-.tbl-cuenta b { display: block; font-family: var(--display); font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.tbl-cuenta b { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
 
 .tbl-numero {
-  font-family: var(--display);
-  font-size: 3rem;
+  font-family: var(--cifras);
+  font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--teal);
+  letter-spacing: -0.06em;
+  color: var(--azul);
 }
 
 .tbl-proximos { flex: 1; }
@@ -5204,11 +5073,11 @@ button.tbl-proximo { cursor: pointer; }
   justify-content: center;
   gap: 12px;
   min-height: 68px;
-  border: 1.5px solid var(--filo-control);
+  border: 1px solid var(--filo-control);
   border-radius: var(--radio);
   background: var(--carta);
-  color: var(--tinta);
-  font: 600 1.15rem var(--display);
+  color: var(--azul);
+  font: 600 1.15rem var(--cuerpo);
   cursor: pointer;
 }
 

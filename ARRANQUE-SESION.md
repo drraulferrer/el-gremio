@@ -492,9 +492,8 @@ semana tres.
   suavidad, coste cero) y la deriva es la mitad de larga. También hay un
   grano finísimo encima para romper el bandeado, que al desplazarse muy
   despacio se percibe como titileo aunque no falte ningún cuadro.
-- **Si el fondo vuelve a dar guerra**, hay dos banderas en ⚙️ → Estado:
-  `luzEnMovimiento` (la deja quieta, conservando el color que el cristal
-  necesita) y `luzAmbiental` (la apaga entera). No hace falta desplegar.
+- **Nada de esto existe ya**: la 2.47.0 quitó la luz ambiental, el cristal y
+  sus dos banderas (§7cp).
 - **La peque tiene tarro y tienda propios.** Sus monedas se dibujan como
   estrellas (una por misión, `MONEDAS_POR_ESTRELLA = 5`) y solo se le
   enseñan premios de nivel 1. Dos decisiones que conviene no deshacer: el
@@ -7623,17 +7622,52 @@ Probado a 1.024 × 768, 768 × 1.024 y 390 × 844, con cinco caras y con diez. C
 nueve o más, la última fila de caras pide desplazar su tarjeta. `npm run
 verify` en verde, 1900 tests en 102 ficheros.
 
-**Falta**: verlo en la tablet de casa. Y la 2.47.0, con la nota dibujada y la
+**Falta**: verlo en la tablet de casa. Y la 2.48.0, con la nota dibujada y la
 cena, que sí lleva migración (la 064).
 
 Comiteada en `1505af4` y publicada el 13-dic: `npm run health` da la 2.46.0 en
 la web, y gh-pages queda a la par con la etiqueta `deploy-2026-12-13-1659`.
 
+## 7cp. Vitela y cobalto (13 de diciembre) · 2.47.0 · SIN PUBLICAR · sin migración
+
+La app deja el tablero nocturno por un tema claro. La familia trajo dos
+maquetas de Stitch: la primera para la estética y la segunda,
+"Crisp Vellum & Cobalt Heraldry", para los colores. Manda la segunda. La
+paleta, las reglas y las dos desviaciones por contraste están en
+`docs/GUIA-ASSETS.md`.
+
+- **Todo sale de `:root`**, en `src/styles.css`. Los tokens cambiaron de
+  nombre: `--oro`, `--teal`, `--coral`, `--menta` y los `--cristal-*` ya no
+  existen. Ahora son `--azul`, `--laton`, `--talis`, `--xp`, `--exito` y
+  `--peligro`, cada uno con su fondo y su tinta.
+- **Piezas nuevas**: `Escudo.jsx` (el laurel sobre cobalto) e
+  `IconoHabilidad.jsx` (tiñe la silueta del PNG). Las imágenes son de oro para
+  fondo oscuro y sobre blanco se perdían.
+- **`BarraSecciones`**, en `ui.jsx`, es un solo `<nav>` que la hoja coloca
+  abajo o arriba según el ancho; el cambio está en 960 px. La usan `Home` y
+  `ParentPanel`.
+- **Fuera**: la luz ambiental, el cristal, el grano, los rombos de la barra de
+  XP y las banderas `luzAmbiental` y `luzEnMovimiento`.
+- **La página del proyecto estaba rota en producción** y nadie lo había visto:
+  la CSP de `vercel.json` bloquea los scripts en línea y las fuentes en
+  `data:`, y el servidor de desarrollo no manda esa cabecera. Lo fija
+  `tests/paginas.test.js`. Al tocar cualquier página suelta de `public/`, se
+  comprueba en elgremioapp.com.
+
+Recorrida en modo demo a 400, 1.024 y 1.200 px. Un repaso automático del
+contraste y del tamaño de letra en las pantallas de la persona y del panel no
+deja ningún texto por debajo de AA.
+`npm run verify` en verde, 1926 tests en 103 ficheros.
+
+**Falta**: verla con una sesión real, en el móvil y en la tablet de casa. Y
+pasar al cobalto las plantillas de correo (`docs/CORREOS.md`), que se pegan a
+mano en Supabase y siguen con el oro anterior.
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al 13-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl, §7cm, §7cn y §7co.
+**Estado al 13-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl, §7cm, §7cn, §7co y §7cp.
 
 ## Dónde está todo
 
@@ -7642,10 +7676,10 @@ la web, y gh-pages queda a la par con la etiqueta `deploy-2026-12-13-1659`.
 | Repositorio | `~/el-gremio`, rama `main` |
 | Versión desplegada | **2.46.0** · `npm run health` en verde · `1505af4`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.46.0 (`deploy-2026-12-13-1659`) |
-| Sin publicar | nada. Lo siguiente del calendario es la 2.47.0, la nota y la cena (§7co) |
+| Sin publicar | la 2.47.0, el tema claro (§7cp). Lo siguiente del calendario es la 2.48.0, la nota y la cena (§7co) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1900 en 102 ficheros (13-dic, con la 2.46.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
+| Tests | 1926 en 103 ficheros (13-dic, con la 2.47.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de

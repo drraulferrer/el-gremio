@@ -24,40 +24,33 @@ export default function Estandarte({ data }) {
 
   return (
     <div className="estandarte">
-      <div className="sello-gremio">
-        <span className="sello-emoji" aria-hidden="true">{temporada.rango.emoji}</span>
-        <div className="crece">
-          <div className="sello-nombre">{temporada.rango.nombre}</div>
-          {temporada.metasLogradas > 0 && (
-            <div className="suave" style={{ fontSize: '0.78rem' }}>
-              {temporada.metasLogradas} {temporada.metasLogradas === 1 ? 'meta lograda' : 'metas logradas'} ·
-              {' '}{temporada.xpHistorica} XP de por vida
-            </div>
-          )}
-        </div>
+      <div className="estandarte-rango">
+        <span className="pastilla-rango">
+          <span aria-hidden="true">{temporada.rango.emoji}</span> {temporada.rango.nombre}
+        </span>
+        <span className="suave">
+          {temporada.metasLogradas > 0
+            ? `${temporada.metasLogradas} ${temporada.metasLogradas === 1 ? 'meta lograda' : 'metas logradas'} · ${temporada.xpHistorica} XP de por vida`
+            : 'La meta de todo el gremio'}
+        </span>
       </div>
-
-      {/* Decorativa: separa el rango de la meta. aria-hidden porque no
-          hay nada que anunciar. */}
-      <div className="filigrana" aria-hidden="true" />
 
       {goal ? (
         <>
-          <div className="fila-separada">
-            <strong style={{ fontFamily: 'var(--display)' }}>{goal.emoji} {goal.title}</strong>
-            <span className="suave">{Math.min(progreso, goal.target_xp)} / {goal.target_xp} XP</span>
+          <div className="estandarte-meta">
+            <h3>{goal.emoji} {goal.title}</h3>
+            <span className="cifra-xp">{Math.min(progreso, goal.target_xp)} / {goal.target_xp} XP</span>
           </div>
-          <div className="xpbar" style={{ marginTop: 8 }}>
-            {/* Sin color en línea: la meta es reconocimiento y su oro lo
-                pone `.estandarte .xpbar-fill` en la hoja. */}
+          <div className="xpbar">
+            {/* Sin color en línea: el latón de la meta lo pone
+                `.estandarte .xpbar-fill` en la hoja. */}
             <div
               className="xpbar-fill"
               style={{ width: Math.min(100, Math.round((100 * progreso) / goal.target_xp)) + '%' }}
             />
-            <div className="xpbar-pips"><span /><span /><span /><span /><span /></div>
           </div>
           {progreso >= goal.target_xp && (
-            <p style={{ marginTop: 8, color: 'var(--exito)', fontWeight: 600 }}>Meta del gremio conseguida</p>
+            <p className="estandarte-lograda">Meta del gremio conseguida</p>
           )}
         </>
       ) : (

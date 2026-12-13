@@ -30,6 +30,7 @@ import { HABILIDADES, rangoDeHabilidad, xpPorHabilidad } from '../lib/habilidade
 import { retratoDe } from '../lib/retrato'
 import { flex } from '../lib/genero'
 import Retrato from '../components/Retrato'
+import IconoHabilidad from '../components/IconoHabilidad'
 
 export default function Panorama({
   data,
@@ -78,7 +79,7 @@ export default function Panorama({
           >
             <span className="racha-llama" aria-hidden="true">{relojes.racha > 0 ? '🔥' : '🌑'}</span> {relojes.racha}
           </span>
-          <Bolsa n={profile.coins} />
+          <Bolsa n={profile.coins} className="bolsa-en-pagina" />
         </div>
       </header>
 
@@ -103,7 +104,7 @@ export default function Panorama({
         <h3 className="panorama-titular">{lectura.titulo}</h3>
         <p className="panorama-frase">{lectura.frase}</p>
 
-        {/* Los tres relojes, colgando del arco como en Opal. Son botones
+        {/* Los tres relojes, debajo del arco como en Opal. Son botones
             porque cada uno lleva al sitio donde eso se explica entero:
             un dato que no se puede abrir se queda en adorno. */}
         <div className="relojes">
@@ -134,7 +135,7 @@ export default function Panorama({
           medias de nadie, sin «gente como tú». */}
       <section className="carta panorama-semana">
         <div className="fila-separada" style={{ marginBottom: 10 }}>
-          <strong style={{ fontFamily: 'var(--display)' }}>Tu semana</strong>
+          <h3>Tu semana</h3>
           <span className="suave" style={{ fontSize: '0.78rem' }}>
             {sem.misiones === 0
               ? 'Todavía nada'
@@ -182,7 +183,7 @@ export default function Panorama({
           versión larga con sus barras y sus rangos. */}
       <section className="carta">
         <div className="fila-separada" style={{ marginBottom: 4 }}>
-          <strong style={{ fontFamily: 'var(--display)' }}>En qué andas</strong>
+          <h3>En qué andas</h3>
           <button className="btn btn-fantasma btn-mini" onClick={() => onIrA('progreso')}>
             Ver todo
           </button>
@@ -202,7 +203,7 @@ export default function Panorama({
             return (
               <li key={h.id} className={'ficha-hab' + (xp === 0 ? ' apagada' : '')}>
                 <span className="ficha-hab-aro" style={{ '--hab-pct': rango.pct + '%' }}>
-                  <img src={h.icono} alt="" className="ficha-hab-icono" />
+                  <IconoHabilidad habilidad={h} className="ficha-hab-icono" />
                 </span>
                 <span className="ficha-hab-xp">{xp}</span>
                 <span className="ficha-hab-nombre">{h.nombre}</span>

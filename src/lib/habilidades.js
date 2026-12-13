@@ -11,6 +11,10 @@
 // necesidades que sostienen un hábito son autonomía, competencia y
 // relación. Las habilidades hacen visible la competencia; poder elegir
 // misiones da autonomía; la meta del gremio pone la relación.
+//
+// `color` es TINTA —texto, iconos y filos— y pasa AA sobre blanco;
+// `fondo` es el baldosín pálido que va detrás del dibujo de la misión.
+// Lo vigila tests/contraste.test.js.
 // ------------------------------------------------------------------
 
 export const HABILIDADES = [
@@ -19,7 +23,8 @@ export const HABILIDADES = [
     nombre: 'Hogar',
     emoji: '🏡',
     icono: '/assets/icono-hogar.png',
-    color: '#7fb3ff',
+    color: '#1e40af',
+    fondo: '#efefff',
     lema: 'Cuidar el sitio donde vivimos'
   },
   {
@@ -27,7 +32,8 @@ export const HABILIDADES = [
     nombre: 'Salud',
     emoji: '💪',
     icono: '/assets/icono-salud.png',
-    color: '#6ee7a0',
+    color: '#006a63',
+    fondo: '#b2fff5',
     lema: 'Cuidar el cuerpo y el descanso'
   },
   {
@@ -35,7 +41,8 @@ export const HABILIDADES = [
     nombre: 'Aprendizaje',
     emoji: '📚',
     icono: '/assets/icono-aprendizaje.png',
-    color: '#ffd166',
+    color: '#6a3fa0',
+    fondo: '#f1e8ff',
     lema: 'Saber algo que ayer no sabías'
   },
   {
@@ -43,7 +50,8 @@ export const HABILIDADES = [
     nombre: 'Amabilidad',
     emoji: '❤️',
     icono: '/assets/icono-amabilidad.png',
-    color: '#ff6b6b',
+    color: '#bf0715',
+    fondo: '#ffdad6',
     lema: 'Tratar bien a quien tienes cerca'
   },
   {
@@ -51,7 +59,8 @@ export const HABILIDADES = [
     nombre: 'Responsabilidad',
     emoji: '🌱',
     icono: '/assets/icono-responsabilidad.png',
-    color: '#8fd694',
+    color: '#1a6e36',
+    fondo: '#c5ffca',
     lema: 'Hacerse cargo de lo propio'
   },
   {
@@ -59,7 +68,8 @@ export const HABILIDADES = [
     nombre: 'Cooperación',
     emoji: '🤝',
     icono: '/assets/icono-cooperacion.png',
-    color: '#4ecdc4',
+    color: '#904d00',
+    fondo: '#ffede3',
     lema: 'Sacar las cosas adelante en equipo'
   },
   {
@@ -67,7 +77,8 @@ export const HABILIDADES = [
     nombre: 'Creatividad',
     emoji: '🎨',
     icono: '/assets/icono-creatividad.png',
-    color: '#c9a0ff',
+    color: '#a3256f',
+    fondo: '#ffe3f1',
     lema: 'Hacer aparecer algo que no estaba'
   },
   {
@@ -75,7 +86,8 @@ export const HABILIDADES = [
     nombre: 'Autonomía',
     emoji: '🧠',
     icono: '/assets/icono-autonomia.png',
-    color: '#ffa96b',
+    color: '#0b5e8a',
+    fondo: '#d9f0ff',
     lema: 'Poder solo, sin que nadie lo recuerde'
   }
 ]

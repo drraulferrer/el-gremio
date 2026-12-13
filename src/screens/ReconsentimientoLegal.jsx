@@ -3,6 +3,7 @@ import { supabase, mensajeDeError } from '../lib/supabase'
 import { VERSION_LEGAL, urlLegal, puedeAceptar, datosDeAceptacion } from '../lib/legal'
 import { urlDelGremio } from '../lib/dominio'
 import { log } from '../lib/log'
+import Escudo from '../components/Escudo'
 
 // ------------------------------------------------------------------
 // Se enseña SOLO al entrar en el panel parental (family.legal_version
@@ -35,7 +36,7 @@ export default function ReconsentimientoLegal({ family, onAceptado, onSalir }) {
 
   return (
     <div className="pantalla-centrada">
-      <img src={import.meta.env.BASE_URL + 'assets/emblema-gremio.png'} alt="" width="80" height="80" />
+      <Escudo tamano={80} />
       <h1 style={{ fontSize: '1.6rem' }}>Hemos actualizado la política de privacidad</h1>
       <p className="suave" style={{ maxWidth: 380 }}>
         Añadimos PostHog para saber, en conjunto, si la app se usa: cuántas misiones se validan y cuántos

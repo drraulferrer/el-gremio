@@ -18,6 +18,7 @@ import {
   MIN_CLAVE_ENTRAR,
   MIN_CLAVE_NUEVA
 } from '../lib/acceso'
+import Escudo from '../components/Escudo'
 
 export default function Login() {
   // La guía de instalación no se enseña sola: sería un anuncio. Vive en
@@ -170,7 +171,7 @@ export default function Login() {
 
   return (
     <div className="pantalla-centrada">
-      <img src={import.meta.env.BASE_URL + 'assets/emblema-gremio.png'} alt="" width="96" height="96" />
+      <Escudo tamano={96} />
       <h1 style={{ fontSize: '2rem' }}>El Gremio</h1>
       <p className="suave" style={{ maxWidth: 320 }}>
         {modo === 'olvidada'

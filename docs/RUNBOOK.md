@@ -39,7 +39,7 @@ del backend, banderas activas y los últimos errores registrados.
 | "Demasiadas acciones seguidas" | Límite de ritmo | Es correcto. Esperar una hora o subir el límite (§4) |
 | "Esta sesión no tiene permiso" | Sesión caducada o RLS | Cerrar sesión y volver a entrar |
 | Las validaciones no llegan solas | Realtime desconectado | Recargar; comprobar que las tablas están en la publicación `supabase_realtime` |
-| El fondo tintinea o parpadea | Coste de composición en ese aparato | Miembros y ajustes › Estado › Banderas: comprobar que `luzEnMovimiento` está apagada (lo está por defecto desde la 2.44.1); si sigue, apagar `luzAmbiental`. Son por dispositivo y no requieren desplegar |
+| El fondo tintinea o parpadea | Una versión anterior a la 2.47.0 | Desde la 2.47.0 el fondo es un color plano, sin capas ni desenfoques. Mirar la versión en Miembros y ajustes › Estado y recargar la app |
 | Pantalla en blanco | Error de render | El `ErrorBoundary` muestra "El gremio ha tropezado" con la versión; mirar `app_logs` |
 
 ---

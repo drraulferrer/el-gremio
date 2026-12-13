@@ -28,7 +28,7 @@ export default function Captcha({ onToken, accion }) {
         widget.current = ts.render(caja.current, {
           sitekey: claveDelSitio(),
           action: accion,
-          theme: 'dark',
+          theme: 'light',
           callback: (token) => avisar.current(token),
           'expired-callback': () => avisar.current(''),
           'error-callback': () => avisar.current('')

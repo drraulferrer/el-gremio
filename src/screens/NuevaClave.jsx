@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { validarClaveNueva, traducirAcceso, MIN_CLAVE_NUEVA } from '../lib/acceso'
+import Escudo from '../components/Escudo'
 
 /**
  * Poner una contraseña nueva tras pulsar el enlace del correo.
@@ -40,7 +41,7 @@ export default function NuevaClave({ onHecho }) {
 
   return (
     <div className="pantalla-centrada">
-      <img src={import.meta.env.BASE_URL + 'assets/emblema-gremio.png'} alt="" width="80" height="80" />
+      <Escudo tamano={80} />
       <h1 style={{ fontSize: '1.6rem' }}>Contraseña nueva</h1>
       <p className="suave" style={{ maxWidth: 320 }}>
         Elige la contraseña con la que entrará el gremio a partir de ahora.

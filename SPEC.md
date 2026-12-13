@@ -175,7 +175,7 @@ trazo 1,75 sobre rejilla de 24 (`src/components/Icono.jsx`). Un emoji como
 icono de sistema cambia de forma en cada plataforma y no hereda el color
 del tema.
 
-Tema "tablero nocturno": fondo índigo `#1e2140`, cartas `#292d55`, oro `#f5b841`/`#ffd166` para los Talis y las acciones, colores de gema por miembro (coral, turquesa, violeta, sol). Tipografías: Fredoka (display) + Nunito (cuerpo). Firma visual: gema facetada con el nivel dentro (clip-path) y barra de XP con pips de rombo. Una sola pieza de movimiento orquestada: la celebración de estrellas. `prefers-reduced-motion` respetado. Objetivos táctiles de 48 px o más.
+Tema "vitela y cobalto" (desde la 2.47.0; antes, "tablero nocturno"): fondo `#f8f9ff`, cartas blancas con filo de 1 px, cobalto `#00288e` para la navegación y las acciones, latón `#d97707` para lo cumplido, cobre `#904d00` para los Talis y verdín `#006a63` para la XP. Tipografías: Newsreader (títulos), Source Sans 3 (cuerpo), Space Mono (cifras) y Baloo 2 solo en la pantalla de la peque. Firma visual: el escudo, con el laurel dorado sobre cobalto, y la gema del nivel. Una sola pieza de movimiento orquestada: la celebración de estrellas. `prefers-reduced-motion` respetado. Objetivos táctiles de 48 px o más.
 
 ## 8. Riesgo principal y contramedidas
 

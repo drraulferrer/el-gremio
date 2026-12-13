@@ -47,7 +47,7 @@ export default function ProfilePicker({
           >
             <Retrato perfil={p} tamano={p.role === 'peque' ? 84 : 72} vista="cabeza" />
             <span className="picker-nombre">{p.name}</span>
-            {p.role === 'peque' ? <span className="chip">modo peque</span> : <Gema xp={p.xp} color={p.color} mini />}
+            {p.role === 'peque' ? <span className="chip">modo peque</span> : <Gema xp={p.xp} mini />}
           </button>
         ))}
       </div>

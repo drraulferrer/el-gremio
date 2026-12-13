@@ -99,7 +99,7 @@ export default function GenteDeFuera({ family, data, refresh }) {
   if (!abriendo) {
     return (
       <button
-        className="btn btn-mini btn-bloque"
+        className="btn btn-fantasma btn-mini btn-bloque"
         style={{ marginBottom: 12 }}
         onClick={() => setAbriendo(true)}
       >

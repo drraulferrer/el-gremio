@@ -16,14 +16,6 @@ const DEFECTOS = {
   logsRemotos: true,
   // Persistir también los logs informativos. Ruidoso; solo para depurar.
   logsInfo: false,
-  // Luz ambiental del fondo. Si el fondo tintinea en algún aparato, esto
-  // lo apaga sin esperar a un despliegue.
-  luzAmbiental: true,
-  // Si las manchas de luz se desplazan. Apagada por defecto desde la
-  // 2.44.1: la luz se queda, porque el cristal necesita ese color para
-  // refractar, pero quieta. Una mancha que deriva sin parar no dice nada
-  // del gremio y gasta batería; quien la quiera la enciende en su aparato.
-  luzEnMovimiento: false,
   // El motor de los sellos de oficio (catálogo v1). Encendido: concede.
   //
   // Tiene interruptor porque una insignia concedida NO SE QUITA. Si el
@@ -51,8 +43,6 @@ const ENV = {
   modoPeque: import.meta.env.VITE_FLAG_MODO_PEQUE,
   logsRemotos: import.meta.env.VITE_FLAG_LOGS_REMOTOS,
   logsInfo: import.meta.env.VITE_FLAG_LOGS_INFO,
-  luzAmbiental: import.meta.env.VITE_FLAG_LUZ,
-  luzEnMovimiento: import.meta.env.VITE_FLAG_LUZ_MOVIMIENTO,
   sellosV2: import.meta.env.VITE_FLAG_SELLOS_V2,
   modoLimpieza: import.meta.env.VITE_FLAG_MODO_LIMPIEZA,
   google: import.meta.env.VITE_FLAG_GOOGLE,

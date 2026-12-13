@@ -13,7 +13,8 @@ import { faseDePerfil } from '../lib/retratos'
 import SelloDetalle, { tieneDetalle } from '../components/SelloDetalle'
 import { pedirMision as pedirMisionRemota, canjearPremio, deshacerMision } from '../lib/acciones'
 import { proyeccionDe } from '../lib/sellos-motor'
-import { Modal, Gema, XPBar, Bolsa, Pestana, Talis, Plegable } from '../components/ui'
+import { BarraSecciones, Modal, Gema, XPBar, Bolsa, Pestana, QuienSoy, Talis, Plegable } from '../components/ui'
+import IconoHabilidad from '../components/IconoHabilidad'
 import { progresoDeTalis } from '../lib/talis'
 import { HABILIDADES, habilidad, xpPorHabilidad, rangoDeHabilidad, habilidadDominante } from '../lib/habilidades'
 import { flex, generoDe } from '../lib/genero'
@@ -108,7 +109,7 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
   const retoDe = (id) => data.challenges.find((ch) => ch.id === id)
 
   return (
-    <div className="app">
+    <div className="app con-barra">
       {/* El carnet y el estandarte encabezan las pestañas de trabajo,
           no el Panorama: allí ya hay una cabecera propia con el nombre,
           la racha y la bolsa, y el nivel cuelga del arco. Repetir aquí
@@ -123,13 +124,13 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
                 onClick={() => setVerRetrato(true)}
                 aria-label="Tu retrato: mirarlo y cambiarlo"
               >
-                <Retrato perfil={profile} tamano={46} />
+                <Retrato perfil={profile} tamano={56} />
               </button>
-              <Gema xp={profile.xp} color={profile.color} />
+              <Gema xp={profile.xp} />
               <div className="crece">
                 <div className="fila-separada">
-                  <h2 style={{ fontSize: '1.2rem' }}>{profile.name}</h2>
-                  <Bolsa n={profile.coins} />
+                  <h2 style={{ fontSize: '1.45rem' }}>{profile.name}</h2>
+                  <Bolsa n={profile.coins} className="bolsa-en-pagina" />
                 </div>
                 <div style={{ marginTop: 8 }}>
                   <XPBar xp={profile.xp} />
@@ -160,7 +161,7 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
       )}
 
       {tab === 'misiones' && (
-        <div className="segmentos" role="tablist" aria-label="Cómo ver las misiones" style={{ marginBottom: 12 }}>
+        <div className="segmentos segmentos-dos" role="tablist" aria-label="Cómo ver las misiones">
           <button type="button" role="tab" aria-selected={modoMisiones === 'lista'} className={modoMisiones === 'lista' ? 'activo' : ''} onClick={() => setModoMisiones('lista')}>
             Lista
           </button>
@@ -241,7 +242,15 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
         </Modal>
       )}
 
-      <nav className="tabbar" aria-label="Secciones">
+      <BarraSecciones
+        etiqueta="Secciones"
+        lado={
+          <>
+            <Bolsa n={profile.coins} />
+            <QuienSoy perfil={profile} onClick={() => setVerRetrato(true)} />
+          </>
+        }
+      >
         {/* Sin punto de aviso, aunque el muro también asome en el
             Panorama: la app ABRE por esta pestaña, así que un punto aquí
             casi nunca se vería desde otro sitio, y dos puntos por lo
@@ -259,7 +268,7 @@ export default function Home({ family, data, profile, refresh, onSwitchProfile, 
         />
         <Pestana icono="perfiles" etiqueta="Cambiar" onClick={onSwitchProfile} />
         <Pestana icono="candado" etiqueta="Panel" onClick={onParent} />
-      </nav>
+      </BarraSecciones>
     </div>
   )
 }
@@ -320,7 +329,7 @@ function Misiones({ data, profile, ocupado, onPedir, misPendientes, misAprobadas
             return (
               <div className="carta carta-correccion" key={c.id}>
                 <div className="fila">
-                  <div className="avatar">{ch?.emoji || '📝'}</div>
+                  <div className="avatar" style={{ '--tinte': habilidad(ch?.skill)?.fondo }}>{ch?.emoji || '📝'}</div>
                   <div className="crece">
                     <strong>{flex(ch?.title, genero) || 'Misión'}</strong>
                     {c.praise && <p className="texto-correccion">{c.praise}</p>}
@@ -331,7 +340,7 @@ function Misiones({ data, profile, ocupado, onPedir, misPendientes, misAprobadas
                     <span className="chip chip-pendiente">⏳ enviada</span>
                   ) : puedeRepetir ? (
                     <button
-                      className="btn btn-mini"
+                      className="btn btn-mini btn-hecho"
                       disabled={ocupado === ch.id}
                       onClick={() => onPedir(ch)}
                     >
@@ -389,19 +398,14 @@ function Misiones({ data, profile, ocupado, onPedir, misPendientes, misAprobadas
             {grupo.misiones.map((ch) => (
               <div className="carta" key={ch.id}>
                 <div className="fila">
-                  <div className="avatar">{ch.emoji}</div>
+                  <div className="avatar" style={{ '--tinte': habilidad(ch.skill)?.fondo }}>{ch.emoji}</div>
                   <div className="crece">
                     <strong>{flex(ch.title, genero)}</strong>
-                    <div className="suave">
-                      {habilidad(ch.skill) && (
-                        <span style={{ color: habilidad(ch.skill).color }}>
-                          {habilidad(ch.skill).emoji} {habilidad(ch.skill).nombre} ·{' '}
-                        </span>
-                      )}
-                      +{ch.xp} XP
+                    <div className="suave" style={{ color: habilidad(ch.skill)?.color }}>
+                      {habilidad(ch.skill) && `${habilidad(ch.skill).nombre} · `}+{ch.xp} XP
                     </div>
                   </div>
-                  <button className="btn btn-mini" disabled={ocupado === ch.id} onClick={() => onPedir(ch)}>
+                  <button className="btn btn-mini btn-hecho" disabled={ocupado === ch.id} onClick={() => onPedir(ch)}>
                     Hecho
                   </button>
                 </div>
@@ -517,7 +521,7 @@ function TareaDeOperacion({ reto, genero, ocupado, onPedir, profileId, rol }) {
           </span>
         )}
         <button
-          className={'btn btn-mini' + (!inicio ? ' btn-fantasma' : '')}
+          className={'btn btn-mini ' + (!inicio ? 'btn-fantasma' : 'btn-hecho')}
           disabled={ocupado === reto.id}
           onClick={marcar}
         >
@@ -565,6 +569,7 @@ function Tienda({ data, profile, ocupado, onCanjear }) {
       {premios.length === 0 && (
         <div className="vacio">La tienda está vacía. Los premios se crean en el panel parental.</div>
       )}
+      <div className="lista-premios">
       {premios.map((r) => (
         <div className="carta" key={r.id}>
           <div className="fila">
@@ -591,6 +596,7 @@ function Tienda({ data, profile, ocupado, onCanjear }) {
           </div>
         </div>
       ))}
+      </div>
 
       {misCanjes.length > 0 && (
         <div>
@@ -708,27 +714,20 @@ function Progreso({ data, profile, genero, refresh, historial, elogios = [], alV
         </p>
       )}
 
-      <div className="carta">
+      <div className="habilidades">
         {HABILIDADES.map((h) => {
           const xp = porHabilidad[h.id] || 0
           const rango = rangoDeHabilidad(xp)
           return (
             <div key={h.id} className="fila-habilidad">
-              <img src={h.icono} alt="" className="hab-icono" />
-              <div className="crece">
-                <div className="fila-separada">
-                  <strong style={{ fontSize: '0.95rem' }}>{h.nombre}</strong>
-                  <span className="suave" style={{ fontSize: '0.78rem' }}>
-                    {flex(rango.nombre, genero)} · {xp} XP
-                  </span>
-                </div>
-                {/* Todas las barras degradan teal→oro, sin color por
-                    habilidad: el teal dice «progreso» y el oro asoma
-                    según se acerca la maestría. Que las ocho compartan
-                    escala es lo que deja compararlas de un vistazo. */}
-                <div className="barra-habilidad">
-                  <div className="barra-habilidad-fill" style={{ width: rango.pct + '%' }} />
-                </div>
+              <div className="fila-habilidad-arriba">
+                <IconoHabilidad habilidad={h} />
+                <strong>{h.nombre}</strong>
+                <span className="cifra-xp">{xp} XP</span>
+              </div>
+              <p className="suave">{flex(rango.nombre, genero)} · {h.lema}</p>
+              <div className="barra-habilidad">
+                <div className="barra-habilidad-fill" style={{ width: rango.pct + '%' }} />
               </div>
             </div>
           )
@@ -863,7 +862,7 @@ function Progreso({ data, profile, genero, refresh, historial, elogios = [], alV
             <span className={'ins-estado' + (conseguida ? ' ins-estado-si' : '')}>
               {conseguida ? 'Conseguida' : 'Aún no'}
             </span>
-            <div className="suave" style={{ fontSize: '0.72rem', marginTop: 2 }}>{b.desc}</div>
+            <div className="suave" style={{ fontSize: '0.75rem', marginTop: 2 }}>{b.desc}</div>
             {/* Qué DA, no solo qué reconoce: una insignia que hace algo se
                 busca, y para buscarla hay que poder leer qué hace desde
                 antes de tenerla. */}

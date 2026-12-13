@@ -18,6 +18,41 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.47.0 · 13 de diciembre de 2026
+
+**La app, de día.** El tablero nocturno deja paso a un taller claro: fondo de
+vitela casi blanco, tarjetas blancas con un filo fino y el cobalto de los
+escudos. Es el sistema de diseño que eligió la familia, y llega a todas las
+pantallas: la entrada, el panel, el calendario, la nevera, el mundo de la
+peque, la página que cuenta el proyecto y las dos legales.
+
+**Cada color dice una sola cosa.** Cobalto para moverse y elegir, latón para
+lo cumplido, cobre para los Talis y verdín para la XP. El botón "Hecho" es de
+latón y los demás son azules, así que marcar una tarea ya no se confunde con
+canjear un premio o guardar un cambio.
+
+**La navegación.** En el móvil las secciones van en una barra pegada abajo. En
+la tablet apaisada y en el ordenador suben a una cabecera con el escudo y el
+nombre del gremio.
+
+**Se fue lo que pesaba**: los desenfoques, la luz ambiental que hacía
+parpadear el fondo en algunos móviles y sus dos banderas. También el grano de
+las tarjetas y tres imágenes que ya no usaba nadie. Ningún rótulo baja de
+12 px.
+
+**El icono de la app** pasa a cobalto. Quien ya la tenga instalada puede
+seguir viendo el anterior hasta que la vuelva a añadir a la pantalla de
+inicio.
+
+**Arreglada la página del proyecto** (`/narrativa/`). En producción solo se
+veía la portada: las secciones nacían ocultas a la espera de un script en
+línea que la política de seguridad del sitio bloquea. En local se veía bien,
+porque ese servidor no manda la política. El script va ahora en su fichero,
+la página se lee entera aunque no corra, y `tests/paginas.test.js` vigila que
+no vuelva a pasar.
+
+Sin migración.
+
 ## 2.46.0 · 13 de diciembre de 2026
 
 **La nevera abre en un tablero.** La tablet de la cocina enseñaba una columna

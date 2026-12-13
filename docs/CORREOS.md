@@ -32,7 +32,10 @@ dispara es trabajo que hay que mantener a cambio de nada.
 
 ## Decisiones de estas plantillas
 
-- **Fondo claro, no el tablero nocturno de la app.** Gmail y Outlook
+- **Fondo claro.** Cuando se escribieron, la app era oscura y el correo no.
+  Desde la 2.47.0 la app también es clara, con cobalto en los botones; las
+  plantillas siguen con el oro anterior hasta que alguien las cambie a mano
+  en Supabase. Gmail y Outlook
   invierten los colores en modo oscuro con criterios propios, y un correo
   oscuro sale de ahí con el texto ilegible más veces de las que sale bien.
   El oro de la app (`#f5b841`) se queda solo en el botón y el borde, que

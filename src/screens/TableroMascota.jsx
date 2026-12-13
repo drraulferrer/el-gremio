@@ -70,7 +70,7 @@ export default function TableroMascota({ family, data, mascota, quien, refresh }
             <strong>{mascota.name}</strong>
             <div className="suave">{ESPECIE[mascota.species]} · <Talis n={mascota.coins} /></div>
           </div>
-          <Gema xp={mascota.xp} color={mascota.color} mini />
+          <Gema xp={mascota.xp} mini />
         </div>
         <div style={{ marginTop: 10 }}><XPBar xp={mascota.xp} /></div>
       </div>
