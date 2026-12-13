@@ -2,6 +2,7 @@ import Retrato from '../components/Retrato'
 import { DIAS_SEMANA } from '../lib/misiones'
 import { FREQ_LABEL } from '../lib/supabase'
 import { flex, generoDe } from '../lib/genero'
+import { claseDe, esNota, seHace } from '../lib/apuntes'
 
 // ------------------------------------------------------------------
 // Las tres vistas del calendario, solo de pintar: las cuentas llegan
@@ -22,7 +23,11 @@ export function tituloDe(item, perfilesPorId) {
 
 export const emojiDe = (item) => (item.tipo === 'evento' ? item.evento.emoji || '📅' : item.reto.emoji || '⭐')
 
-function Marca({ estado }) {
+/** Lo de toda la casa: ni caras ni «Todo el gremio», que no añaden nada. */
+const deLaCasa = (item) => item.tipo === 'evento' && seHace(item.evento)
+
+function Marca({ estado, deCasa = false }) {
+  if (estado === 'aprobada' && deCasa) return <span className="chip chip-hecho">✓ hecho</span>
   if (estado === 'aprobada') return <span className="chip chip-hecho">✓ hecha</span>
   if (estado === 'pendiente') return <span className="chip chip-pendiente">⏳ por validar</span>
   return null
@@ -30,6 +35,7 @@ function Marca({ estado }) {
 
 /** Las caras de un evento, o de quién es la misión. */
 export function Caras({ item, perfilesPorId, tamano = 28 }) {
+  if (deLaCasa(item)) return null
   if (item.tipo === 'evento' && item.todos) return <span className="cal-todos">Todos</span>
   const ids = item.tipo === 'evento' ? item.perfilIds : [item.perfilId]
   return (
@@ -51,7 +57,7 @@ function quienes(item, perfilesPorId) {
 }
 
 function lineaDe(item, perfilesPorId) {
-  const partes = [quienes(item, perfilesPorId)]
+  const partes = [deLaCasa(item) ? claseDe(item.evento).nombre : quienes(item, perfilesPorId)]
   if (item.tipo === 'evento' && item.minutos != null && item.duracion) {
     partes.push(`hasta las ${deMinutos(item.minutos + item.duracion)}`)
   }
@@ -62,11 +68,15 @@ function lineaDe(item, perfilesPorId) {
   return partes.filter(Boolean).join(' · ')
 }
 
+/** La clase de estilo: una nota va en papel amarillo también aquí. */
+export const tipoDe = (item) =>
+  item.tipo !== 'evento' ? '' : esNota(item.evento) ? ' evento nota' : ' evento'
+
 function FilaDelDia({ item, perfilesPorId, onTocar, enBandeja = false }) {
   // En la bandeja no hay hora que dar: se dice de qué periodo es.
   const sinHora = enBandeja
     ? FREQ_LABEL[item.reto.frequency]
-    : item.tipo === 'evento' ? 'Todo el día' : 'Sin hora'
+    : item.tipo === 'evento' && !deLaCasa(item) ? 'Todo el día' : 'Sin hora'
   const contenido = (
     <>
       <span className={'cal-hora' + (item.minutos == null ? ' sin' : '')}>
@@ -77,11 +87,11 @@ function FilaDelDia({ item, perfilesPorId, onTocar, enBandeja = false }) {
         <strong>{tituloDe(item, perfilesPorId)}</strong>
         <span className="suave">{lineaDe(item, perfilesPorId)}</span>
       </span>
-      <Marca estado={item.estado} />
+      <Marca estado={item.estado} deCasa={deLaCasa(item)} />
       <Caras item={item} perfilesPorId={perfilesPorId} />
     </>
   )
-  const clase = 'cal-fila' + (item.tipo === 'evento' ? ' evento' : '') + (item.estado === 'aprobada' ? ' hecha' : '')
+  const clase = 'cal-fila' + tipoDe(item) + (item.estado === 'aprobada' ? ' hecha' : '')
   return onTocar ? (
     <button type="button" className={clase} onClick={() => onTocar(item)}>{contenido}</button>
   ) : (
@@ -122,7 +132,7 @@ export function VistaDia({ dia, perfilesPorId, onTocarItem, onTocarBandeja, toca
 }
 
 function Ficha({ item, perfilesPorId, onTocar, mini = false }) {
-  const clase = 'cal-ficha' + (item.tipo === 'evento' ? ' evento' : '') + (item.estado === 'aprobada' ? ' hecha' : '')
+  const clase = 'cal-ficha' + tipoDe(item) + (item.estado === 'aprobada' ? ' hecha' : '')
   const contenido = (
     <>
       {item.minutos != null && <span className="cal-ficha-hora">{deMinutos(item.minutos)}</span>}
@@ -231,9 +241,12 @@ export function VistaMes({ filas, perfilesPorId, elegida, onElegir }) {
 
 /**
  * Debajo del mes: lo puntual del día elegido, para leerlo sin salir del
- * mes y, con PIN, apuntar en él una cita o una misión.
+ * mes y apuntar en él: en el panel, también una misión; en la nevera, sin
+ * PIN, una cita, un recado o una nota.
  */
-export function DiaElegido({ dia, titulo, perfilesPorId, onTocarItem, tocable = () => true, onAbrirDia, onApuntar = null }) {
+export function DiaElegido({
+  dia, titulo, perfilesPorId, onTocarItem, tocable = () => true, onAbrirDia, onApuntar = null, onApunte = null
+}) {
   return (
     <section className="cal-elegido" aria-label={titulo}>
       <h4 className="cal-elegido-titulo">{titulo}</h4>
@@ -252,6 +265,11 @@ export function DiaElegido({ dia, titulo, perfilesPorId, onTocarItem, tocable = 
             <button type="button" className="btn btn-mini" onClick={() => onApuntar('evento', dia.fecha)}>+ Evento</button>
             <button type="button" className="btn btn-fantasma btn-mini" onClick={() => onApuntar('colocar', dia.fecha)}>+ Misión</button>
           </>
+        )}
+        {onApunte && (
+          <button type="button" className={'btn btn-mini' + (onApuntar ? ' btn-fantasma' : '')} onClick={() => onApunte(dia.fecha, onApuntar ? 'nota' : 'cita')}>
+            {onApuntar ? '+ Nota o recado' : '+ Apuntar este día'}
+          </button>
         )}
         <button type="button" className="btn btn-fantasma btn-mini" onClick={() => onAbrirDia(dia.fecha)}>
           {dia.hayDeSiempre ? 'Ver el día entero, con lo de cada día' : 'Ver el día entero'}

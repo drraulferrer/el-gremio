@@ -1,7 +1,7 @@
 // ------------------------------------------------------------------
-// Las reglas de `agenda` en la demo (espejo de la migración 063).
+// Las reglas de `agenda` en la demo (espejo de las migraciones 063 y 064).
 //
-// La base pone en la tabla cuatro checks de forma, un índice único y un
+// La base pone en la tabla seis checks de forma, un índice único y un
 // trigger de rango de fechas. La demo los imita aquí, con los mismos
 // nombres en el mensaje de error, para que quien vea fallar algo en la
 // demo reconozca el fallo de producción. Sale de `fakeBackend.js`, que ya
@@ -23,6 +23,9 @@ const check = (nombre) => ({
   message: `new row for relation "agenda" violates check constraint "${nombre}"`,
   code: '23514'
 })
+
+const CLASES = ['nota', 'cita', 'recado', 'llamada', 'tarea', 'cumple']
+const SE_HACEN = ['nota', 'recado', 'llamada', 'tarea']
 
 const hay = (v) => v !== null && v !== undefined && v !== ''
 
@@ -50,6 +53,11 @@ export function errorDeAgenda(fila, existentes = [], { anterior = null, ahora = 
   if (hay(fila.hasta) && ordinal(fila.hasta) < ordinal(fila.dia)) return check('agenda_hasta_tras_dia')
   if (hay(fila.minutos) && !hay(fila.hora)) return check('agenda_minutos_con_hora')
   if (hay(fila.minutos) && (fila.minutos < 5 || fila.minutos > 1440)) return check('agenda_minutos_check')
+
+  if (hay(fila.clase) && (!CLASES.includes(fila.clase) || hay(fila.challenge_id))) return check('agenda_clase_check')
+  if (hay(fila.hecho_at) && (!SE_HACEN.includes(fila.clase) || (fila.repite || 'no') !== 'no')) {
+    return check('agenda_hecho_con_clase')
+  }
 
   // `tg_agenda_en_rango`: solo cuando la fecha es nueva o cambia.
   if (!anterior || ordinal(anterior.dia) !== ordinal(fila.dia)) {

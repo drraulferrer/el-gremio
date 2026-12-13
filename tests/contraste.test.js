@@ -157,3 +157,14 @@ describe('los dos tokens de filo son dos, y a propósito', () => {
     expect((css.match(/var\(--linea\)/g) || []).length).toBeGreaterThan(30)
   })
 })
+
+describe('las notas de la nevera', () => {
+  it('se leen: tinta sobre el papel, también como texto de ejemplo', () => {
+    expect(contraste(token('postit-tinta'), token('postit'))).toBeGreaterThanOrEqual(7)
+  })
+
+  it('el doblez se distingue del papel y el papel no es la vitela', () => {
+    expect(token('postit-doblez')).not.toBe(token('postit'))
+    expect(token('postit')).not.toBe(token('tablero'))
+  })
+})

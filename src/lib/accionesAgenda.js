@@ -1,5 +1,5 @@
 // ------------------------------------------------------------------
-// Escribir en la agenda del calendario (migración 063).
+// Escribir en la agenda del calendario (migraciones 063 y 064).
 //
 // Va aparte de `acciones.js`, que ya pasa de las mil líneas. Las mismas
 // costumbres que allí: cada acción valida antes con las palabras de
@@ -14,6 +14,7 @@
 
 import { supabase, operacion, dayKey } from './supabase'
 import { fechaDeClave, horaEnMinutos, validarEvento, validarColocacion } from './calendario'
+import { claseDe, resumir, TEXTO_DE_NOTA } from './apuntes'
 
 const NOTA_MAXIMA = 280
 
@@ -62,6 +63,32 @@ export function filaDeEvento(datos = {}) {
   }
 }
 
+/**
+ * La fila de un apunte (apuntes.js). Se escribe la clase entera y no solo
+ * lo que cambia: al pasar una nota a cita, lo que era de la nota se va.
+ */
+export function filaDeApunte(datos = {}) {
+  const clase = claseDe(datos)
+  if (!clase) return null
+  const escrito = texto(datos.texto)
+  const resumen = resumir(escrito)
+  const entera = clase.id === 'nota' && escrito !== resumen
+  return {
+    ...filaDeEvento({
+      titulo: clase.id === 'nota' ? resumen : escrito,
+      nota: entera ? escrito : null,
+      emoji: clase.emoji,
+      dia: datos.dia,
+      hora: clase.hora ? datos.hora : null,
+      participantes: clase.quien ? datos.participantes : null,
+      repite: clase.id === 'cumple' ? 'anual' : 'no'
+    }),
+    clase: clase.id,
+    // Lo que no se hace no puede quedarse tachado.
+    ...(clase.seHace ? {} : { hecho_at: null })
+  }
+}
+
 /** La fila de una misión colocada. */
 export function filaDeColocacion(datos = {}) {
   return {
@@ -91,6 +118,36 @@ export async function guardarEvento({ familyId, autorId = null, anterior = null,
     () => cliente.from('agenda').insert([{ ...fila, family_id: familyId, created_by: autorId }]),
     { family_id: familyId }
   )
+}
+
+/** Crea un apunte, o lo cambia si llega `anterior`. */
+export async function guardarApunte({ familyId, autorId = null, anterior = null, datos, cliente = supabase }) {
+  const fila = filaDeApunte(datos)
+  if (!fila) return fallo('Falta decir qué es: una nota, una cita, un recado…')
+  if (!fila.titulo) return fallo('Falta escribir qué.')
+  if (texto(datos.texto).length > TEXTO_DE_NOTA) return fallo(`No puede pasar de ${TEXTO_DE_NOTA} caracteres.`)
+  const sinMover = anterior && mismoDia(anterior.dia, fila.dia)
+  // La hora se mira como se escribió: `filaDeEvento` ya habría convertido
+  // una que no existe en «sin hora».
+  const v = validarEvento({ ...fila, hora: fila.hora ?? (claseDe(datos).hora ? datos.hora : null) }, new Date(), { mirarRango: !sinMover })
+  if (!v.ok) return fallo(v.mensaje)
+  if (anterior) {
+    return operacion('agenda.apunte.editar.error', () => cliente.from('agenda').update(fila).eq('id', anterior.id), {
+      agenda_id: anterior.id
+    })
+  }
+  return operacion(
+    'agenda.apunte.crear.error',
+    () => cliente.from('agenda').insert([{ ...fila, family_id: familyId, created_by: autorId }]),
+    { family_id: familyId }
+  )
+}
+
+/** Tacha un apunte (o quita una nota del tablero), o lo recupera con null. */
+export async function tacharApunte({ id, hechoAt, cliente = supabase }) {
+  return operacion('agenda.apunte.tachar.error', () => cliente.from('agenda').update({ hecho_at: hechoAt }).eq('id', id), {
+    agenda_id: id
+  })
 }
 
 /** Coloca una misión en un día, o la mueve si llega `anterior`. */

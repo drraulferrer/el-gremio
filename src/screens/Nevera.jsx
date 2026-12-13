@@ -3,14 +3,17 @@ import Calendario, { DetalleEvento, conCaras } from './Calendario'
 import NeveraTablero from './NeveraTablero'
 import NeveraPersona from './NeveraPersona'
 import { AvisosDeMarca, ConfirmarMarca, useMarcasNevera } from './NeveraMarcar'
+import { VentanaDeApunte } from './Apuntes'
 import Icono from '../components/Icono'
 import { recargarSiToca } from '../lib/actualizacion'
+import { claseDe } from '../lib/apuntes'
 import { fechaDeClave } from '../lib/calendario'
-import { tituloDeVista } from '../lib/calendarioVistas'
+import { isoDeFecha, tituloDeVista } from '../lib/calendarioVistas'
 import { textoSinConexion } from '../lib/frescura'
 import { perfilesActivos, porRol } from '../lib/miembros'
 import { esDeNoche, esRebote, minutosEnZona, preguntaDe, textoReloj, VUELTA_A_HOY_MS } from '../lib/nevera'
 import { dayKey } from '../lib/supabase'
+import { useApuntes } from '../lib/usarApuntes'
 import { useAhora, useSinTocar, usePantallaEncendida, useRefrescoSolo } from '../lib/usarNevera'
 
 // ------------------------------------------------------------------
@@ -19,8 +22,9 @@ import { useAhora, useSinTocar, usePantallaEncendida, useRefrescoSolo } from '..
 // Con la marca del aparato puesta, la app arranca aquí en lugar del
 // selector de perfiles. Tres sitios: el tablero, que es donde vive; la
 // lista de una persona, al tocar su cara; y el calendario de siempre, con
-// el día en columnas, la semana y el mes. Quitar la marca, colocar y
-// editar están detrás del PIN, en el panel.
+// el día en columnas, la semana y el mes. Quitar la marca, colocar misiones
+// y editar los eventos del panel están detrás del PIN; apuntar una nota, una
+// cita o un recado, no (docs/CALENDARIO.md, «Los apuntes»).
 //
 // A los dos minutos sin que nadie la toque vuelve al tablero, y de noche
 // se queda en negro con la hora.
@@ -32,6 +36,7 @@ import { useAhora, useSinTocar, usePantallaEncendida, useRefrescoSolo } from '..
 // ------------------------------------------------------------------
 
 const TABLERO = { vista: 'tablero' }
+const SIN_AGENDA = []
 
 function Cabecera({ family, fecha, reloj, aviso, onVolver, onAdultos }) {
   return (
@@ -62,6 +67,7 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
   const [donde, setDonde] = useState(TABLERO)
   const [detalle, setDetalle] = useState(null)
   const [preguntando, setPreguntando] = useState(null)
+  const [apunte, setApunte] = useState(null)
   const [dormida, setDormida] = useState(false)
   const deNoche = dormida && esDeNoche(minutos)
 
@@ -71,14 +77,15 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
   const perfiles = useMemo(() => porRol(perfilesActivos(data.profiles)), [data.profiles])
   const perfilesPorId = useMemo(() => new Map(data.profiles.map((p) => [p.id, p])), [data.profiles])
   const marcas = useMarcasNevera({ family, perfilesPorId, completions: data.completions, refresh })
+  const apuntes = useApuntes({ familyId: family.id, agenda: data.agenda || SIN_AGENDA, refresh })
   const datos = useMemo(() => ({
     perfiles,
     challenges: data.challenges,
     plan: data.planDiario || [],
-    agenda: data.agenda || [],
+    agenda: apuntes.agenda,
     completions: marcas.completions,
     fecha
-  }), [perfiles, data.challenges, data.planDiario, data.agenda, marcas.completions, fecha])
+  }), [perfiles, data.challenges, data.planDiario, apuntes.agenda, marcas.completions, fecha])
 
   const hayNueva = useRef(versionNueva)
   hayNueva.current = versionNueva
@@ -86,6 +93,7 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
     setDonde(TABLERO)
     setDetalle(null)
     setPreguntando(null)
+    setApunte(null)
     setDormida(esDeNoche(minutosEnZona(new Date())))
     if (hayNueva.current) recargarSiToca({ ocultaMs: VUELTA_A_HOY_MS, motivo: 'nevera_quieta' })
   }, VUELTA_A_HOY_MS)
@@ -93,11 +101,14 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
   // En la lista de alguien ya se ha tocado su cara para entrar, así que no
   // se vuelve a preguntar si ha sido esa persona. A una mascota, sí: hay que
   // saber quién lo ha hecho con ella.
+  const abrirEvento = (item) =>
+    claseDe(item.evento) ? setApunte({ modo: 'ver', fila: item.evento }) : setDetalle(conCaras(item))
+
   const ultimaMarca = useRef(0)
   async function tocar(item, perfil) {
     const t = Date.now()
     if (esRebote(t, ultimaMarca.current)) return
-    if (item.tipo === 'evento') return setDetalle(conCaras(item))
+    if (item.tipo === 'evento') return abrirEvento(item)
     if (preguntaDe(perfil) === 'quien') return setPreguntando({ item, perfil })
     ultimaMarca.current = t
     const r = await marcas.marcar(item, perfil)
@@ -125,6 +136,7 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
           family={family}
           data={{ ...data, completions: marcas.completions }}
           marcas={marcas}
+          apuntes={apuntes}
           vistaInicial={donde.cual}
           refresh={refresh}
         />
@@ -146,7 +158,10 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
           minutosAhora={minutos}
           onAbrirPersona={(p) => setDonde({ vista: 'persona', id: p.id })}
           onAbrirCalendario={(cual) => setDonde({ vista: 'calendario', cual })}
-          onAbrirEvento={(item) => setDetalle(conCaras(item))}
+          onAbrirEvento={abrirEvento}
+          onAbrirNota={(fila) => setApunte({ modo: 'ver', fila })}
+          onApuntar={() => setApunte({ modo: 'escribir', dia: isoDeFecha(fecha), clase: 'nota' })}
+          onTachar={apuntes.tachar}
         />
       )}
 
@@ -161,7 +176,8 @@ export default function Nevera({ family, data, refresh, conexion, versionNueva =
         />
       )}
       {detalle && <DetalleEvento item={detalle} perfilesPorId={perfilesPorId} onCerrar={() => setDetalle(null)} />}
-      <AvisosDeMarca marcas={marcas} />
+      <VentanaDeApunte abierto={apunte} onAbrir={setApunte} perfiles={perfiles} perfilesPorId={perfilesPorId} acciones={apuntes} />
+      <AvisosDeMarca marcas={apuntes.hecho || apuntes.aviso ? apuntes : marcas} />
 
       {/* El primer toque solo despierta: esto lo recibe entero, y lo que
           hay debajo no se entera. */}

@@ -11,7 +11,8 @@ import { flex, generoDe } from '../lib/genero'
 // ------------------------------------------------------------------
 // Los dos formularios del calendario: un evento y una misión colocada.
 //
-// Solo se abren detrás del PIN (docs/CALENDARIO.md, «Quién puede qué»).
+// Solo se abren detrás del PIN (docs/CALENDARIO.md, «Quién puede qué»). Los
+// apuntes, que no lo piden, tienen el suyo en Apuntes.jsx.
 // Validan con las mismas palabras que `calendario.js` antes de escribir;
 // el mensaje que vuelve de la acción se enseña tal cual, porque ya viene
 // dicho para quien lo lee.
@@ -22,7 +23,7 @@ const DURACIONES = [15, 30, 45, 60, 90, 120, 180, 240]
 const textoDuracion = (m) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`)
 
 /** Borrar en dos toques: el primero pregunta, el segundo borra. */
-function BotonBorrar({ etiqueta, aviso, onBorrar, ocupado }) {
+export function BotonBorrar({ etiqueta, aviso, onBorrar, ocupado }) {
   const [seguro, setSeguro] = useState(false)
   if (!seguro) {
     return (
@@ -43,7 +44,7 @@ function BotonBorrar({ etiqueta, aviso, onBorrar, ocupado }) {
 }
 
 /** Caras que se encienden y se apagan. Ninguna encendida es «todo el gremio». */
-function ElegirPersonas({ perfiles, elegidos, onCambiar }) {
+export function ElegirPersonas({ perfiles, elegidos, onCambiar }) {
   const todos = elegidos.length === 0
   const alternar = (id) => onCambiar(elegidos.includes(id) ? elegidos.filter((x) => x !== id) : [...elegidos, id])
   return (

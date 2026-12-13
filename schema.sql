@@ -493,6 +493,25 @@ create unique index if not exists agenda_mision_una_vez
   on public.agenda (family_id, dia, challenge_id, profile_id)
   where challenge_id is not null;
 
+-- Los apuntes (migración 064): un evento con `clase`. `hecho_at` es cuándo
+-- se tachó, o cuándo se quitó una nota del tablero de la nevera.
+alter table public.agenda add column if not exists clase text;
+alter table public.agenda add column if not exists hecho_at timestamptz;
+
+alter table public.agenda drop constraint if exists agenda_clase_check;
+alter table public.agenda add constraint agenda_clase_check check (
+  clase is null
+  or (clase in ('nota','cita','recado','llamada','tarea','cumple') and challenge_id is null)
+);
+
+-- El `clase is not null` no sobra: sin el, un evento sin clase daria null,
+-- y un check da por bueno lo que sale null.
+alter table public.agenda drop constraint if exists agenda_hecho_con_clase;
+alter table public.agenda add constraint agenda_hecho_con_clase check (
+  hecho_at is null
+  or (clase is not null and clase in ('nota','recado','llamada','tarea') and repite = 'no')
+);
+
 -- Las tablas nuevas no heredan los grants de siempre (lección de la 028).
 grant select on public.agenda to anon;
 grant select, insert, update, delete on public.agenda to authenticated;

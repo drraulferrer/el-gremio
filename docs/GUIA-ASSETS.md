@@ -40,6 +40,7 @@ Cada color dice una sola cosa. Los valores viven en `:root`, en
 | Visto bueno | `--exito` | `#1a6e36` | `#c5ffca` |
 | Corrección | `--peligro` | `#bf0715` | `#ffdad6` |
 | Mundo de la peque | `--pergamino` / `--estrella` | `#f5efe0` / `#ffc24b` | |
+| Papel de las notas | `--postit` / `--postit-tinta` | `#fff0a3` / `#33290a` | `--postit-doblez` `#e6cb55`, la esquina |
 
 Dos colores se apartan del sistema original, y los dos por contraste:
 
@@ -88,6 +89,7 @@ Otros prompts base:
    actualizar una, fichero nuevo con la versión en el nombre, porque se
    guardan un año en caché.
 7. Nada de desenfoques, degradados de fondo ni capas animadas. La profundidad la dan el tono y un filo de 1 px.
+8. El amarillo de post-it es papel y nada más: solo va en una nota. La excepción a la regla 7 es su sombra, que sigue el corte de la esquina.
 8. Ningún rótulo por debajo de 12 px.
 
 ## Sellos de oficio (insignias v1, 73 piezas)

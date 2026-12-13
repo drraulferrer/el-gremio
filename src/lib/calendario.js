@@ -229,7 +229,8 @@ function itemDeEvento(evento) {
     evento,
     minutos: horaEnMinutos(evento.hora),
     duracion: evento.minutos ?? null,
-    estado: null
+    // Un recado tachado se pinta como una misión hecha (apuntes.js).
+    estado: evento.hecho_at ? 'aprobada' : null
   }
 }
 

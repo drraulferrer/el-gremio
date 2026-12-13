@@ -1,7 +1,8 @@
 import Retrato from '../components/Retrato'
 import { FREQ_LABEL } from '../lib/supabase'
 import { esMarcable, dondeVaAhora, textoReloj } from '../lib/nevera'
-import { deMinutos, tituloDe, emojiDe } from './CalendarioVistas'
+import { claseDe, seHace } from '../lib/apuntes'
+import { deMinutos, tituloDe, emojiDe, tipoDe } from './CalendarioVistas'
 
 // ------------------------------------------------------------------
 // El día entero en la tablet de la nevera: una columna por persona, y la
@@ -16,11 +17,12 @@ import { deMinutos, tituloDe, emojiDe } from './CalendarioVistas'
 function horaDe(item, enBandeja) {
   if (enBandeja) return FREQ_LABEL[item.reto.frequency] || ''
   if (item.minutos != null) return deMinutos(item.minutos)
-  return item.tipo === 'evento' ? 'Todo el día' : ''
+  if (item.tipo !== 'evento') return ''
+  return seHace(item.evento) ? claseDe(item.evento).nombre : 'Todo el día'
 }
 
 function estadoEnPalabras(item, marcable) {
-  if (item.tipo === 'evento') return 'evento'
+  if (item.tipo === 'evento' && !seHace(item.evento)) return 'evento'
   if (item.estado === 'aprobada') return 'hecha'
   if (item.estado === 'pendiente') return 'por validar'
   return marcable ? 'sin hacer, toca para marcarla' : 'sin hacer'
@@ -32,7 +34,7 @@ export function FilaNevera({ item, perfil, perfilesPorId, fecha, ahora, onTocar,
   const titulo = tituloDe(item, perfilesPorId)
   const hora = horaDe(item, enBandeja)
   const clase =
-    'nev-fila' + (item.tipo === 'evento' ? ' evento' : '') + (item.estado === 'aprobada' ? ' hecha' : '')
+    'nev-fila' + tipoDe(item) + (item.estado === 'aprobada' ? ' hecha' : '')
   const contenido = (
     <>
       <span className="nev-emoji" aria-hidden="true">{emojiDe(item)}</span>
@@ -43,7 +45,7 @@ export function FilaNevera({ item, perfil, perfilesPorId, fecha, ahora, onTocar,
         {hora && <span className={'nev-hora' + (item.minutos == null || enBandeja ? ' sin' : '')}>{hora}</span>}
         <span className="nev-titulo">{titulo}</span>
       </span>
-      {item.tipo === 'mision' && (
+      {(item.tipo === 'mision' || seHace(item.evento)) && (
         <span className={'nev-marca' + (item.estado ? ' ' + item.estado : '')} aria-hidden="true">
           {item.estado === 'aprobada' ? '✓' : item.estado === 'pendiente' ? '⏳' : ''}
         </span>

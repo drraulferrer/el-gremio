@@ -16,6 +16,7 @@
 import { dayKey, diaSemana } from './supabase'
 import { agendaDelDia, eventoTocaEl, fechaDeClave } from './calendario'
 import { diaDelGremio, moverFecha, puntualesDelDia } from './calendarioVistas'
+import { esNota, pendientesDeAntes, seHace } from './apuntes'
 
 /** Las filas de «Hoy» que caben en una tablet sin desplazar nada. */
 export const TOPE_HOY = 5
@@ -35,22 +36,33 @@ const CERCA_DESPUES = 60
 // ------------------------------------------------------------------
 
 function cuandoEs(item, ahora) {
+  if (item.estado) return 'hecho'
   if (item.minutos == null) return 'todo el dia'
   if (item.minutos > ahora) return 'luego'
+  // Una cita pasa; una llamada que nadie ha hecho sigue pendiente.
+  if (seHace(item.evento)) return 'pendiente'
   return item.duracion && item.minutos + item.duracion > ahora ? 'ahora' : 'antes'
 }
 
 const deCuando = (filas, cuando) => filas.filter((f) => f.cuando === cuando)
 
+/** Un recado de otro día, con la forma de los de hoy. */
+const deOtroDia = (evento) => ({
+  clave: `evento:${evento.id}`, tipo: 'evento', evento, minutos: null, duracion: null, estado: null,
+  perfilIds: [], todos: true, cuando: 'atrasado'
+})
+
 /**
  * Los eventos de hoy, en el orden en que importan: lo que está pasando, lo
- * siguiente, lo de después y lo de todo el día. Lo que ya pasó va aparte.
+ * siguiente, lo de después, lo que se pasó de hora sin hacerse, lo de todo
+ * el día y lo que quedó de otros días. Lo que ya pasó y lo tachado van
+ * aparte. Las notas no salen aquí: tienen su sitio en el centro.
  *
- * @returns {{ filas: object[], mas: number, antes: object[] }}
+ * @returns {{ filas: object[], mas: number, antes: object[], hechos: object[] }}
  */
 export function eventosDeHoy(datos, minutosAhora) {
   const eventos = diaDelGremio(datos).items
-    .filter((item) => item.tipo === 'evento')
+    .filter((item) => item.tipo === 'evento' && !esNota(item.evento))
     .map((item) => ({ ...item, cuando: cuandoEs(item, minutosAhora) }))
 
   const [siguiente, ...despues] = deCuando(eventos, 'luego')
@@ -58,12 +70,15 @@ export function eventosDeHoy(datos, minutosAhora) {
     ...deCuando(eventos, 'ahora'),
     ...(siguiente ? [{ ...siguiente, cuando: 'siguiente' }] : []),
     ...despues,
-    ...deCuando(eventos, 'todo el dia')
+    ...deCuando(eventos, 'pendiente'),
+    ...deCuando(eventos, 'todo el dia'),
+    ...pendientesDeAntes(datos.agenda, datos.fecha).map(deOtroDia)
   ]
   return {
     filas: enOrden.slice(0, TOPE_HOY),
     mas: Math.max(0, enOrden.length - TOPE_HOY),
-    antes: deCuando(eventos, 'antes')
+    antes: deCuando(eventos, 'antes'),
+    hechos: deCuando(eventos, 'hecho')
   }
 }
 
@@ -116,10 +131,13 @@ export function genteDelTablero({ perfiles = [], ...datos }, minutosAhora) {
 /**
  * El próximo día señalado. Cuenta como señalado un evento sin hora que no
  * es de cada semana: un cumpleaños, Nochebuena, un viaje. Lo que tiene
- * hora es una cita, y para eso está «Estos días».
+ * hora es una cita, y para eso está «Estos días». Un recado sin hora
+ * tampoco cuenta: nadie espera seis días para comprar pilas.
  */
 export function cuentaAtras({ agenda = [], fecha }) {
-  const senalados = agenda.filter((f) => !f.challenge_id && f.titulo && !f.hora && f.repite !== 'semanal')
+  const senalados = agenda.filter(
+    (f) => !f.challenge_id && f.titulo && !f.hora && f.repite !== 'semanal' && !seHace(f)
+  )
   if (senalados.length === 0) return null
   for (let dias = 1; dias <= DIAS_CUENTA; dias += 1) {
     const dia = moverFecha('dia', fecha, dias)
@@ -129,13 +147,16 @@ export function cuentaAtras({ agenda = [], fecha }) {
   return null
 }
 
-/** Lo puntual desde mañana, sin el evento que ya sale en la cuenta atrás. */
+/**
+ * Lo puntual desde mañana, sin el evento que ya sale en la cuenta atrás, ni
+ * las notas, que saldrán en el centro cuando llegue su día, ni lo tachado.
+ */
 export function proximosDias(datos, eventoEnCuenta = null) {
   const filas = []
   for (let n = 1; n <= DIAS_PROXIMOS && filas.length < TOPE_PROXIMOS; n += 1) {
     const dia = moverFecha('dia', datos.fecha, n)
     for (const item of puntualesDelDia({ ...datos, fecha: dia }).fichas) {
-      if (item.tipo === 'evento' && item.evento.id === eventoEnCuenta) continue
+      if (item.tipo === 'evento' && (item.evento.id === eventoEnCuenta || esNota(item.evento) || item.estado)) continue
       filas.push({ clave: `${dayKey(dia)}:${item.clave}`, fecha: dia, item })
     }
   }
@@ -149,7 +170,8 @@ export function proximosDias(datos, eventoEnCuenta = null) {
 /**
  * El día de alguien, separado en lo que le falta, lo que puede hacer
  * cuando quiera, lo que ha hecho HOY y sus citas. Lo semanal que hizo otro
- * día no sale: ni se pide otra vez ni es de hoy.
+ * día no sale: ni se pide otra vez ni es de hoy. Los recados y las notas
+ * tampoco: son de toda la casa.
  */
 export function listaDePersona({ perfil, challenges = [], plan = [], agenda = [], completions = [], fecha }) {
   const { items, cuandoSea } = agendaDelDia({ perfil, challenges, plan, agenda, completions, fecha })
@@ -164,7 +186,7 @@ export function listaDePersona({ perfil, challenges = [], plan = [], agenda = []
     porHacer: misiones.filter((i) => !i.estado),
     cuandoSea: cuandoSea.filter((i) => !i.estado),
     hecho: [...misiones, ...cuandoSea].filter((i) => i.estado && deHoy.has(i.reto.id)),
-    citas: items.filter((i) => i.tipo === 'evento')
+    citas: items.filter((i) => i.tipo === 'evento' && !seHace(i.evento))
   }
 }
 

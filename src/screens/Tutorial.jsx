@@ -390,7 +390,7 @@ const PASOS_MAPA = [
         </div>
         <div className="carta">
           <strong>Dispositivos</strong>
-          <div className="suave">El QR y la dirección para abrir el gremio en otro móvil o tablet, con las instrucciones de instalación, y la marca que convierte una tablet en la de la nevera.</div>
+          <div className="suave">El QR y la dirección para abrir el gremio en otro móvil o tablet, con las instrucciones de instalación, y la marca que convierte una tablet en la de la nevera. En ella, cualquiera de casa apunta notas, citas y recados sin PIN.</div>
         </div>
         <div className="carta">
           <strong>Datos</strong>

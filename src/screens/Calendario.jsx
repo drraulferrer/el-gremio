@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import Retrato from '../components/Retrato'
 import { Modal } from '../components/ui'
 import { perfilesActivos, porRol } from '../lib/miembros'
@@ -12,7 +12,10 @@ import { guardarEvento, colocarMision, quitarDeAgenda } from '../lib/accionesAge
 import { VistaDia, VistaSemana, VistaMes, DiaElegido } from './CalendarioVistas'
 import { FormEvento, FormColocar } from './CalendarioFormularios'
 import { VistaColumnas } from './NeveraVistas'
-import { ConfirmarMarca } from './NeveraMarcar'
+import { AvisosDeMarca, ConfirmarMarca } from './NeveraMarcar'
+import { VentanaDeApunte } from './Apuntes'
+import { claseDe, seHace, textoDe } from '../lib/apuntes'
+import { useApuntes } from '../lib/usarApuntes'
 import { columnasDelDia, esMarcable, minutosEnZona } from '../lib/nevera'
 import { useAhora } from '../lib/usarNevera'
 
@@ -29,8 +32,13 @@ import { useAhora } from '../lib/usarNevera'
 // llega en la tablet de la nevera, el día va en columnas por persona y se
 // marca en el acto tocando y confirmando (NeveraVistas.jsx). De volver sola
 // al tablero se ocupa la nevera, que desmonta esto.
+//
+// Los apuntes (notas, recados, llamadas…) se escriben y se tachan en los dos
+// sitios donde alguien puede escribir: el panel y la nevera, y en esta sin
+// PIN (docs/CALENDARIO.md, «Los apuntes»).
 // ------------------------------------------------------------------
 
+const SIN_AGENDA = []
 const VISTAS = [['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']]
 
 /** Un evento del día de una persona, con las caras que espera el detalle. */
@@ -55,16 +63,18 @@ export function DetalleEvento({ item, perfilesPorId, onCerrar }) {
     : item.perfilIds.map((id) => perfilesPorId.get(id)?.name).filter(Boolean).join(', ')
   return (
     <Modal titulo={`${e.emoji || '📅'} ${e.titulo}`} onClose={onCerrar}>
-      <p>{e.hora ? `A las ${textoHora(e.hora)}` : 'Todo el día'}{e.minutos ? `, ${e.minutos} minutos` : ''}</p>
-      <p className="suave">{quien}</p>
+      {(e.hora || !seHace(e)) && (
+        <p>{e.hora ? `A las ${textoHora(e.hora)}` : 'Todo el día'}{e.minutos ? `, ${e.minutos} minutos` : ''}</p>
+      )}
+      <p className="suave">{quien}{e.hecho_at && (e.clase === 'nota' ? ' · ya quitada' : ' · hecho')}</p>
       {textoRepeticion(e) && <p className="suave">{textoRepeticion(e)}</p>}
-      {e.nota && <p>{e.nota}</p>}
+      {e.nota && <p className="apunte-entero">{textoDe(e)}</p>}
     </Modal>
   )
 }
 
 export default function Calendario({
-  family, data, perfil = null, editable = false, marcas = null, vistaInicial = 'dia', autorId = null, refresh
+  family, data, perfil = null, editable = false, marcas = null, apuntes = null, vistaInicial = 'dia', autorId = null, refresh
 }) {
   const nevera = !!marcas
   const perfiles = useMemo(() => porRol(perfilesActivos(data.profiles)), [data.profiles])
@@ -78,6 +88,11 @@ export default function Calendario({
   const [marcando, setMarcando] = useState(null)
   // El «+» de un día de la semana: primero se elige qué se apunta.
   const [apuntandoEn, setApuntandoEn] = useState(null)
+  // La nevera trae los suyos, para que el «Deshacer» siga al volver al tablero.
+  const propios = useApuntes({ familyId: family.id, autorId, agenda: data.agenda || SIN_AGENDA, refresh })
+  const acciones = apuntes || propios
+  const [apunte, setApunte] = useState(null)
+  const escribe = editable || nevera
   // En la nevera la hora avanza sola, por la línea de «ahora».
   const ahora = useAhora(nevera ? 30_000 : 0)
 
@@ -85,10 +100,10 @@ export default function Calendario({
     perfiles: filtro === 'todos' ? perfiles : perfiles.filter((p) => p.id === filtro),
     challenges: data.challenges,
     plan: data.planDiario || [],
-    agenda: data.agenda || [],
+    agenda: acciones.agenda,
     completions: data.completions,
     fecha
-  }), [fecha, filtro, perfiles, data])
+  }), [fecha, filtro, perfiles, data, acciones.agenda])
 
   const contenido = useMemo(() => {
     if (vista === 'semana') return semanaDelGremio(datos)
@@ -107,10 +122,19 @@ export default function Calendario({
     setVista('dia')
   }
 
+  // El día elegido sale debajo del mes, fuera de la pantalla en un móvil: al
+  // tocarlo se baja hasta él, que es donde está el botón de apuntar.
+  const refMes = useRef(null)
+  function elegirDia(f) {
+    setFecha(f)
+    requestAnimationFrame(() => refMes.current?.lastElementChild?.scrollIntoView({ block: 'nearest' }))
+  }
+
   // Qué se puede tocar. Sin PIN, solo los eventos (para leer su detalle).
   const tocable = (item) => editable || item.tipo === 'evento'
 
   function tocarItem(item) {
+    if (escribe && item.tipo === 'evento' && claseDe(item.evento)) return setApunte({ modo: 'ver', fila: item.evento })
     if (!editable) {
       if (item.tipo === 'evento') setDetalle(item)
       return
@@ -124,7 +148,7 @@ export default function Calendario({
   // En la nevera: un evento abre su detalle; una misión de hoy sin hacer,
   // la pregunta de quién la ha hecho.
   function tocarEnNevera(item, dueno) {
-    if (item.tipo === 'evento') return setDetalle(conCaras(item))
+    if (item.tipo === 'evento') return claseDe(item.evento) ? tocarItem(item) : setDetalle(conCaras(item))
     if (dueno && esMarcable(item, fecha, new Date())) setMarcando({ item, perfil: dueno })
   }
 
@@ -133,6 +157,11 @@ export default function Calendario({
   function apuntar(tipo, f) {
     setApuntandoEn(null)
     setEditando({ tipo, fila: null, dia: isoDeFecha(f) })
+  }
+
+  const apuntarEn = (f, clase = 'cita') => {
+    setApuntandoEn(null)
+    setApunte({ modo: 'escribir', dia: isoDeFecha(f), clase })
   }
 
   const tocarBandeja = editable
@@ -188,6 +217,12 @@ export default function Calendario({
         <div className="fila-botones cal-acciones">
           <button type="button" className="btn btn-mini" onClick={() => setEditando({ tipo: 'evento', fila: null })}>+ Evento</button>
           <button type="button" className="btn btn-fantasma btn-mini" onClick={() => setEditando({ tipo: 'colocar', fila: null })}>+ Misión en un día</button>
+          <button type="button" className="btn btn-fantasma btn-mini" onClick={() => apuntarEn(fecha, 'nota')}>+ Nota o recado</button>
+        </div>
+      )}
+      {nevera && vista === 'dia' && (
+        <div className="fila-botones cal-acciones">
+          <button type="button" className="btn btn-mini" onClick={() => apuntarEn(fecha)}>+ Apuntar este día</button>
         </div>
       )}
 
@@ -212,12 +247,12 @@ export default function Calendario({
           onAbrirDia={abrirDia}
           onTocarFicha={tocarItem}
           tocable={tocable}
-          onApuntar={editable ? setApuntandoEn : null}
+          onApuntar={editable ? setApuntandoEn : nevera ? apuntarEn : null}
         />
       )}
       {vista === 'mes' && (
-        <>
-          <VistaMes filas={contenido} perfilesPorId={perfilesPorId} elegida={dayKey(fecha)} onElegir={setFecha} />
+        <div className="cal-mes-y-dia" ref={refMes}>
+          <VistaMes filas={contenido} perfilesPorId={perfilesPorId} elegida={dayKey(fecha)} onElegir={elegirDia} />
           <DiaElegido
             dia={diaElegido}
             titulo={tituloDeVista('dia', fecha)}
@@ -226,8 +261,9 @@ export default function Calendario({
             tocable={tocable}
             onAbrirDia={abrirDia}
             onApuntar={editable ? apuntar : null}
+            onApunte={escribe ? apuntarEn : null}
           />
-        </>
+        </div>
       )}
 
       {apuntandoEn && (
@@ -238,6 +274,9 @@ export default function Calendario({
             </button>
             <button type="button" className="btn btn-bloque" onClick={() => apuntar('colocar', apuntandoEn)}>
               Una misión ese día
+            </button>
+            <button type="button" className="btn btn-bloque" onClick={() => apuntarEn(apuntandoEn, 'nota')}>
+              Una nota, un recado o una llamada
             </button>
           </div>
         </Modal>
@@ -277,6 +316,8 @@ export default function Calendario({
         />
       )}
       {detalle && <DetalleEvento item={detalle} perfilesPorId={perfilesPorId} onCerrar={() => setDetalle(null)} />}
+      <VentanaDeApunte abierto={apunte} onAbrir={setApunte} perfiles={perfiles} perfilesPorId={perfilesPorId} acciones={acciones} />
+      {editable && <AvisosDeMarca marcas={propios} />}
     </div>
   )
 }

@@ -71,6 +71,12 @@
   --estrella: #ffc24b;
   --estrella-honda: #ff9f43;
 
+  /* El papel de las notas de la nevera. Es amarillo de verdad, y no el
+     latón ni la estrella: aquí el color no dice nada, es papel. */
+  --postit: #fff0a3;
+  --postit-doblez: #e6cb55;
+  --postit-tinta: #33290a;
+
   --radio: 20px;
   --radio-s: 12px;
 
@@ -4622,6 +4628,8 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
 /* Lo puntual del día elegido, debajo de la rejilla. */
 .cal-elegido {
   margin-top: 12px;
+  /* Que la barra de abajo no tape los botones al bajar hasta aquí. */
+  scroll-margin-bottom: calc(84px + var(--sab));
   padding: 12px;
   background: var(--carta);
   border: 1px solid var(--linea);
@@ -4886,6 +4894,8 @@ button.nev-fila:active { transform: scale(0.98); }
   display: flex;
   align-items: center;
   gap: 14px;
+  /* Con `left: 50%`, sin esto solo tendría media pantalla para crecer. */
+  width: max-content;
   max-width: min(560px, calc(100vw - 32px));
   padding: 12px 16px;
   transform: translateX(-50%);
@@ -4895,6 +4905,9 @@ button.nev-fila:active { transform: scale(0.98); }
   border-radius: var(--radio-s);
   box-shadow: var(--sombra-2);
 }
+
+/* En el panel hay una barra de secciones debajo. */
+.app:not(.nevera) .nev-deshacer { bottom: calc(80px + var(--sab)); }
 
 /* De noche, negro y la hora. Es un botón de lado a lado: el primer toque
    despierta el tablero y no llega a lo que hay debajo. */
@@ -4918,8 +4931,8 @@ button.nev-fila:active { transform: scale(0.98); }
 }
 
 /* ----------------- el tablero (2.46.0) -----------------
-   Tres columnas y un muelle de botones, a pantalla completa y sin
-   desplazar nada en una tablet en horizontal. En algo más estrecho se
+   Tres columnas, la tira de la gente y un muelle de botones, a pantalla
+   completa y sin desplazar nada en una tablet en horizontal. En algo más estrecho se
    apila y la página se desplaza como cualquier otra. */
 
 .tbl,
@@ -4976,59 +4989,186 @@ button.nev-fila:active { transform: scale(0.98); }
 
 .tbl-antes { margin: 0; color: var(--tinta-suave); font-size: 0.95rem; }
 
-.tbl-gente { display: flex; flex-direction: column; gap: 12px; }
+/* Un recado lleva su casilla al lado, del tamaño de un dedo. */
+.tbl-con-casilla { display: grid; grid-template-columns: minmax(0, 1fr) 60px; border-top: 1px solid var(--linea); }
+.tbl-con-casilla .tbl-evento { border-top: 0; padding-right: 0; }
+.tbl-con-casilla.destacado { border-top-color: transparent; background: var(--azul-suave); }
+.tbl-con-casilla .tbl-evento.destacado { background: none; }
 
-.tbl-fichas { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; --por-fila: 3; }
-.tbl-fichas.muchas { --por-fila: 4; }
+.tbl-casilla { display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+.tbl-casilla .nev-marca { background: var(--carta); }
+.tbl-casilla:active .nev-marca { border-color: var(--exito); background: var(--exito-fondo); }
 
-.tbl-ficha {
-  flex: 0 1 calc((100% - 10px * (var(--por-fila) - 1)) / var(--por-fila));
-  min-width: 0;
+/* ----------------- las notas (2.48.0) -----------------
+   Papel amarillo con la esquina doblada. El papel es `::before`, recortado,
+   y el doblez `::after`: así la sombra, que va en el botón, sigue el corte
+   de la esquina. */
+.postit {
+  --pliegue: 26px;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 132px;
+  padding: 14px 14px 24px;
+  border: 0;
+  background: none;
+  color: var(--postit-tinta);
+  font: 600 1.35rem/1.25 var(--cuerpo);
+  text-align: left;
+  filter: drop-shadow(0 3px 5px rgba(11, 28, 48, 0.16));
+}
+
+.postit::before,
+.postit::after { content: ''; position: absolute; z-index: -1; }
+
+.postit::before {
+  inset: 0;
+  background: var(--postit);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pliegue)), calc(100% - var(--pliegue)) 100%, 0 100%);
+}
+
+.postit::after {
+  right: 0;
+  bottom: 0;
+  width: var(--pliegue);
+  height: var(--pliegue);
+  background: var(--postit-doblez);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.postit.medio { font-size: 1.1rem; }
+.postit.largo { font-size: 1rem; }
+
+.postit-texto { display: block; white-space: pre-line; overflow-wrap: anywhere; }
+
+button.postit { cursor: pointer; }
+button.postit:active { transform: scale(0.98); }
+
+/* Pegados a mano: uno se tuerce a un lado y el siguiente al otro. */
+.tbl-corcho .postit:nth-child(odd) { rotate: -0.8deg; }
+.tbl-corcho .postit:nth-child(even) { rotate: 0.7deg; }
+
+.tbl-notas { display: flex; flex-direction: column; gap: 14px; }
+
+.tbl-corcho {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(132px, 1fr);
+  gap: 14px;
+}
+
+/* El texto que no cabe se corta con puntos: entero se lee al tocarla. */
+.tbl-corcho .postit-texto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.tbl-corcho .postit.largo .postit-texto { -webkit-line-clamp: 6; }
+
+.tbl-corcho.muchas { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(116px, auto); gap: 10px; }
+.muchas .postit { min-height: 116px; padding: 10px 10px 20px; font-size: 1.05rem; }
+.muchas .postit.medio,
+.muchas .postit.largo { font-size: 0.92rem; }
+
+.postit-hueco {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 14px 8px 10px;
-  border: 1px solid var(--linea);
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 10px;
+  border: 2px dashed var(--filo-control);
   border-radius: var(--radio-s);
-  background: var(--tablero-hondo);
-  color: var(--tinta);
-  font: inherit;
+  background: none;
+  color: var(--azul);
+  font: 600 1.1rem var(--cuerpo);
   cursor: pointer;
 }
+
+.postit-hueco span { font-size: 1.7rem; line-height: 1; }
+/* Sin notas, el hueco es todo el corcho. */
+.postit-hueco:only-child { grid-column: 1 / -1; }
+
+/* La nota abierta, y el papel donde se escribe. */
+.postit-abierto { margin: 4px 2px 16px; min-height: 160px; font-size: 1.4rem; }
+.postit-escribir { min-height: 0; padding: 0; }
+.postit-escribir textarea {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--postit-tinta);
+  font: 600 1.25rem/1.3 var(--cuerpo);
+  resize: none;
+}
+.postit-escribir textarea::placeholder { color: var(--postit-tinta); opacity: 0.7; }
+
+/* Una nota también es amarilla en el día, la semana y el mes. */
+.cal-fila.nota,
+.cal-ficha.nota,
+.nev-fila.nota { background: var(--postit); border-color: var(--postit-doblez); color: var(--postit-tinta); }
+.nota .suave,
+.nota .nev-hora,
+.nota .cal-hora { color: var(--postit-tinta); }
+
+.apunte-clases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+
+.apunte-clase {
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 1px solid var(--filo-control);
+  border-radius: var(--radio-s);
+  background: var(--carta);
+  color: var(--tinta);
+  font: 600 0.95rem var(--cuerpo);
+  cursor: pointer;
+}
+
+.apunte-clase.sel { border-color: var(--azul); background: var(--azul-suave); color: var(--azul-tinta); box-shadow: inset 0 0 0 1px var(--azul); }
+
+.apunte-pista { margin: -4px 4px 12px; }
+.apunte-cuando { margin: 0 0 14px; }
+.apunte-cuando::first-letter { text-transform: uppercase; }
+.apunte-entero { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ----------------- la gente, en una tira ----------------- */
+.tbl-gente {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tbl-ficha {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-s);
+  background: var(--carta);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tbl-ficha > :first-child { flex: none; }
 
 .tbl-evento:active,
 .tbl-ficha:active,
 .tbl-muelle button:active { transform: scale(0.98); }
 
-.tbl-ficha strong {
-  max-width: 100%;
-  font-family: var(--display);
-  font-size: 1.45rem;
-  line-height: 1.15;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tbl-toca { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 4px; line-height: 1.2; text-align: center; }
-/* Tres líneas como mucho: el título entero está en la lista de esa persona. */
-.tbl-toca b {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  max-width: 100%;
-  overflow: hidden;
-  overflow-wrap: break-word;
-  font-weight: 600;
-}
-.tbl-toca small { color: var(--tinta-suave); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.tbl-toca.listo { margin-top: 12px; color: var(--exito); font-weight: 600; }
-.tbl-toca.nada { margin-top: 12px; color: var(--tinta-suave); }
-.tbl-emoji { font-size: 1.4rem; }
-.muchas .tbl-ficha { padding: 10px 4px 8px; }
-.muchas .tbl-ficha strong { font-size: 1.2rem; }
-.muchas .tbl-toca { max-width: 100%; }
-.muchas .tbl-toca b { font-size: 0.85rem; }
+.tbl-ficha strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbl-toca { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.3; }
+.tbl-ficha strong { font-family: var(--display); font-size: 1.1rem; line-height: 1.2; }
+.tbl-toca { color: var(--tinta-suave); font-size: 0.95rem; }
+.tbl-toca small { display: inline; margin: 0; color: var(--azul); font-size: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tbl-toca.listo { color: var(--exito); font-weight: 600; }
 
 .tbl-lado { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
@@ -5090,11 +5230,13 @@ button.tbl-proximo { cursor: pointer; }
 
 @media (min-width: 620px) {
   /* Centradas y no pegadas abajo: ahí sale el «Deshacer», que tapaba las
-     caras de «¿Quién lo ha hecho?». */
+     caras de «¿Quién lo ha hecho?». Para escribir, arriba: el teclado del
+     iPad se come la mitad de abajo. */
   .nevera .modal-fondo { align-items: center; }
+  .nevera .modal-fondo:has(.apunte-form) { align-items: flex-start; }
 
   .tbl { grid-template-columns: 1fr 1fr; }
-  .tbl-gente { grid-column: 1 / -1; order: -1; }
+  .tbl-notas { grid-column: 1 / -1; order: -1; }
   .tbl-persona { grid-template-columns: 1fr 1fr; }
   .tbl-persona aside { grid-column: 1 / -1; flex-direction: row; }
   .tbl-persona aside .btn { width: auto; margin-left: auto; }
@@ -5113,7 +5255,7 @@ button.tbl-proximo { cursor: pointer; }
   .tbl,
   .tbl-persona { flex: 1; min-height: 0; }
   .tbl { grid-template-columns: 1.08fr 1.4fr 0.84fr; }
-  .tbl-gente { grid-column: auto; order: 0; }
+  .tbl-notas { grid-column: auto; order: 0; }
   .tbl-persona { grid-template-columns: 220px 1.25fr 1fr; }
   .tbl-persona aside { grid-column: auto; flex-direction: column; }
   .tbl-persona aside .btn { width: 100%; margin: auto 0 0; }
@@ -5122,4 +5264,18 @@ button.tbl-proximo { cursor: pointer; }
   .tbl-carta { overflow-y: auto; }
   .tbl-lado { min-height: 0; }
   .tbl-cuenta { flex: none; }
+  .tbl-gente,
+  .tbl-muelle { flex: none; }
+
+  /* En el mes, el día elegido va al lado y no debajo: al tocar un día, lo
+     suyo y el botón de apuntar quedan a la vista. */
+  .nevera .cal-mes-y-dia { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+  .nevera .cal-elegido { position: sticky; top: 14px; margin-top: 0; scroll-margin: 0; }
+  .nevera .cal-elegido .btn { flex: 1 1 100%; }
+  .nevera .cal-celda { min-height: 78px; }
+
+  /* En el tablero el aviso sube a la cabecera, entre la fecha y el reloj:
+     abajo tapaba diez segundos el botón de la semana. Con una ventana
+     abierta se queda abajo, para no tapar su título. */
+  .nevera.de-una-pieza:not(:has(.modal-fondo)) .nev-deshacer { top: 14px; bottom: auto; max-width: 400px; padding: 8px 12px; }
 }

@@ -48,7 +48,9 @@ export function useRefrescoSolo({ activo, conexion, refresh }) {
   }, [activo])
 }
 
-const TOQUES = ['pointerdown', 'keydown', 'wheel', 'touchstart']
+// `input` por lo que no pasa por el teclado: dictar una nota, o elegir la
+// hora en la rueda del iPad.
+const TOQUES = ['pointerdown', 'keydown', 'input', 'wheel', 'touchstart']
 
 /**
  * Llama a `alCumplir` cuando pasan `ms` sin que nadie toque la pantalla, y

@@ -18,6 +18,28 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.48.0 · 13 de diciembre de 2026
+
+**Notas en la nevera.** El centro del tablero es ahora para los post-its:
+papel amarillo con la esquina doblada, que se queda puesto hasta que alguien lo
+quita. La gente pasa a una tira de botones pequeños, con lo que le toca a cada
+cual, y sigue abriendo su lista.
+
+**Apuntar en un día, sin PIN.** Desde la semana, el mes o el día de la nevera se
+apunta una cita, un recado, una llamada, una tarea de todos, un cumpleaños o una
+nota. Lo que se hace lleva una casilla, se tacha de un toque y se puede
+deshacer; lo que se queda sin hacer sigue en el tablero una semana. Los
+cumpleaños vuelven cada año. Nada de esto da XP ni Talis, y los eventos que crea
+un adulto siguen detrás del PIN.
+
+Desde el panel también se puede, para dejar una nota desde el móvil.
+
+En la tablet, el día que se toca en el mes sale al lado y no debajo, donde no se
+veía.
+
+**Migración 064**, aditiva: `agenda.clase` y `agenda.hecho_at`. Una app anterior
+ve los apuntes como eventos, así que se puede volver atrás sin tocar la base.
+
 ## 2.47.1 · 13 de diciembre de 2026
 
 **Las letras, desde casa.** La app las pedía a Google Fonts cada vez que se

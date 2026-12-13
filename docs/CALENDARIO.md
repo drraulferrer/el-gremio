@@ -119,13 +119,16 @@ no guarda para qué día cuenta, solo cuándo se pidió.
   tablet, una columna por persona con su retrato arriba y una línea que
   marca la hora actual.
 - **Semana.** Siete columnas con **lo puntual** de cada día: citas,
-  eventos que no son semanales, cumpleaños y misiones colocadas. Lo que se
+  eventos que no son semanales, cumpleaños, apuntes y misiones colocadas. Lo que se
   repite (las diarias y los eventos semanales) no se despliega aquí: «Y lo
   de cada día ›» y el nombre del día abren su vista entera. En el panel,
-  cada día lleva un «+» para apuntar en él una cita o una misión.
+  cada día lleva un «+» para apuntar en él una cita, una misión o una nota;
+  en la nevera, el mismo «+» abre el apunte.
 - **Mes.** La rejilla clásica con lo puntual como fichas pequeñas. Tocar
   un día lo **elige**: debajo sale lo puntual de ese día, con «Ver el día
-  entero ›» y, en el panel, «+ Evento» y «+ Misión» para ese día.
+  entero ›» y, en el panel, «+ Evento» y «+ Misión» para ese día. En la
+  tablet en horizontal sale al lado: debajo quedaba fuera de la pantalla, y
+  con él el botón de apuntar.
 
 Lo de «puntual» lo pidió la familia el 2-dic al ver la 2.43.0: la primera
 semana plegaba las diarias pero enseñaba la natación de cada miércoles y
@@ -153,7 +156,8 @@ tablet, desde la 2.44.0.
 
 Quién puede qué: **todo el mundo ve**; **colocar misiones, crear eventos y
 poner la hora habitual** es de adultos y va detrás del PIN, como el resto
-del panel.
+del panel. En la nevera, además, **cualquiera apunta** notas, citas, recados,
+llamadas, tareas de todos y cumpleaños.
 
 ## El modo nevera
 
@@ -190,7 +194,8 @@ de perfiles. Hasta la 2.45.0 arrancaba en la vista de día, que sigue ahí en
   minutos quieta, con la guarda contra el bucle de `recargarSiToca`.
 - **Se entera sola** de lo que se marca o se coloca desde los móviles, por
   el canal de tiempo real que ya usa la app, con `agenda` añadida.
-- **Salir del modo nevera, colocar y editar** piden el PIN de adulto.
+- **Salir del modo nevera, colocar misiones y editar los eventos del panel**
+  piden el PIN de adulto. Apuntar, no: ver "Los apuntes".
 
 ### El tablero
 
@@ -209,7 +214,11 @@ en 1.024 × 768 y deja las columnas a un toque, en "El día entero".
   destacados ("Lo siguiente, en 25 min"), después lo de más tarde y lo de
   todo el día. Lo que ya pasó baja a una línea, "Antes: …". Caben cinco; si
   hay más, "Y 2 más" abre el día.
-- **Le toca a**: una ficha por persona con **una sola** misión. No es la
+- **Notas**: los post-its, en el centro (ver "Los apuntes").
+- **Le toca a**: una ficha por persona con **una sola** misión. Hasta la
+  2.47.1 eran caras grandes y ocupaban el centro; desde la 2.48.0 son una
+  tira de botones pequeños encima del muelle, porque la familia quiso ese
+  sitio para las notas. No es la
   primera de la lista: si alguien no marca "hacer la cama", esa taparía el
   resto del día. El orden es lo que cae cerca de ahora (desde dos horas
   antes de su hora hasta una después), lo que no tiene hora, lo que falta
@@ -222,6 +231,51 @@ en 1.024 × 768 y deja las columnas a un toque, en "El día entero".
   una cuenta atrás apunta el evento como "todo el día".
 - **Estos días**: lo puntual de las dos semanas siguientes, cuatro como
   mucho.
+
+### Los apuntes
+
+**Hecho en la 2.48.0** (13-dic), con la migración 064. La familia pidió
+poder escribir en la nevera: citas, tareas que no son de nadie en
+particular, cumpleaños, llamadas, recados y notas como un post-it. El código:
+`src/lib/apuntes.js` (las clases y qué sale, con tests),
+`src/lib/usarApuntes.js` y `src/screens/Apuntes.jsx`.
+
+Un apunte es un evento de `agenda` con `clase`. No hay tabla nueva, y una
+app anterior lo enseña como un evento corriente.
+
+| Clase | Hora | Quién va | Se tacha | Dónde sale |
+|---|---|---|---|---|
+| Nota | no | no | se quita | En el centro del tablero, desde su día y hasta que alguien la quita |
+| Cita | sí | sí | no | En "Hoy" y en la lista de quien va |
+| Recado, llamada, tarea de todos | sí | no | sí | En "Hoy", con su casilla |
+| Cumpleaños | no | no | no | Vuelve cada año y alimenta la cuenta atrás |
+
+- **Desde dónde.** En la nevera, "+ Nota" en el tablero, el "+" de cada día
+  de la semana y "+ Apuntar este día" en el mes y en el día. En el panel,
+  "+ Nota o recado", para dejar una nota desde el móvil.
+- **Sin PIN.** No da XP ni Talis y no avisa a nadie, así que no hay nada que
+  proteger. El coste: cualquiera que pase por la cocina puede escribir,
+  cambiar o borrar un apunte. Los eventos que crea un adulto en el panel no
+  llevan clase y en la nevera solo se leen.
+- **Lo de todos no es de nadie.** Un recado no le sale a ninguna persona en
+  su lista ni lleva caras: si nadie lo hace, nadie queda señalado.
+- **Lo que no se hace se queda.** Un recado sin tachar sigue en el tablero
+  siete días, con "De ayer" o "Del martes". Antes, "comprar pilas"
+  habría desaparecido a medianoche.
+- **Tachar es un toque**, con "Deshacer" durante diez segundos. Al quitar una
+  nota, igual. En la tablet el aviso sale en la cabecera, porque abajo tapaba
+  el botón de la semana.
+- **Primero se lee.** Tocar una nota la abre entera; para cambiarla hay otro
+  botón. Así el teclado no salta a quien solo quería leer.
+- **Escribir cuenta como tocar.** La vuelta al tablero a los dos minutos mira
+  también el evento `input`, porque dictar no pulsa ninguna tecla.
+- **Las notas puestas se cargan siempre**, aunque tengan meses: la carga de la
+  agenda empieza unas semanas atrás, y una nota vieja se habría caído del
+  tablero sin que nadie la quitara.
+
+En la base, `clase` admite solo esas seis y nunca en una misión, y `hecho_at`
+solo se puede poner en lo que se hace. El texto largo de una nota va en
+`nota` (280) y su resumen en `titulo` (120), que es lo que cabe en el mes.
 
 ### La lista de cada persona
 
@@ -305,7 +359,8 @@ nevera vino a quitar.
 | 3 | El modo nevera: disposición de tablet, marcar con confirmación, deshacer, vuelta a hoy, pantalla encendida. Hecha el 2-dic, con la semana y el mes para lo puntual | 2.44.0 |
 | 4 | Lo marcado en la nevera: lista para adultos, deshacer y elogio a posteriori. Hecha el 2-dic, sin migración | 2.45.0 |
 | 5 | El tablero, la lista de cada persona, los datos al día y la noche. Hecha el 13-dic, sin migración | 2.46.0 |
-| 6 | En el tablero, una nota dibujada con el dedo y la cena de hoy. Necesita migración | Pendiente |
+| 6 | Los apuntes: notas como post-its, citas, recados, llamadas, tareas de todos y cumpleaños desde la nevera. Hecha el 13-dic, con la migración 064 | 2.48.0 |
+| 7 | La cena de hoy, y quizá una nota dibujada con el dedo. Necesita migración | Pendiente |
 
 ## Lo que queda abierto
 
@@ -331,4 +386,5 @@ nevera vino a quitar.
   hará falta una purga como la de `plan_diario` en el cron de las 4:12.
 - **Privacidad en la cocina.** La nevera la ve quien entre en casa. Los
   títulos de los eventos se leen desde la puerta; si eso molesta, la
-  solución es un evento «privado» que en la nevera solo enseñe la hora.
+  solución es un evento «privado» que en la nevera solo enseñe la hora. Con
+  las notas pesa más, porque van en grande y en el centro.

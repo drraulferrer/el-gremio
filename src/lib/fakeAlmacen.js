@@ -137,7 +137,7 @@ export const DEFECTOS_TABLA = {
   zonas_casa: { emoji: '🚪', plantilla: 'generica', tipo: 'comun', dueno: null, orden: 0 },
   informes_fallo: { profile_id: null, pantalla: null, version_app: null, agente: null, huellas: [], estado: 'nuevo' },
   reconocimientos: { tipo: 'gracias', texto: null, completion_id: null },
-  agenda: { hora: null, minutos: null, challenge_id: null, profile_id: null, titulo: null, emoji: null, participantes: null, repite: 'no', dias: null, hasta: null, nota: null, created_by: null },
+  agenda: { hora: null, minutos: null, challenge_id: null, profile_id: null, titulo: null, emoji: null, participantes: null, repite: 'no', dias: null, hasta: null, nota: null, clase: null, hecho_at: null, created_by: null },
   // Identidad, pertenencia y expansión.
   pertenencias: { rol: 'miembro', estado: 'activa', hasta: null },
   movimientos_coins: { resultado: 'ok', referencia: null, clave: null, persona: null },

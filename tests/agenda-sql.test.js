@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { CLASES } from '../src/lib/apuntes'
 
 // ------------------------------------------------------------------
 // La agenda en la base (migración 063, docs/CALENDARIO.md).
@@ -129,5 +130,41 @@ describe('permisos, tope y tiempo real', () => {
     const i = schema.indexOf("foreach t in array array['profiles'")
     const linea = schema.slice(i, schema.indexOf('\n', i))
     expect(linea).toContain("'agenda'")
+  })
+})
+
+// ------------------------------------------------------------------
+// Los apuntes (migración 064)
+// ------------------------------------------------------------------
+describe('los apuntes de la nevera', () => {
+  const m064 = leer('migracion-064-los-apuntes.sql')
+  const parte = (sql, desde) => {
+    const s = sinComentarios(sql)
+    const i = s.indexOf(desde)
+    return i < 0 ? '' : s.slice(i, s.indexOf(';', i) + 1)
+  }
+  const PIEZAS = [
+    'alter table public.agenda add column if not exists clase',
+    'alter table public.agenda add column if not exists hecho_at',
+    'alter table public.agenda add constraint agenda_clase_check',
+    'alter table public.agenda add constraint agenda_hecho_con_clase'
+  ]
+
+  for (const pieza of PIEZAS) {
+    it(`${pieza.split(' ').at(-1)} dice lo mismo en la 064 y en schema.sql`, () => {
+      expect(parte(m064, pieza)).not.toBe('')
+      expect(parte(schema, pieza)).toBe(parte(m064, pieza))
+    })
+  }
+
+  it('las clases son las de la interfaz', () => {
+    const check = parte(m064, PIEZAS[2])
+    for (const c of CLASES) expect(check).toContain(`'${c.id}'`)
+  })
+
+  it('solo se tacha lo que se hace, y un evento sin clase no se cuela por ser null', () => {
+    const check = parte(m064, PIEZAS[3])
+    expect(check).toContain('clase is not null and clase in')
+    for (const c of CLASES) expect(check.includes(`'${c.id}'`), c.id).toBe(c.seHace)
   })
 })

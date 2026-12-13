@@ -348,7 +348,10 @@ export default function App() {
       // Degradable como las demás: sin la tabla, el calendario sale sin
       // eventos ni colocaciones y lo demás no se entera.
       supabase.from('agenda').select('*').eq('family_id', fid).gte('dia', desdeCargaAgenda()),
-      supabase.from('agenda').select('*').eq('family_id', fid).in('repite', ['semanal', 'anual'])
+      supabase.from('agenda').select('*').eq('family_id', fid).in('repite', ['semanal', 'anual']),
+      // Y las notas que siguen puestas en la nevera, aunque lleven meses: un
+      // post-it se queda hasta que alguien lo quita (migración 064).
+      supabase.from('agenda').select('*').eq('family_id', fid).eq('clase', 'nota').is('hecho_at', null)
     ])
 
     const fallo = respuestas.slice(0, 7).find((r) => r.error)
@@ -362,7 +365,7 @@ export default function App() {
     setErrorCarga('')
     anotarConexion({ tipo: 'bien', t: Date.now() })
 
-    const [pr, ch, co, rw, rd, gl, bg, bo, pu, pl, pd, cl, zc, rc, sv, pt, ag, ar] = respuestas
+    const [pr, ch, co, rw, rd, gl, bg, bo, pu, pl, pd, cl, zc, rc, sv, pt, ag, ar, an] = respuestas
     const metas = gl.data || []
 
     // El saldo que se puede gastar sustituye a `coins` en el objeto que ve la
@@ -396,7 +399,7 @@ export default function App() {
       campanas: cl.error ? [] : cl.data || [],
       zonas: zc.error ? [] : zc.data || [],
       reconocimientos: rc.error ? [] : rc.data || [],
-      agenda: unirAgenda(ag?.error ? [] : ag?.data, ar?.error ? [] : ar?.data)
+      agenda: unirAgenda(ag?.error ? [] : ag?.data, ar?.error ? [] : ar?.data, an?.error ? [] : an?.data)
     }
     log.debug('datos.cargados', {
       request_id: requestId,
