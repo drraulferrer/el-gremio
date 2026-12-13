@@ -30,9 +30,8 @@
       `style-src` sí lo necesita: React escribe estilos como atributo y
       Turnstile inyecta los suyos.
 
-      Los dominios son exactamente los cinco que usa la app: ella misma,
-      Supabase (datos y realtime), Google Fonts, Cloudflare Turnstile y
-      PostHog (región EU, solo dos eventos agregados — legal/privacidad.html
+      Los dominios son exactamente los cuatro que usa la app: ella misma,
+      Supabase (datos y realtime), Cloudflare Turnstile y PostHog (región EU, solo dos eventos agregados — legal/privacidad.html
       §2). El comodín en supabase.co es a propósito, para que esto siga
       valiendo si algún día cambia el proyecto de Supabase. El host de
       PostHog va exacto y no en comodín porque `*.posthog.com` colaría
@@ -41,8 +40,8 @@
     <meta http-equiv="Content-Security-Policy" content="
       default-src 'self';
       script-src 'self' https://challenges.cloudflare.com;
-      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-      font-src 'self' https://fonts.gstatic.com;
+      style-src 'self' 'unsafe-inline';
+      font-src 'self';
       img-src 'self' data: blob:;
       connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://eu.i.posthog.com;
       frame-src https://challenges.cloudflare.com;
@@ -74,9 +73,11 @@
             vez del emblema. En Vercel el fichero estático gana al
             rewrite, así que con el fichero puesto el sondeo acierta. -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&family=Baloo+2:wght@500;600;700&display=swap" rel="stylesheet" />
+    <!-- Las letras, desde casa (public/fuentes/fuentes.css). Se adelantan las
+         dos que pinta cualquier pantalla: los títulos y el cuerpo. -->
+    <link rel="preload" href="/fuentes/source-sans-3-latin-v20.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fuentes/newsreader-latin-v26.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fuentes/fuentes.css" />
     <title>El Gremio</title>
   </head>
   <body>

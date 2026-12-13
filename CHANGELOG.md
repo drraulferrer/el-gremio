@@ -18,6 +18,19 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.47.1 · 13 de diciembre de 2026
+
+**Las letras, desde casa.** La app las pedía a Google Fonts cada vez que se
+abría, y con la petición iba la IP de quien la abre. La política de
+privacidad no lo contaba. Ahora salen de elgremioapp.com, la política de
+seguridad del sitio ya no deja pedirlas fuera y `tests/fuentes.test.js` vigila
+que no vuelvan. Se ve igual que antes, y la página del proyecto y las dos
+legales recuperan la letra de la app.
+
+Cada móvil baja solo las que usa, y se guardan un año.
+
+Sin migración.
+
 ## 2.47.0 · 13 de diciembre de 2026
 
 **La app, de día.** El tablero nocturno deja paso a un taller claro: fondo de

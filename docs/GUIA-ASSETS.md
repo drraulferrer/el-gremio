@@ -82,7 +82,11 @@ Otros prompts base:
 4. El emblema va siempre sobre su campo de cobalto (`Escudo.jsx`): el oro sobre la vitela se pierde.
 5. Los iconos de habilidad se pintan como silueta teñida (`IconoHabilidad.jsx`), nunca con su oro original.
 6. Tipografía: Newsreader (títulos y rangos) · Source Sans 3 (interfaz) · Space Mono (cifras) · Baloo 2 (mundo peque).
-   Las páginas sueltas de `public/` usan las del sistema, para no pedir nada a terceros.
+   Se sirven desde `public/fuentes/`, con su licencia al lado, y las enlazan
+   también las páginas sueltas de `public/`. Nunca desde Google: cada letra
+   sería una petición a un tercero con la IP de quien abre la app. Para
+   actualizar una, fichero nuevo con la versión en el nombre, porque se
+   guardan un año en caché.
 7. Nada de desenfoques, degradados de fondo ni capas animadas. La profundidad la dan el tono y un filo de 1 px.
 8. Ningún rótulo por debajo de 12 px.
 
