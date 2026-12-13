@@ -14,11 +14,20 @@ import { agendaDelDia, porHora, sePuedeMarcar } from './calendario'
 
 export const CLAVE_NEVERA = 'gremio_nevera'
 
-/** Sin que nadie la toque, vuelve a hoy, a la vista de día y a todos. */
+/** Sin que nadie la toque, vuelve al tablero. De noche, además, se apaga. */
 export const VUELTA_A_HOY_MS = 2 * 60 * 1000
 
 /** Lo que dura el «Deshacer» tras marcar. Después, desde el panel. */
 export const DESHACER_MS = 10 * 1000
+
+/**
+ * Tras marcar en la lista de alguien, lo que tarda en valer otro toque. La
+ * tarea marcada se va de la lista y la siguiente sube justo debajo del
+ * dedo: sin esto, un doble toque marca las dos.
+ */
+export const REBOTE_MS = 800
+
+export const esRebote = (t, ultimaMarca) => t >= ultimaMarca && t - ultimaMarca < REBOTE_MS
 
 // ------------------------------------------------------------------
 // La marca del aparato
@@ -106,6 +115,27 @@ export function preguntaDe(perfil) {
   return perfil?.role === 'mascota' ? 'quien' : 'tu'
 }
 
+/**
+ * Las marcas de la base más las puestas aquí que todavía no han vuelto.
+ *
+ * Se pintan hechas en cuanto se tocan. Cuando la fila de verdad llega en
+ * `completions`, la de aquí sobra y mandan los datos.
+ *
+ * @param {Map<string, object>} puestas clave del item → fila de `completions`
+ */
+export function conMarcasPuestas(completions = [], puestas = new Map()) {
+  const llegadas = new Set(completions.map((c) => c.id))
+  const faltan = [...puestas.values()].filter((fila) => !llegadas.has(fila.id))
+  return faltan.length ? [...faltan, ...completions] : completions
+}
+
+/** Las que siguen haciendo falta: las que la base ya ha devuelto se sueltan. */
+export function soltarLlegadas(puestas, completions = []) {
+  const llegadas = new Set(completions.map((c) => c.id))
+  const quedan = new Map([...puestas].filter(([, fila]) => !llegadas.has(fila.id)))
+  return quedan.size === puestas.size ? puestas : quedan
+}
+
 /** Quién puede haber hecho lo de una mascota: cualquiera menos otra mascota. */
 export function quienesApuntan(perfiles = []) {
   return perfiles.filter((p) => p.role !== 'mascota')
@@ -136,6 +166,14 @@ export function minutosEnZona(instante = new Date(), tz = zonaActual()) {
   }
   return instante.getHours() * 60 + instante.getMinutes()
 }
+
+// De once de la noche a seis y media. La pantalla no se puede apagar desde
+// la web sin que la tablet se bloquee, así que de noche se queda en negro
+// con la hora: en la cocina a oscuras, un tablero encendido es una lámpara.
+export const NOCHE_DESDE = 23 * 60
+export const NOCHE_HASTA = 6 * 60 + 30
+
+export const esDeNoche = (minutos) => minutos >= NOCHE_DESDE || minutos < NOCHE_HASTA
 
 export const textoReloj = (minutos) => `${Math.floor(minutos / 60) % 24}:${String(minutos % 60).padStart(2, '0')}`
 

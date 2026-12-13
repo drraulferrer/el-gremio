@@ -146,10 +146,11 @@ function LaNevera({ familyId }) {
       <div className="titulo-seccion">La tablet de la nevera</div>
       <div className="carta">
         <p className="suave" style={{ marginTop: 0 }}>
-          Con esta marca, este aparato abre en el calendario de hoy, con una columna por persona, y cada
-          cual marca lo suyo tocándolo y confirmando con su cara. <strong>Lo marcado ahí cuenta en el
-          acto, sin pasar por la validación</strong>, y se puede deshacer durante diez segundos. Salir del
-          modo nevera, colocar misiones y apuntar eventos siguen pidiendo el PIN.
+          Con esta marca, este aparato abre en un tablero con lo de hoy y lo que le toca a cada cual. Para
+          marcar, cada persona toca su cara y luego la tarea. <strong>Lo marcado ahí cuenta en el acto, sin
+          pasar por la validación</strong>, y se puede deshacer durante diez segundos. De once de la noche a
+          seis y media se queda en negro, solo con la hora. Salir del modo nevera, colocar misiones y apuntar
+          eventos siguen pidiendo el PIN.
         </p>
         {!sabeMantenerEncendida() && (
           <p className="suave">

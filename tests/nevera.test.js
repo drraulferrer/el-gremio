@@ -10,6 +10,10 @@ import {
   columnasDelDia,
   esMarcable,
   preguntaDe,
+  conMarcasPuestas,
+  soltarLlegadas,
+  esRebote,
+  REBOTE_MS,
   quienesApuntan,
   minutosEnZona,
   textoReloj,
@@ -140,6 +144,36 @@ describe('qué se marca', () => {
     expect(preguntaDe({ role: 'mascota' })).toBe('quien')
     const todos = [{ id: 'a', role: 'adulto' }, { id: 'm', role: 'mascota' }, { id: 'p', role: 'peque' }]
     expect(quienesApuntan(todos).map((p) => p.id)).toEqual(['a', 'p'])
+  })
+})
+
+describe('el doble toque', () => {
+  it('no marca la tarea que sube debajo del dedo, y después se puede seguir', () => {
+    expect(esRebote(1_000_300, 1_000_000)).toBe(true)
+    expect(esRebote(1_000_000 + REBOTE_MS, 1_000_000)).toBe(false)
+    expect(esRebote(1_000_000, 0)).toBe(false)
+  })
+
+  it('si el reloj del aparato retrocede, no se queda sorda', () => {
+    expect(esRebote(1_000, 1_000_000)).toBe(false)
+  })
+})
+
+describe('las marcas puestas aquí', () => {
+  const puesta = (id) => new Map([['mision:cama:leo', { id, challenge_id: 'cama', profile_id: 'leo', status: 'aprobado' }]])
+
+  it('cuentan mientras la base no las devuelve, y después mandan los datos', () => {
+    expect(conMarcasPuestas([{ id: 'c1' }], puesta('puesta:x')).map((c) => c.id)).toEqual(['puesta:x', 'c1'])
+    const llegada = [{ id: 'c2' }, { id: 'c1' }]
+    expect(conMarcasPuestas(llegada, puesta('c2'))).toBe(llegada)
+  })
+
+  it('una que ya llegó se suelta: si un adulto la deshace, no vuelve a salir hecha', () => {
+    const quedan = soltarLlegadas(puesta('c2'), [{ id: 'c2' }])
+    expect(quedan.size).toBe(0)
+    expect(conMarcasPuestas([], quedan)).toEqual([])
+    const viva = puesta('puesta:x')
+    expect(soltarLlegadas(viva, [])).toBe(viva)
   })
 })
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import Retrato from '../components/Retrato'
 import { Modal } from '../components/ui'
-import { perfilesActivos } from '../lib/miembros'
+import { perfilesActivos, porRol } from '../lib/miembros'
 import { DIAS_SEMANA } from '../lib/misiones'
 import { diaDe, fechaDeClave, textoHora, sePuedeMarcar } from '../lib/calendario'
 import {
@@ -11,9 +11,10 @@ import { dayKey } from '../lib/supabase'
 import { guardarEvento, colocarMision, quitarDeAgenda } from '../lib/accionesAgenda'
 import { VistaDia, VistaSemana, VistaMes, DiaElegido } from './CalendarioVistas'
 import { FormEvento, FormColocar } from './CalendarioFormularios'
-import { VistaColumnas, MarcarEnNevera } from './NeveraVistas'
-import { columnasDelDia, esMarcable, minutosEnZona, VUELTA_A_HOY_MS } from '../lib/nevera'
-import { useAhora, useSinTocar } from '../lib/usarNevera'
+import { VistaColumnas } from './NeveraVistas'
+import { ConfirmarMarca } from './NeveraMarcar'
+import { columnasDelDia, esMarcable, minutosEnZona } from '../lib/nevera'
+import { useAhora } from '../lib/usarNevera'
 
 // ------------------------------------------------------------------
 // El calendario del gremio: día, semana y mes (docs/CALENDARIO.md).
@@ -24,27 +25,19 @@ import { useAhora, useSinTocar } from '../lib/usarNevera'
 // colocan misiones y se crean y editan eventos.
 //
 // Marcar como hecho NO está aquí en el móvil: se sigue marcando desde la
-// lista de misiones, con su validación de siempre. Con `nevera`, que solo
-// llega en la tablet marcada como tal, el día va en columnas por persona y
-// se marca en el acto tocando y confirmando (fase 3, NeveraVistas.jsx).
+// lista de misiones, con su validación de siempre. Con `marcas`, que solo
+// llega en la tablet de la nevera, el día va en columnas por persona y se
+// marca en el acto tocando y confirmando (NeveraVistas.jsx). De volver sola
+// al tablero se ocupa la nevera, que desmonta esto.
 // ------------------------------------------------------------------
 
-const ORDEN_ROL = { adulto: 0, junior: 1, peque: 2, mascota: 3 }
 const VISTAS = [['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']]
 
 /** Un evento del día de una persona, con las caras que espera el detalle. */
-function conCaras(item) {
+export function conCaras(item) {
   if (item.perfilIds) return item
   const participantes = item.evento.participantes
   return { ...item, todos: !Array.isArray(participantes), perfilIds: participantes || [] }
-}
-
-/** Las columnas van por rol, como en el resto de la app. */
-function porRol(perfiles) {
-  return perfiles
-    .map((p, i) => ({ p, i }))
-    .sort((x, y) => (ORDEN_ROL[x.p.role] ?? 9) - (ORDEN_ROL[y.p.role] ?? 9) || x.i - y.i)
-    .map(({ p }) => p)
 }
 
 function textoRepeticion(evento) {
@@ -55,7 +48,7 @@ function textoRepeticion(evento) {
   return `Cada semana${dias.length ? `: ${dias.join(', ')}` : ''}${hasta}`
 }
 
-function DetalleEvento({ item, perfilesPorId, onCerrar }) {
+export function DetalleEvento({ item, perfilesPorId, onCerrar }) {
   const e = item.evento
   const quien = item.todos
     ? 'Todo el gremio'
@@ -70,10 +63,13 @@ function DetalleEvento({ item, perfilesPorId, onCerrar }) {
   )
 }
 
-export default function Calendario({ family, data, perfil = null, editable = false, nevera = false, autorId = null, refresh }) {
+export default function Calendario({
+  family, data, perfil = null, editable = false, marcas = null, vistaInicial = 'dia', autorId = null, refresh
+}) {
+  const nevera = !!marcas
   const perfiles = useMemo(() => porRol(perfilesActivos(data.profiles)), [data.profiles])
   const perfilesPorId = useMemo(() => new Map(data.profiles.map((p) => [p.id, p])), [data.profiles])
-  const [vista, setVista] = useState('dia')
+  const [vista, setVista] = useState(vistaInicial)
   const [fecha, setFecha] = useState(() => diaDe(new Date()))
   // En el móvil de cada cual se empieza por lo suyo; en el panel, por todos.
   const [filtro, setFiltro] = useState(() => (!editable && perfil ? perfil.id : 'todos'))
@@ -84,15 +80,6 @@ export default function Calendario({ family, data, perfil = null, editable = fal
   const [apuntandoEn, setApuntandoEn] = useState(null)
   // En la nevera la hora avanza sola, por la línea de «ahora».
   const ahora = useAhora(nevera ? 30_000 : 0)
-
-  // Sin que nadie la toque, la nevera vuelve a hoy, al día y a todos.
-  useSinTocar(nevera, () => {
-    setVista('dia')
-    setFecha(diaDe(new Date()))
-    setFiltro('todos')
-    setDetalle(null)
-    setMarcando(null)
-  }, VUELTA_A_HOY_MS)
 
   const datos = useMemo(() => ({
     perfiles: filtro === 'todos' ? perfiles : perfiles.filter((p) => p.id === filtro),
@@ -279,13 +266,13 @@ export default function Calendario({ family, data, perfil = null, editable = fal
           onCerrar={() => setEditando(null)}
         />
       )}
-      {nevera && (
-        <MarcarEnNevera
-          family={family}
-          marcando={marcando}
+      {marcando && (
+        <ConfirmarMarca
+          item={marcando.item}
+          perfil={marcando.perfil}
           perfiles={perfiles}
           perfilesPorId={perfilesPorId}
-          refresh={refresh}
+          marcas={marcas}
           onCerrar={() => setMarcando(null)}
         />
       )}

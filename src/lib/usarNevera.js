@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { tocaRefrescar } from './frescura'
 
 // ------------------------------------------------------------------
 // Los ganchos de la tablet de la nevera (docs/CALENDARIO.md, «El modo
-// nevera»): un reloj que avanza, un temporizador de «nadie la toca» y la
-// pantalla encendida. Las cuentas están en `nevera.js`; esto es lo que
+// nevera»): un reloj que avanza, un temporizador de «nadie la toca», la
+// pantalla encendida y los datos al día. Las cuentas están en `nevera.js` y
+// en `frescura.js`; esto es lo que
 // necesita un navegador de verdad y por eso no lleva tests propios.
 // ------------------------------------------------------------------
 
@@ -19,6 +21,31 @@ export function useAhora(cada = 30_000) {
     return () => clearInterval(t)
   }, [cada])
   return ahora
+}
+
+const MIRAR_CADA_MS = 15_000
+
+/**
+ * Vuelve a pedir los datos cuando toca, sin que nadie lo pida: cada minuto
+ * en un corte, cada dos si solo falla el tiempo real y cada media hora si
+ * todo va bien (`tocaRefrescar`). Con `activo = false`, de noche, no pide
+ * nada; al despertar se mira en el acto.
+ */
+export function useRefrescoSolo({ activo, conexion, refresh }) {
+  const ultimo = useRef({ conexion, refresh })
+  useEffect(() => {
+    ultimo.current = { conexion, refresh }
+  }, [conexion, refresh])
+
+  useEffect(() => {
+    if (!activo) return undefined
+    const mirar = () => {
+      if (tocaRefrescar(ultimo.current.conexion)) ultimo.current.refresh()
+    }
+    mirar()
+    const t = setInterval(mirar, MIRAR_CADA_MS)
+    return () => clearInterval(t)
+  }, [activo])
 }
 
 const TOQUES = ['pointerdown', 'keydown', 'wheel', 'touchstart']

@@ -869,7 +869,10 @@ export function crearClienteDemo() {
           oyentes.add(fn)
           return this
         },
-        subscribe() {
+        // Avisa de que está conectado, como el cliente de verdad: sin eso, la
+        // nevera de la demo creería que le falla el tiempo real.
+        subscribe(alCambiar) {
+          if (alCambiar) setTimeout(() => alCambiar('SUBSCRIBED'), 0)
           return this
         },
         _handlers: handlers

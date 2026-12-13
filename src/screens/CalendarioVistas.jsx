@@ -29,7 +29,7 @@ function Marca({ estado }) {
 }
 
 /** Las caras de un evento, o de quién es la misión. */
-function Caras({ item, perfilesPorId, tamano = 28 }) {
+export function Caras({ item, perfilesPorId, tamano = 28 }) {
   if (item.tipo === 'evento' && item.todos) return <span className="cal-todos">Todos</span>
   const ids = item.tipo === 'evento' ? item.perfilIds : [item.perfilId]
   return (

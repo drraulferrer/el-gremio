@@ -4832,14 +4832,35 @@ button.cal-ficha { min-height: 36px; cursor: pointer; }
   margin-bottom: 12px;
 }
 
-.nev-gremio {
-  flex: 1 1 auto;
-  min-width: 0;
+.nev-casa { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+
+.nev-gremio,
+.nev-fecha {
+  display: block;
   font-family: var(--display);
-  font-size: 1.15rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.nev-gremio { font-weight: 600; color: var(--tinta-suave); }
+.nev-fecha { font-size: 1.2rem; font-weight: 400; }
+.nev-fecha::first-letter { text-transform: uppercase; }
+
+.nev-cabecera .btn,
+.nev-cabecera .btn svg { flex: none; }
+.nev-volver { min-height: 48px; }
+
+/* Coral y con filo: no es un fallo de nadie, pero lo que se ve puede no
+   ser lo último, y eso tiene que leerse desde la puerta. */
+.nev-sin-red {
+  flex: 0 1 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--coral);
+  border-radius: var(--radio-s);
+  color: var(--coral);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .nev-reloj {
@@ -5007,7 +5028,229 @@ button.nev-fila:active { transform: scale(0.98); }
   box-shadow: var(--sombra-3);
 }
 
+/* De noche, negro y la hora. Es un botón de lado a lado: el primer toque
+   despierta el tablero y no llega a lo que hay debajo. */
+.nev-noche {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 0;
+  background: #000;
+  color: #6b6b8c;
+  font-family: var(--display);
+  font-size: clamp(5rem, 22vw, 14rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
 @media (min-width: 1000px) {
   .nev-reloj { font-size: 2.6rem; }
   .nev-fila { font-size: 1.05rem; }
+}
+
+/* ----------------- el tablero (2.46.0) -----------------
+   Tres columnas y un muelle de botones, a pantalla completa y sin
+   desplazar nada en una tablet en horizontal. En algo más estrecho se
+   apila y la página se desplaza como cualquier otra. */
+
+.tbl,
+.tbl-persona { display: grid; gap: 12px; }
+
+.tbl-carta {
+  min-width: 0;
+  padding: 16px;
+  background: var(--cristal-fondo-alto);
+  border: 1px solid var(--cristal-filo);
+  border-radius: var(--radio);
+}
+
+.tbl-carta h2 { margin: 0; font-size: 1.15rem; }
+.tbl-carta .suave { margin: 0; font-size: 1rem; }
+
+.tbl-hoy { display: flex; flex-direction: column; gap: 10px; }
+
+/* Las filas van de borde a borde de la tarjeta, separadas por una línea. */
+.tbl-eventos { display: flex; flex-direction: column; margin: 0 -16px; }
+
+.tbl-evento {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 10px 14px 10px 16px;
+  border: 0;
+  border-top: 1px solid var(--linea);
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tbl-evento.destacado { min-height: 100px; border-top-color: transparent; background: rgba(79, 196, 181, 0.16); }
+.tbl-evento.destacado + .tbl-evento { border-top-color: transparent; }
+.tbl-evento.destacado b { font-family: var(--display); font-size: 1.3rem; }
+
+.tbl-hora {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tbl-texto { min-width: 0; }
+.tbl-texto b { display: block; font-weight: 600; line-height: 1.2; overflow-wrap: break-word; }
+.tbl-texto small { display: block; margin-bottom: 2px; color: var(--menta); font-size: 0.88rem; font-weight: 600; }
+
+.tbl-antes { margin: 0; color: var(--tinta-suave); font-size: 0.95rem; }
+
+.tbl-gente { display: flex; flex-direction: column; gap: 12px; }
+
+.tbl-fichas { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; --por-fila: 3; }
+.tbl-fichas.muchas { --por-fila: 4; }
+
+.tbl-ficha {
+  flex: 0 1 calc((100% - 10px * (var(--por-fila) - 1)) / var(--por-fila));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px 10px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-s);
+  background: var(--tablero-hondo);
+  color: var(--tinta);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tbl-evento:active,
+.tbl-ficha:active,
+.tbl-muelle button:active { transform: scale(0.98); }
+
+.tbl-ficha strong {
+  max-width: 100%;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tbl-toca { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 4px; line-height: 1.2; text-align: center; }
+/* Tres líneas como mucho: el título entero está en la lista de esa persona. */
+.tbl-toca b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  font-weight: 600;
+}
+.tbl-toca small { color: var(--tinta-suave); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.tbl-toca.listo { margin-top: 12px; color: var(--exito); font-weight: 600; }
+.tbl-toca.nada { margin-top: 12px; color: var(--tinta-suave); }
+.tbl-emoji { font-size: 1.4rem; }
+.muchas .tbl-ficha { padding: 10px 4px 8px; }
+.muchas .tbl-ficha strong { font-size: 1.05rem; }
+.muchas .tbl-toca { max-width: 100%; }
+.muchas .tbl-toca b { font-size: 0.85rem; }
+
+.tbl-lado { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.tbl-cuenta { display: flex; align-items: center; gap: 12px; padding: 12px 16px; line-height: 1.2; }
+.tbl-cuenta b { display: block; font-family: var(--display); font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+
+.tbl-numero {
+  font-family: var(--display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+}
+
+.tbl-proximos { flex: 1; }
+.tbl-proximos ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.tbl-proximos li + li { border-top: 1px solid var(--linea); }
+
+.tbl-proximo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+}
+
+button.tbl-proximo { cursor: pointer; }
+
+.tbl-muelle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+
+.tbl-muelle button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 68px;
+  border: 1.5px solid var(--filo-control);
+  border-radius: var(--radio);
+  background: var(--carta);
+  color: var(--tinta);
+  font: 600 1.15rem var(--display);
+  cursor: pointer;
+}
+
+/* La lista de una persona. */
+.tbl-persona aside { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tbl-persona .nev-lista { margin: 10px 0 18px; gap: 8px; }
+.tbl-persona .nev-fila { min-height: 74px; padding: 10px 14px; gap: 12px; font-size: 1.1rem; }
+.tbl-persona .nev-marca { width: 42px; height: 42px; }
+.tbl-nombre { max-width: 100%; font-family: var(--display); font-size: 1.9rem; overflow-wrap: anywhere; text-align: center; }
+
+@media (min-width: 620px) {
+  /* Centradas y no pegadas abajo: ahí sale el «Deshacer», que tapaba las
+     caras de «¿Quién lo ha hecho?». */
+  .nevera .modal-fondo { align-items: center; }
+
+  .tbl { grid-template-columns: 1fr 1fr; }
+  .tbl-gente { grid-column: 1 / -1; order: -1; }
+  .tbl-persona { grid-template-columns: 1fr 1fr; }
+  .tbl-persona aside { grid-column: 1 / -1; flex-direction: row; }
+  .tbl-persona aside .btn { width: auto; margin-left: auto; }
+}
+
+@media (min-width: 940px) and (min-height: 600px) {
+  .app.nevera.de-una-pieza {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(14px + var(--sab));
+  }
+  .de-una-pieza .nev-reloj { font-size: 3.2rem; line-height: 1; }
+  .de-una-pieza .nev-fecha { font-size: 1.45rem; }
+
+  .tbl,
+  .tbl-persona { flex: 1; min-height: 0; }
+  .tbl { grid-template-columns: 1.08fr 1.4fr 0.84fr; }
+  .tbl-gente { grid-column: auto; order: 0; }
+  .tbl-persona { grid-template-columns: 220px 1.25fr 1fr; }
+  .tbl-persona aside { grid-column: auto; flex-direction: column; }
+  .tbl-persona aside .btn { width: 100%; margin: auto 0 0; }
+
+  /* Si un día no cabe, se desplaza su tarjeta y no la página entera. */
+  .tbl-carta { overflow-y: auto; }
+  .tbl-lado { min-height: 0; }
+  .tbl-cuenta { flex: none; }
 }

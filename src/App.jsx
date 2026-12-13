@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { supabase, configured, modoDemo, crearSinkDeLogs, mensajeDeError, configurarZona } from './lib/supabase'
 import { ganablesPor, insigniaPorCodigo } from './lib/insignias'
 import { meritosDe } from './lib/meritos'
@@ -43,6 +43,7 @@ import KidHome from './screens/KidHome'
 import ParentPanel from './screens/ParentPanel'
 import Nevera from './screens/Nevera'
 import { esNevera } from './lib/nevera'
+import { FRESCO, siguienteConexion } from './lib/frescura'
 import ReconsentimientoLegal from './screens/ReconsentimientoLegal'
 import { VERSION_LEGAL } from './lib/legal'
 import Tutorial, { tutorialPendiente } from './screens/Tutorial'
@@ -57,6 +58,9 @@ export default function App() {
   const [gremios, setGremios] = useState([])
   const [data, setData] = useState(null)
   const [errorCarga, setErrorCarga] = useState('')
+  // Si lo que se ve es de ahora: el corte, la última carga buena y el canal
+  // de tiempo real. Lo enseña y lo usa la nevera (src/lib/frescura.js).
+  const [conexion, anotarConexion] = useReducer(siguienteConexion, FRESCO)
   // Ya NO se inicializa desde `localStorage` aquí: el personaje es por
   // gremio, y hasta que no se sabe cuál es el activo no hay clave que leer.
   // Lo pone `loadFamily`.
@@ -281,6 +285,7 @@ export default function App() {
     const fid = family.id
     const requestId = nuevoRequestId()
     const inicio = Date.now()
+    anotarConexion({ tipo: 'intento', t: inicio })
 
     const respuestas = await Promise.all([
       supabase.from('profiles').select('*').eq('family_id', fid).order('created_at'),
@@ -350,9 +355,12 @@ export default function App() {
     if (fallo) {
       capturar(fallo.error, { origen: 'loadAll', request_id: requestId })
       setErrorCarga(mensajeDeError(fallo.error))
+      // Sin respuesta del servidor, el cliente devuelve estado 0.
+      anotarConexion({ tipo: 'corte', t: Date.now(), esLaRed: !fallo.status })
       return
     }
     setErrorCarga('')
+    anotarConexion({ tipo: 'bien', t: Date.now() })
 
     const [pr, ch, co, rw, rd, gl, bg, bo, pu, pl, pd, cl, zc, rc, sv, pt, ag, ar] = respuestas
     const metas = gl.data || []
@@ -566,6 +574,19 @@ export default function App() {
     if (!family) return
     loadAll()
 
+    // Los avisos de tiempo real que se pierden en un corte no se repiten:
+    // al volver hay que pedirlo todo otra vez. Y al caerse también, porque
+    // es la forma de saber si se ha ido la red o solo el canal.
+    let vivo = true
+    let caido = false
+    const alCambiarElCanal = (aviso) => {
+      if (!vivo) return
+      anotarConexion({ tipo: 'canal', aviso })
+      const conectado = aviso === 'SUBSCRIBED'
+      if (conectado ? caido : !caido && document.visibilityState === 'visible') programarRecarga()
+      caido = !conectado
+    }
+
     const canal = supabase
       .channel('gremio-' + family.id)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'completions', filter: 'family_id=eq.' + family.id }, programarRecarga)
@@ -578,16 +599,22 @@ export default function App() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'zonas_casa', filter: 'family_id=eq.' + family.id }, programarRecarga)
       // Lo que se coloca desde un móvil tiene que llegar a la nevera.
       .on('postgres_changes', { event: '*', schema: 'public', table: 'agenda', filter: 'family_id=eq.' + family.id }, programarRecarga)
-      .subscribe()
+      .subscribe(alCambiarElCanal)
 
     const alVolver = () => {
       if (document.visibilityState === 'visible') programarRecarga()
     }
+    const alQuedarseSinRed = () => anotarConexion({ tipo: 'corte', t: Date.now() })
     document.addEventListener('visibilitychange', alVolver)
+    window.addEventListener('online', programarRecarga)
+    window.addEventListener('offline', alQuedarseSinRed)
 
     return () => {
+      vivo = false
       supabase.removeChannel(canal)
       document.removeEventListener('visibilitychange', alVolver)
+      window.removeEventListener('online', programarRecarga)
+      window.removeEventListener('offline', alQuedarseSinRed)
       if (recargaPendiente.current) clearTimeout(recargaPendiente.current)
     }
   }, [family, loadAll, programarRecarga])
@@ -798,6 +825,7 @@ export default function App() {
             family={family}
             data={data}
             refresh={recargar}
+            conexion={conexion}
             versionNueva={versionNueva}
             onAdultos={() => setPidePin(true)}
           />

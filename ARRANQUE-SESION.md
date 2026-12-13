@@ -7595,11 +7595,42 @@ en la web, y gh-pages queda a la par con la etiqueta
 `deploy-2026-12-02-2158`. Con esto el calendario tiene sus cuatro fases
 hechas; lo abierto está en `docs/CALENDARIO.md`, «Lo que queda abierto».
 
+## 7co. El tablero de la nevera (13 de diciembre) · 2.46.0 · sin migración
+
+La nevera abre en un tablero con lo de hoy, lo que le toca a cada cual y lo
+que viene. La familia vio The Burrow (`github.com/theNetworkChuck/the-burrow`)
+y prefirió su disposición a nuestras columnas. Detalle y razones en
+`docs/CALENDARIO.md`, de "El tablero" a "De noche".
+
+- **El código**: `src/lib/tablero.js` (las cuentas), `NeveraTablero.jsx`,
+  `NeveraPersona.jsx` y `NeveraMarcar.jsx`, que se lleva de `NeveraVistas.jsx`
+  la pregunta y el deshacer. `Nevera.jsx` decide en cuál de los tres sitios se
+  está y es quien vuelve sola al tablero; `Calendario.jsx` recibe `marcas` en
+  lugar de `nevera`.
+- **Un fallo de la 2.44.0, arreglado**: los avisos de tiempo real que se pierden
+  en un corte no se repiten, y `App.jsx` no miraba ni el estado del canal ni
+  `online`. Reproducido antes y comprobado después con un servidor local que
+  hace de Supabase y se puede tirar. `src/lib/frescura.js` y
+  `useRefrescoSolo`.
+- **Marcar se ve en el acto**: la marca se pinta antes de que conteste la base
+  (`conMarcasPuestas`) y se retira si falla.
+- **El doble toque**: al marcar, la tarea se va y la siguiente sube bajo el
+  dedo. Un doble clic marcaba las dos; `REBOTE_MS` lo evita.
+- **Decidido por la familia**: en la lista de cada persona no se pregunta
+  "¿Lo has hecho tú?". En las columnas, sí.
+
+Probado a 1.024 × 768, 768 × 1.024 y 390 × 844, con cinco caras y con diez. Con
+nueve o más, la última fila de caras pide desplazar su tarjeta. `npm run
+verify` en verde, 1900 tests en 102 ficheros.
+
+**Falta**: verlo en la tablet de casa. Y la 2.47.0, con la nota dibujada y la
+cena, que sí lleva migración (la 064).
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
 
-**Estado al 2-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl, §7cm y §7cn.
+**Estado al 13-dic-2026.** Lo de abajo es del 31-ago salvo lo que dicen §7cj, §7ck, §7cl, §7cm, §7cn y §7co.
 
 ## Dónde está todo
 
@@ -7608,7 +7639,7 @@ hechas; lo abierto está en `docs/CALENDARIO.md`, «Lo que queda abierto».
 | Repositorio | `~/el-gremio`, rama `main` |
 | Versión desplegada | **2.45.0** · `npm run health` en verde · `9cb9a9d`, supabase 17.6 |
 | Red de seguridad | `gh-pages` **a la par** con producción: 2.45.0 (`deploy-2026-12-02-2158`) |
-| Sin publicar | nada. El calendario tiene sus cuatro fases; lo abierto, en `docs/CALENDARIO.md` |
+| Sin publicar | la **2.46.0**, el tablero de la nevera (§7co) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1862 en 100 ficheros (2-dic, con la 2.45.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |

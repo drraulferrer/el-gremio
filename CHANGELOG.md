@@ -18,6 +18,38 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.46.0 · 13 de diciembre de 2026
+
+**La nevera abre en un tablero.** La tablet de la cocina enseñaba una columna
+por persona con su día entero. Con cinco personas la quinta se salía de la
+pantalla, y para saber qué venía había que leerlo todo. Ahora abre en un
+tablero con tres preguntas contestadas: qué pasa hoy, con lo siguiente
+destacado ("Lo siguiente, en 25 min"); qué le toca a cada cual, una sola
+misión bajo cada cara; y qué viene, con una cuenta atrás hasta el próximo día
+señalado y las citas de dos semanas. Las columnas, la semana y el mes siguen a
+un toque, en los tres botones de abajo. La disposición viene de The Burrow
+(`github.com/theNetworkChuck/the-burrow`, MIT), que la familia vio y prefirió;
+el código y los dibujos son nuestros.
+
+Bajo cada cara no hay "3 de 5" ni Talis, y el orden de las caras no cambia
+nunca: la regla de no llevar cuentas a la vista de toda la casa sigue igual.
+
+**La lista de cada persona.** Al tocar una cara se abre lo suyo en grande, y
+tocar una tarea la marca sin preguntar "¿Lo has hecho tú?", porque para llegar
+ahí ya se ha tocado la cara. Siguen los diez segundos para deshacer, también
+al volver al tablero. A una mascota se le sigue preguntando quién ha sido.
+
+**Los datos, al día.** Arreglado un fallo que venía de la 2.44.0: lo que
+alguien marcaba en su móvil mientras la tablet estaba sin wifi no aparecía al
+volver la red, y nada lo avisaba. Ahora la app entera vuelve a pedirlo todo al
+recuperar la conexión, y la nevera, además, reintenta cada minuto durante el
+corte y enseña "Sin conexión desde las 7:40".
+
+**De noche, en negro.** De 23:00 a 6:30, tras dos minutos sin que nadie la
+toque, se queda solo la hora. El primer toque la despierta y no marca nada.
+
+Sin migración. Detalle y razones en `docs/CALENDARIO.md`.
+
 ## 2.45.0 · 2 de diciembre de 2026
 
 **Lo marcado en la nevera, en el panel.** Es la fase 4 del calendario

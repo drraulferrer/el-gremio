@@ -35,6 +35,19 @@ export function perfilesRetirados(perfiles = []) {
   return perfiles.filter((p) => !estaActivo(p))
 }
 
+const ORDEN_ROL = { adulto: 0, junior: 1, peque: 2, mascota: 3 }
+
+/**
+ * El orden en que salen las caras en el calendario y en la nevera: por rol
+ * y, dentro del rol, como llegan. Nunca por lo que cada cual haya hecho.
+ */
+export function porRol(perfiles = []) {
+  return perfiles
+    .map((p, i) => ({ p, i }))
+    .sort((x, y) => (ORDEN_ROL[x.p.role] ?? 9) - (ORDEN_ROL[y.p.role] ?? 9) || x.i - y.i)
+    .map(({ p }) => p)
+}
+
 function normalizar(nombre) {
   return String(nombre || '')
     .trim()

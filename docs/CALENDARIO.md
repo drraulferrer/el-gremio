@@ -14,7 +14,7 @@ Cuatro preguntas, cuatro respuestas (2-dic-2026):
 |---|---|
 | ¿Qué va en el calendario? | **Misiones y eventos.** Además de colocar misiones en un día, citas sin puntos: dentista, cumpleaños, natación |
 | ¿Qué pasa al marcar en la nevera? | **Cuenta en el acto**, sin pasar por la validación de un adulto |
-| ¿Cómo se sabe quién marca? | **Tocar y confirmar**: se toca la tarea en la columna de cada persona y sale su cara con «¿Lo has hecho tú?» |
+| ¿Cómo se sabe quién marca? | **Tocar y confirmar**: se toca la tarea en la columna de cada persona y sale su cara con "¿Lo has hecho tú?". Desde la 2.46.0, en la lista de cada persona no se pregunta: ya se ha tocado su cara para entrar (13-dic) |
 | ¿Con qué detalle se coloca? | **Hora exacta** |
 
 Dos de ellas se apartan de reglas que la app tenía razonadas, y conviene
@@ -169,8 +169,9 @@ las columnas, qué se marca y la línea de la hora, con tests),
 `src/lib/usarNevera.js` (reloj, vuelta a hoy, pantalla encendida),
 `src/screens/Nevera.jsx` y `src/screens/NeveraVistas.jsx`.
 
-Con la marca puesta, la app arranca en la vista de día del calendario en
-lugar del selector de perfiles, y:
+Con la marca puesta, la app arranca en **el tablero** en lugar del selector
+de perfiles. Hasta la 2.45.0 arrancaba en la vista de día, que sigue ahí en
+"El día entero". Así funciona la tablet:
 
 - **Marcar.** Se toca una tarea de hoy en la columna de alguien y sale su
   cara con «¿Lo has hecho tú?». Al confirmar se apunta y se aprueba en el
@@ -183,13 +184,80 @@ lugar del selector de perfiles, y:
 - **Solo se marca lo de hoy que no está hecho ni pendiente.** Lo que alguien
   pidió desde su móvil lo resuelve un adulto en el panel, no un toque en la
   cocina.
-- **Vuelve a hoy sola** tras dos minutos sin que nadie la toque.
+- **Vuelve sola al tablero** tras dos minutos sin que nadie la toque.
 - **No se apaga la pantalla**, con la API Screen Wake Lock donde exista.
 - **Se recarga sola** si hay versión nueva, en uno de esos ratos de dos
   minutos quieta, con la guarda contra el bucle de `recargarSiToca`.
 - **Se entera sola** de lo que se marca o se coloca desde los móviles, por
   el canal de tiempo real que ya usa la app, con `agenda` añadida.
 - **Salir del modo nevera, colocar y editar** piden el PIN de adulto.
+
+### El tablero
+
+**Hecho en la 2.46.0** (13-dic), a petición de la familia tras ver The
+Burrow (`github.com/theNetworkChuck/the-burrow`, licencia MIT). De allí se
+toma la disposición en tarjetas; ni el código ni los dibujos. El código:
+`src/lib/tablero.js` (qué sale y en qué orden, con tests),
+`src/screens/NeveraTablero.jsx` y `src/screens/NeveraPersona.jsx`.
+
+Lo que cambia es la pregunta que responde la pantalla. Las columnas enseñan
+el día entero de todos, y con cinco personas la quinta se salía por la
+derecha. El tablero enseña qué viene y qué le toca a cada cual, cabe entero
+en 1.024 × 768 y deja las columnas a un toque, en "El día entero".
+
+- **Hoy**: los eventos del día, con lo que está pasando y lo siguiente
+  destacados ("Lo siguiente, en 25 min"), después lo de más tarde y lo de
+  todo el día. Lo que ya pasó baja a una línea, "Antes: …". Caben cinco; si
+  hay más, "Y 2 más" abre el día.
+- **Le toca a**: una ficha por persona con **una sola** misión. No es la
+  primera de la lista: si alguien no marca "hacer la cama", esa taparía el
+  resto del día. El orden es lo que cae cerca de ahora (desde dos horas
+  antes de su hora hasta una después), lo que no tiene hora, lo que falta
+  por llegar y, lo último, lo atrasado. Sin nada pendiente, "Todo listo por
+  hoy"; sin nada ese día, "Nada para hoy". Ni "3 de 5", ni Talis, ni barra,
+  y las caras van siempre en el mismo orden, por rol.
+- **La cuenta atrás**: el próximo evento **sin hora** que no es de cada
+  semana, hasta cien días. Un cumpleaños, Nochebuena o un viaje no tienen
+  hora; la revisión de la caldera sí, y por eso no sale aquí. Quien quiera
+  una cuenta atrás apunta el evento como "todo el día".
+- **Estos días**: lo puntual de las dos semanas siguientes, cuatro como
+  mucho.
+
+### La lista de cada persona
+
+Se abre al tocar una cara: lo que le falta, lo que puede hacer cuando sea,
+lo hecho hoy y sus citas. **Tocar una tarea la marca, sin preguntar**,
+porque para llegar ahí ya se ha tocado la cara: son los mismos dos toques
+que en las columnas. En la de una mascota sí se pregunta quién ha sido.
+
+La tarea marcada se va de la lista y la siguiente sube justo debajo del
+dedo. En la prueba, un doble toque marcaba las dos; por eso, tras cada
+marca, la lista no atiende otro toque en 0,8 segundos. El "Deshacer" sigue
+visible aunque se vuelva al tablero.
+
+### Los datos al día
+
+Hasta la 2.45.0 la tablet solo recargaba con un aviso de tiempo real, y los
+que se pierden sin wifi no se repiten. Reproducido el 13-dic con un servidor
+local que se tira y se levanta: lo marcado desde un móvil durante el corte
+no aparecía al volver la red, y nada lo decía. Ahora (`src/lib/frescura.js`,
+con tests):
+
+- Al caerse el canal se prueba a cargar, y al volver se carga otra vez. Vale
+  para toda la app, no solo para la nevera.
+- La nevera, además, pide los datos por su cuenta: cada minuto en un corte,
+  cada dos si hay red pero falla el tiempo real y cada media hora si todo va
+  bien. No más a menudo, porque cada carga son dieciocho consultas.
+- Tras un minuto de corte, arriba sale "Sin conexión desde las 7:40". Si hay
+  red pero la base contesta con un error, "Sin actualizar desde las 7:40".
+
+### De noche
+
+De 23:00 a 6:30, tras dos minutos sin que nadie la toque, la pantalla se
+queda en negro con la hora. El primer toque solo la despierta y no llega a
+lo que hay debajo. La pantalla sigue encendida: desde la web no se puede
+apagar sin que la tablet se bloquee. Las horas son constantes de
+`src/lib/nevera.js` (`NOCHE_DESDE`, `NOCHE_HASTA`), no un ajuste.
 
 ## Lo marcado en la nevera, en el panel
 
@@ -236,6 +304,8 @@ nevera vino a quitar.
 | 2 | El calendario en la app: día, semana y mes; colocar misiones, crear eventos y la hora habitual en el editor de misiones. Hecha el 2-dic, con la 063 aplicada ese día | 2.43.0 |
 | 3 | El modo nevera: disposición de tablet, marcar con confirmación, deshacer, vuelta a hoy, pantalla encendida. Hecha el 2-dic, con la semana y el mes para lo puntual | 2.44.0 |
 | 4 | Lo marcado en la nevera: lista para adultos, deshacer y elogio a posteriori. Hecha el 2-dic, sin migración | 2.45.0 |
+| 5 | El tablero, la lista de cada persona, los datos al día y la noche. Hecha el 13-dic, sin migración | 2.46.0 |
+| 6 | En el tablero, una nota dibujada con el dedo y la cena de hoy. Necesita migración | Pendiente |
 
 ## Lo que queda abierto
 
@@ -243,13 +313,15 @@ nevera vino a quitar.
   casa. Si no funciona, la alternativa es el Acceso guiado de iPadOS con
   el bloqueo automático desactivado, que es configuración del aparato y no
   de la app.
-- **Muchas columnas en la tablet.** Cada columna pide 230 píxeles: a
-  1.024 de ancho caben cuatro, y con cinco o más personas las columnas se
-  desplazan de lado. Medido en la demo con cinco (992 píxeles visibles de
-  1.190); la página no se ensancha. Falta verlo en la tablet de la casa.
-- **La vuelta a hoy depende de que la página esté despierta.** Un
+- **Muchas columnas en "El día entero".** Cada columna pide 230 píxeles: a
+  1.024 de ancho caben cuatro, y con cinco o más personas se desplazan de
+  lado. Desde la 2.46.0 ya no es lo primero que se ve: el tablero enseña a
+  todos.
+- **El tablero en la tablet de la casa.** Medido en el navegador a 1.024 ×
+  768. Falta verlo en el aparato, con los datos de la familia.
+- **La vuelta al tablero depende de que la página esté despierta.** Un
   navegador que congela la pestaña (pantalla apagada, otra app delante)
-  aplaza el temporizador, y la nevera vuelve a hoy al despertar, no a los
+  aplaza el temporizador, y la nevera vuelve al despertar, no a los
   dos minutos exactos. En la prueba del 2-dic, con el panel del navegador
   oculto, pasó eso: volvió al despertarlo.
 - **Saltarse una repetición** (no hay natación en vacaciones). Queda fuera
