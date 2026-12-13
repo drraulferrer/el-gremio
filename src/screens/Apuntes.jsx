@@ -97,7 +97,7 @@ function FormApunte({ fila = null, dia, clase = 'nota', perfiles, acciones, onCe
 
   return (
     <Modal titulo={fila ? 'Cambiar' : `Apuntar el ${tituloDeVista('dia', fechaDeClave(a.dia || dia))}`} onClose={onCerrar}>
-      <form className="apunte-form" onSubmit={(ev) => { ev.preventDefault(); esperar(acciones.guardar(a, fila)) }}>
+      <form onSubmit={(ev) => { ev.preventDefault(); esperar(acciones.guardar(a, fila)) }}>
         <div className="apunte-clases" role="group" aria-label="Qué es">
           {CLASES.map((c) => (
             <button key={c.id} type="button" className={'apunte-clase' + (c.id === a.clase ? ' sel' : '')} aria-pressed={c.id === a.clase} onClick={() => set({ clase: c.id })}>

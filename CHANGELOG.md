@@ -18,6 +18,16 @@ verdad duele en esta app: que el esquema y el cliente dejen de encajar.
 
 ---
 
+## 2.48.1 · 13 de diciembre de 2026
+
+**El teclado ya no tapa el PIN.** En el iPad, la primera vez que salía la
+ventana del panel el teclado se ponía encima, porque iOS no siempre la empuja.
+Ahora las ventanas donde se escribe salen arriba en todos los aparatos, y se
+encogen a lo que deja libre el teclado: en las largas, como la de una cita, el
+botón de abajo queda a la vista. Las que solo se leen siguen donde estaban.
+
+Sin migración.
+
 ## 2.48.0 · 13 de diciembre de 2026
 
 **Notas en la nevera.** El centro del tablero es ahora para los post-its:

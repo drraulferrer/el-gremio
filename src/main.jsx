@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import { romperMarco } from './lib/marco'
+import { vigilarTeclado } from './lib/teclado'
 import './styles.css'
 
 // Lo PRIMERO, antes de montar nada. Si esto se está abriendo dentro del
@@ -34,6 +35,7 @@ if (marco === 'atrapado') {
 
   document.getElementById('root').append(salida)
 } else if (marco === 'suelto') {
+  vigilarTeclado()
   createRoot(document.getElementById('root')).render(
     <React.StrictMode>
       <ErrorBoundary>

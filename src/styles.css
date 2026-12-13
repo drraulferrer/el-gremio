@@ -95,6 +95,8 @@
      reserva a 0 px mantiene el diseño intacto en escritorio. */
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
+  /* Lo que tapa el teclado de la pantalla. Lo mide `lib/teclado.js`. */
+  --teclado: 0px;
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
 
@@ -1010,13 +1012,17 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   align-items: flex-end;
   justify-content: center;
   z-index: 60;
-  padding: calc(12px + var(--sat)) max(12px, var(--sal)) calc(12px + var(--sab)) max(12px, var(--sar));
+  padding: calc(12px + var(--sat)) max(12px, var(--sal)) calc(12px + max(var(--sab), var(--teclado))) max(12px, var(--sar));
   animation: aparecer var(--t-rapido) var(--ease-salida);
 }
 
+/* Donde se escribe, arriba. El teclado sale por abajo, y la primera vez iOS
+   no siempre empuja la ventana: la del PIN se quedaba tapada. */
+.modal-fondo:has(textarea, input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'])) { align-items: flex-start; }
+
 .modal {
   width: min(560px, 100%);
-  max-height: 86dvh;
+  max-height: min(86dvh, 100%);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--carta);
@@ -5230,10 +5236,9 @@ button.tbl-proximo { cursor: pointer; }
 
 @media (min-width: 620px) {
   /* Centradas y no pegadas abajo: ahí sale el «Deshacer», que tapaba las
-     caras de «¿Quién lo ha hecho?». Para escribir, arriba: el teclado del
-     iPad se come la mitad de abajo. */
+     caras de «¿Quién lo ha hecho?». Las de escribir van arriba, como en el
+     resto de la app. */
   .nevera .modal-fondo { align-items: center; }
-  .nevera .modal-fondo:has(.apunte-form) { align-items: flex-start; }
 
   .tbl { grid-template-columns: 1fr 1fr; }
   .tbl-notas { grid-column: 1 / -1; order: -1; }
