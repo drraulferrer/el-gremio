@@ -7595,7 +7595,7 @@ en la web, y gh-pages queda a la par con la etiqueta
 `deploy-2026-12-02-2158`. Con esto el calendario tiene sus cuatro fases
 hechas; lo abierto está en `docs/CALENDARIO.md`, «Lo que queda abierto».
 
-## 7co. El tablero de la nevera (13 de diciembre) · 2.46.0 · sin migración
+## 7co. El tablero de la nevera (13 de diciembre) · 2.46.0 EN PRODUCCIÓN · sin migración
 
 La nevera abre en un tablero con lo de hoy, lo que le toca a cada cual y lo
 que viene. La familia vio The Burrow (`github.com/theNetworkChuck/the-burrow`)
@@ -7626,6 +7626,9 @@ verify` en verde, 1900 tests en 102 ficheros.
 **Falta**: verlo en la tablet de casa. Y la 2.47.0, con la nota dibujada y la
 cena, que sí lleva migración (la 064).
 
+Comiteada en `1505af4` y publicada el 13-dic: `npm run health` da la 2.46.0 en
+la web, y gh-pages queda a la par con la etiqueta `deploy-2026-12-13-1659`.
+
 ---
 
 # CÓMO ARRANCAR LA SIGUIENTE SESIÓN
@@ -7637,12 +7640,12 @@ cena, que sí lleva migración (la 064).
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.45.0** · `npm run health` en verde · `9cb9a9d`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.45.0 (`deploy-2026-12-02-2158`) |
-| Sin publicar | la **2.46.0**, el tablero de la nevera (§7co) |
+| Versión desplegada | **2.46.0** · `npm run health` en verde · `1505af4`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.46.0 (`deploy-2026-12-13-1659`) |
+| Sin publicar | nada. Lo siguiente del calendario es la 2.47.0, la nota y la cena (§7co) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
-| Tests | 1862 en 100 ficheros (2-dic, con la 2.45.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
+| Tests | 1900 en 102 ficheros (13-dic, con la 2.46.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
 | Plan y especificación | `~/Library/Mobile Documents/com~apple~CloudDocs/ClaudeCode/specs/` |
 
 **Lo primero, siempre:** `git fetch` antes de elegir número de migración o de
