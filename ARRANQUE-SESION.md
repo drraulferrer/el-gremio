@@ -7667,12 +7667,13 @@ Comiteada en `f5da8ab` y publicada el 13-dic: `npm run health` da la 2.47.0 en
 la web, y gh-pages queda a la par con la etiqueta `deploy-2026-12-13-1854`. En
 elgremioapp.com, la página del proyecto enseña ya sus 18 secciones.
 
-**2.47.1, las letras desde casa (SIN PUBLICAR).** Venían de Google Fonts y la
+**2.47.1, las letras desde casa (EN PRODUCCIÓN, `ef77781`).** Venían de Google Fonts y la
 política de privacidad no lo contaba. Ahora están en `public/fuentes/`, con
 sus licencias, y la CSP ya no admite las de fuera, ni en `vercel.json` ni en
 la copia de `index.html`. Por eso tienen que ir en `public/` y no pasar por
 Vite: un fichero de menos de 4 KB acabaría en línea como `data:`, que la CSP
-bloquea.
+bloquea. Comprobado en elgremioapp.com: la entrada solo habla con el propio
+sitio y con Cloudflare, por el captcha.
 
 ---
 
@@ -7685,9 +7686,9 @@ bloquea.
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.47.0** · `npm run health` en verde · `f5da8ab`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.47.0 (`deploy-2026-12-13-1854`) |
-| Sin publicar | la 2.47.1, las letras desde casa (§7cp). Lo siguiente del calendario es la 2.48.0, la nota y la cena (§7co) |
+| Versión desplegada | **2.47.1** · `npm run health` en verde · `ef77781`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.47.1 (`deploy-2026-12-13-1859`) |
+| Sin publicar | nada. Lo siguiente del calendario es la 2.48.0, la nota y la cena (§7co) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1940 en 104 ficheros (13-dic, con la 2.47.1). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
