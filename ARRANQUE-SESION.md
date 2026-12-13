@@ -7628,7 +7628,7 @@ cena, que sí lleva migración (la 064).
 Comiteada en `1505af4` y publicada el 13-dic: `npm run health` da la 2.46.0 en
 la web, y gh-pages queda a la par con la etiqueta `deploy-2026-12-13-1659`.
 
-## 7cp. Vitela y cobalto (13 de diciembre) · 2.47.0 · SIN PUBLICAR · sin migración
+## 7cp. Vitela y cobalto (13 de diciembre) · 2.47.0 EN PRODUCCIÓN · sin migración
 
 La app deja el tablero nocturno por un tema claro. La familia trajo dos
 maquetas de Stitch: la primera para la estética y la segunda,
@@ -7661,7 +7661,13 @@ deja ningún texto por debajo de AA.
 
 **Falta**: verla con una sesión real, en el móvil y en la tablet de casa. Y
 pasar al cobalto las plantillas de correo (`docs/CORREOS.md`), que se pegan a
-mano en Supabase y siguen con el oro anterior.
+mano en Supabase y siguen con el oro anterior. La app carga sus letras desde
+Google Fonts, como antes, y la política de privacidad no lo menciona: se
+resuelve sirviéndolas desde el propio sitio.
+
+Comiteada en `f5da8ab` y publicada el 13-dic: `npm run health` da la 2.47.0 en
+la web, y gh-pages queda a la par con la etiqueta `deploy-2026-12-13-1854`. En
+elgremioapp.com, la página del proyecto enseña ya sus 18 secciones.
 
 ---
 
@@ -7674,9 +7680,9 @@ mano en Supabase y siguen con el oro anterior.
 | | |
 |---|---|
 | Repositorio | `~/el-gremio`, rama `main` |
-| Versión desplegada | **2.46.0** · `npm run health` en verde · `1505af4`, supabase 17.6 |
-| Red de seguridad | `gh-pages` **a la par** con producción: 2.46.0 (`deploy-2026-12-13-1659`) |
-| Sin publicar | la 2.47.0, el tema claro (§7cp). Lo siguiente del calendario es la 2.48.0, la nota y la cena (§7co) |
+| Versión desplegada | **2.47.0** · `npm run health` en verde · `f5da8ab`, supabase 17.6 |
+| Red de seguridad | `gh-pages` **a la par** con producción: 2.47.0 (`deploy-2026-12-13-1854`) |
+| Sin publicar | nada. Lo siguiente del calendario es la 2.48.0, la nota y la cena (§7co) |
 | Migraciones aplicadas | hasta la **063** (2-dic, §7ck); la siguiente libre es la **064** |
 | Avisos | `notificar` **versión 6** (27-nov), `verify_jwt=false` |
 | Tests | 1926 en 103 ficheros (13-dic, con la 2.47.0). Uno de los `verify` del 2-dic cayó por un *timeout* del trabajador de vitest al cargar `premios.js`, no por un test: repetido, verde |
